@@ -287,8 +287,28 @@ def run_fold(d: Data, k: int, check: bool):
     test_runs = d.folds[k]
     tune_runs = d.folds[(k + 1) % 5]
     fit_runs = [r for j in range(5) if j not in (k, (k + 1) % 5) for r in d.folds[j]]
-    assert not (set(test_runs) & set(tune_runs) | set(test_runs) & set(fit_runs) | set(tune_runs) & set(fit_runs))
-    assert not ((set(test_runs) | set(tune_runs) | set(fit_runs)) & d.holdout), "guard 1"
+    out, fold = fit_score(d, fit_runs, tune_runs, {"test": test_runs, "probe": d.probe_runs}, d.classes,
+                          check, f"fold {k}")
+    fold = {"fold": k, **fold}
+    np.savez_compressed(OUT / f"fold{k}.npz", **out)
+    fold["seconds"] = round(time.time() - t0)
+    (OUT / f"fold{k}.json").write_text(json.dumps(fold, indent=1))
+    print(f"fold {k} done in {fold['seconds']} s", flush=True)
+
+
+def fit_score(d: Data, fit_runs, tune_runs, evals: dict, classes, check: bool, tag: str):
+    """Fit all arms on fit_runs, tune on tune_runs, score every run list in evals.
+
+    classes: the scenarios the models are trained on; windows of other scenarios get y = -1.
+    """
+    classes = tuple(classes)
+    parts_eval = list(evals)
+    every = [set(fit_runs), set(tune_runs)] + [set(v) for v in evals.values()]
+    assert not (every[0] & every[1]), "guard 1: fit/tune overlap"
+    for e in every[2:]:
+        assert not (e & every[0]) and not (e & every[1]), "guard 1: evaluation run used for fitting or tuning"
+    assert not (set().union(*every) & d.holdout), "guard 1: holdout run used"
+    assert {d.scenario[r] for r in fit_runs} == set(classes) == {d.scenario[r] for r in tune_runs}
 
     m, s, constant = d.normalisation(fit_runs)
     proxies = d.reg.label_proxies()
@@ -300,9 +320,9 @@ def run_fold(d: Data, k: int, check: bool):
     idxA = np.array([d.channels.index(c) for c in A])
     P = {6: idxA, 82: idxV}
 
-    masks = {"fit": d.win_mask(fit_runs), "tune": d.win_mask(tune_runs), "test": d.win_mask(test_runs),
-             "probe": d.win_mask(d.probe_runs)}
-    cls_index = {c: i for i, c in enumerate(d.classes)}
+    masks = {"fit": d.win_mask(fit_runs), "tune": d.win_mask(tune_runs),
+             **{p: d.win_mask(evals[p]) for p in parts_eval}}
+    cls_index = {c: i for i, c in enumerate(classes)}
     y = {part: np.array([cls_index.get(sc, -1) for sc in d.wsc[mk]]) for part, mk in masks.items()}
 
     # shared: deviation gate (thesis values) and novelty detector
@@ -322,45 +342,47 @@ def run_fold(d: Data, k: int, check: bool):
     det = fit_novelty(E, d.run_sc[fit_ri], Fw["fit"], d.wsc[masks["fit"]], window_stride=int(nov["window_stride"]))
     novel = {}
     epd = {}
-    for part in ("tune", "test", "probe"):
+    for part in ("tune", *parts_eval):
         wd, _ = det.window_distances(Fw[part])
         ed = np.array([det.episode_distance(o)[0] for o in Fo[part]])
         epd[part] = (wd, ed)
     qn = float(nov["threshold_quantile"])
     det.window_threshold = float(np.quantile(epd["tune"][0], qn))
     det.episode_threshold = float(np.quantile(epd["tune"][1], qn))
-    for part in ("tune", "test", "probe"):
+    for part in ("tune", *parts_eval):
         wd, ed = epd[part]
         novel[part] = (wd > det.window_threshold) | (ed > det.episode_threshold)
-    elig = {p: anomaly[p] & ~novel[p] for p in ("tune", "test", "probe")}
+    elig = {p: anomaly[p] & ~novel[p] for p in ("tune", *parts_eval)}
 
     # verifier signatures on fitting runs
-    by_sc = {c: Fw["fit"][d.wsc[masks["fit"]] == c] for c in d.classes}
+    by_sc = {c: Fw["fit"][d.wsc[masks["fit"]] == c] for c in classes}
     sig = ScenarioSignatures.build(by_sc, tuple(V), idxV)
-    E_sc = {c: E[d.run_sc[fit_ri] == c] for c in d.classes}
+    E_sc = {c: E[d.run_sc[fit_ri] == c] for c in classes}
     osig = ScenarioSignatures.build(E_sc, tuple(V), idxV, feature_labels=ONSET_FEATURES)
-    assert sig.scenarios == d.classes == osig.scenarios
+    assert sig.scenarios == classes == osig.scenarios
 
-    fold = {"fold": k, "fit_runs": fit_runs, "tune_runs": tune_runs, "test_runs": test_runs,
+    fold = {"classes": classes, "fit_runs": fit_runs, "tune_runs": tune_runs,
+            **{f"{p}_runs": list(evals[p]) for p in parts_eval},
             "n_verifier_channels": len(V), "constant_channels": [c for i, c in enumerate(d.channels) if constant[i]],
             "novelty_thresholds": [det.window_threshold, det.episode_threshold], "arms": {}}
-    out = {"y_test": y["test"], "run_test": d.wrun[masks["test"]], "elig_test": elig["test"],
-           "anomaly_test": anomaly["test"], "novel_test": novel["test"],
-           "run_probe": d.wrun[masks["probe"]], "elig_probe": elig["probe"]}
+    out = {}
+    for p in parts_eval:
+        out.update({f"y_{p}": y[p], f"run_{p}": d.wrun[masks[p]], f"elig_{p}": elig[p],
+                    f"anomaly_{p}": anomaly[p], f"novel_{p}": novel[p]})
 
     for (ni, f) in CELLS:
         tc = time.time()
         X = {}
-        for part in ("fit", "tune", "test", "probe"):
+        for part in ("fit", "tune", *parts_eval):
             x = z_gen7(d, m, s, P[ni], masks[part])
             if f == "WM":
                 x = np.concatenate([x, z_onset(d, s, P[ni], masks[part])], 1)
             X[part] = x
         model = make_model("hgb", d.cfg.seed)
         model.fit(X["fit"], y["fit"])
-        assert list(model.classes_) == list(range(len(d.classes)))
+        assert list(model.classes_) == list(range(len(classes)))
         T = fit_temperature(model.predict_proba(X["tune"]), y["tune"])
-        proba = {p: softmax_temperature(model.predict_proba(X[p]), T) for p in ("tune", "test", "probe")}
+        proba = {p: softmax_temperature(model.predict_proba(X[p]), T) for p in ("tune", *parts_eval)}
         name = f"GBM_{ni}_{f}"
         # GBM with abstention
         pmax_t, pred_t = proba["tune"].max(1), proba["tune"].argmax(1)
@@ -370,24 +392,24 @@ def run_fold(d: Data, k: int, check: bool):
         for tgt in TARGETS:
             (cv, rk, tau), ok = pick(pts_all, tgt)
             arm["params"][str(tgt)] = {"tau": tau, "tune_coverage": cv, "tune_risk": rk, "feasible": ok}
-            for part in ("test", "probe"):
+            for part in parts_eval:
                 out[f"{name}__{tgt}__diag_{part}"] = elig[part] & (proba[part].max(1) >= tau)
-        for part in ("test", "probe"):
+        for part in parts_eval:
             out[f"{name}__pred_{part}"] = proba[part].argmax(1)
             out[f"{name}__score_{part}"] = proba[part].max(1)
         fold["arms"][name] = arm
-        print(f"fold {k} {name}: T={T:.2f} tau@1%={arm['params']['0.01']['tau']:.4f} "
+        print(f"{tag} {name}: T={T:.2f} tau@1%={arm['params']['0.01']['tau']:.4f} "
               f"tune cov {arm['params']['0.01']['tune_coverage']:.3f} ({time.time() - tc:.0f} s)", flush=True)
 
         # GV arms (and T, which reuses GBM_6_W hypotheses with the memory verifier)
-        hyps = {p: np.argsort(-proba[p], axis=1, kind="stable")[:, :3] for p in ("tune", "test", "probe")}
+        hyps = {p: np.argsort(-proba[p], axis=1, kind="stable")[:, :3] for p in ("tune", *parts_eval)}
         variants = [(f"GV_{ni}_{f}", f == "WM")]
         if (ni, f) == (6, "W"):
             variants.append(("T", True))
         if check and (ni, f) == (6, "W"):
-            n_ok = check_against_frozen(sig, osig, Fw["tune"], Fo["tune"], hyps["tune"], d.classes)
+            n_ok = check_against_frozen(sig, osig, Fw["tune"], Fo["tune"], hyps["tune"], classes)
             fold["frozen_verifier_check"] = n_ok
-            print(f"fold {k}: vectorised verifier equals frozen verify_one on {n_ok} cases", flush=True)
+            print(f"{tag}: vectorised verifier equals frozen verify_one on {n_ok} cases", flush=True)
         for vname, memory in variants:
             grid = [{"mw": mw, "onset_top": ot} for mw in MW_GRID for ot in (ONSET_TOP_GRID if memory else (15,))]
             cache = {}
@@ -405,7 +427,7 @@ def run_fold(d: Data, k: int, check: bool):
                 (cv, rk, (gi, mg, sv)), ok = pick(pts, tgt)
                 arm["params"][str(tgt)] = {**grid[gi], "margin": mg, "s": sv, "tune_coverage": cv, "tune_risk": rk,
                                            "feasible": ok}
-                for part in ("test", "probe"):
+                for part in parts_eval:
                     R = ratios(sig, osig, Fw[part], Fo[part], hyps[part], grid[gi], memory)
                     lead, dg = gv_decide(R, sv, mg)
                     out[f"{vname}__{tgt}__diag_{part}"] = elig[part] & dg
@@ -415,13 +437,9 @@ def run_fold(d: Data, k: int, check: bool):
                         out[f"{vname}__hyps_{part}"] = hyps[part]
             fold["arms"][vname] = arm
             p1 = arm["params"]["0.01"]
-            print(f"fold {k} {vname}: mw={p1['mw']} ot={p1['onset_top']} m={p1['margin']} s={p1['s']} "
+            print(f"{tag} {vname}: mw={p1['mw']} ot={p1['onset_top']} m={p1['margin']} s={p1['s']} "
                   f"tune cov {p1['tune_coverage']:.3f} risk {p1['tune_risk']:.4f}", flush=True)
-
-    np.savez_compressed(OUT / f"fold{k}.npz", **out)
-    fold["seconds"] = round(time.time() - t0)
-    (OUT / f"fold{k}.json").write_text(json.dumps(fold, indent=1))
-    print(f"fold {k} done in {fold['seconds']} s", flush=True)
+    return out, fold
 
 
 def main():
