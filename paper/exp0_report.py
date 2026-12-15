@@ -55,6 +55,11 @@ def ci(x):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--res", default="paper/results/exp0")
+    global RES
+    RES = ROOT / ap.parse_args().res
     meta, c = load()
     run_sc = np.array(meta["run_scenarios"])
     n_all = len(meta["runs"])

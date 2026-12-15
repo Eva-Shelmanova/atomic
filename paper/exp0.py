@@ -32,7 +32,8 @@ from atomic.diagnostics.nppad import NPPADDataset  # noqa: E402
 from atomic.diagnostics.signatures import ONSET_FEATURES, ScenarioSignatures  # noqa: E402
 
 FOLDS_SHA256 = "44c01f69f8f05046e1861686413ccdd75a40726e2d0ef7657b7fba118937f80a"
-OUT = ROOT / "paper/results/exp0"
+OUT = ROOT / "paper/results/exp0"  # overridden by --out
+EXCLUDE_A2 = frozenset({"7763026eb508"})  # PROTOCOL addendum A2: LOCAC/26.csv is an SLBIC trace
 L, STRIDE, ONSET_K = 12, 6, (3, 6, 12)  # window 120 s / 60 s; d30, d60, d120
 TARGETS = (0.01, 0.001)
 S_GRID = np.round(np.arange(0.0, 1.0001, 0.01), 2)
@@ -47,13 +48,14 @@ LEVEL_LIKE = np.array([1, 1, 1, 0, 1, 1, 0], dtype=bool)  # affine in z vs scale
 class Data:
     """Raw-domain features of every development and probe run; holdout is never read."""
 
-    def __init__(self):
+    def __init__(self, exclude: frozenset = frozenset()):
         fp = ROOT / "paper/splits/folds.json"
         sha = hashlib.sha256(fp.read_bytes()).hexdigest()
         assert sha == FOLDS_SHA256, f"folds.json changed: {sha}"
         self.folds_meta = json.loads(fp.read_text())
         self.holdout = frozenset(self.folds_meta["holdout"])
-        self.folds = {int(k): v for k, v in self.folds_meta["folds"].items()}
+        self.exclude = frozenset(exclude)
+        self.folds = {int(k): [r for r in v if r not in self.exclude] for k, v in self.folds_meta["folds"].items()}
         dev = [r for v in self.folds.values() for r in v]
         assert len(dev) == len(set(dev)) and not (set(dev) & self.holdout), "guard 1: run in two splits"
 
@@ -65,7 +67,7 @@ class Data:
         self.classes = tuple(sorted(self.folds_meta["scenarios"]))
         assert self.classes == tuple(sorted(self.cfg.benchmark_scenarios))
         probe_sc = set(self.cfg.probe_scenarios)
-        self.probe_runs = sorted(r for r, s in self.scenario.items() if s in probe_sc)
+        self.probe_runs = sorted(r for r, s in self.scenario.items() if s in probe_sc and r not in self.exclude)
         self.channels = self.ds.channels
         self.runs = dev + self.probe_runs
         self._load()
@@ -426,16 +428,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--folds", nargs="+", type=int, default=[0, 1, 2, 3, 4])
     ap.add_argument("--no-check", action="store_true")
+    ap.add_argument("--exclude-a2", action="store_true", help="apply the addendum A2 exclusion list")
+    ap.add_argument("--out", default=None, help="output directory (default paper/results/exp0)")
     args = ap.parse_args()
+    global OUT
+    if args.out:
+        OUT = ROOT / args.out
     OUT.mkdir(parents=True, exist_ok=True)
-    d = Data()
+    d = Data(EXCLUDE_A2 if args.exclude_a2 else frozenset())
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     dirty = subprocess.run(["git", "status", "--porcelain", "paper/exp0.py"], cwd=ROOT, capture_output=True,
                            text=True).stdout.strip()
     meta = {"git_commit": commit, "exp0_uncommitted": bool(dirty), "folds_sha256": FOLDS_SHA256,
             "config_fingerprint": d.cfg.fingerprint(),
             "seed": d.cfg.seed, "classes": d.classes, "runs": d.runs, "run_scenarios": list(d.run_sc),
-            "probe_runs": d.probe_runs, "targets": TARGETS}
+            "probe_runs": d.probe_runs, "targets": TARGETS,
+            "excluded_runs": sorted(d.exclude)}
     (OUT / "meta.json").write_text(json.dumps(meta, indent=1, default=str))
     for k in args.folds:
         run_fold(d, k, check=not args.no_check)
