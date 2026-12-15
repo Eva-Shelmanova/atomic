@@ -305,3 +305,43 @@ does not change the A3 measures, which stay primary.
   Script: `paper/loso_families.py`. Run on the primary A5 LOSO and the A2 sensitivity run.
 - Reading fixed now: an in-family diagnosis of an unknown scenario is still a wrong
   diagnosis and is reported as such; the family split only says which kind of wrong.
+
+## Addendum A7 (2026-12-15, before the shortcut measurement or experiment 2 was run)
+
+Two data properties found while checking the experiment 2 prefix (see `paper/OBSTACLES.md`
+A1, A2), checked on development and probe runs only:
+- SLBIC/1-25 (20 development runs, 4 per fold) start from a different plant state than
+  the other 854 development runs: 24 channels differ at t = 0, among them sump level LWRB
+  4.0 m instead of 0.1 m, thermal power QMWT 3030 instead of 2895 MW, and steam and
+  feedwater flows about 5 % higher. Two of the six thesis parameters (TAVG, PSGA) are
+  among the 24.
+- Seven channels (WECS, HTR, RHMT, RHFL, RH, WCHG, RBLK) change by more than 1 % between
+  the first two samples of every run, including the Normal run: a simulator start-up
+  artefact.
+
+Shortcut measurement (new experiment S; A5 data; exp0 fold design; all nine arms through
+`fit_score`; script `paper/exp_shortcut.py`):
+- delta = initial state of SLBIC/1-25 minus the common initial state (per channel, raw
+  units).
+- Counterfactual "add": every test run of the ten other scenarios, shifted by +delta at
+  all time steps. Counterfactual "remove": SLBIC/1-25 test runs shifted by -delta.
+  Memory features are differences from t = 0 and do not change; window levels do.
+  Counterfactual runs are evaluation-only copies; fitting and tuning are unchanged.
+- Correctness check: original test outputs must equal `paper/results/exp0_a5`.
+- Reported per arm at the 1 % operating point: share of "add" windows diagnosed SLBIC
+  (original vs shifted), share whose diagnosis changes, share flagged new; for "remove",
+  coverage and correct-diagnosis share on SLBIC/1-25 (original vs shifted).
+- Data-level: per channel AUROC of the window mean for SLBIC/1-25 windows vs all other
+  development windows.
+- Reading fixed now: any rise in SLBIC diagnoses on other scenarios caused by the static
+  offset alone is shortcut reliance; its size is the result. No threshold for "large".
+
+Experiment 2 data rules (fixed now, before its noise values are set in a later addendum):
+- SLBIC/1-25 are excluded from the primary experiment 2 analysis (a prefix built from a
+  run's own first sample would reveal them); included in a sensitivity run.
+- The onset detector ignores the seven start-up artefact channels; a sensitivity run
+  includes them. They remain classifier inputs after the detected onset.
+
+Observation recorded for later analysis design: in experiment 1, the systematic errors
+fall on the first window of a run (0-120 s), e.g. every RW test run's first window
+diagnosed RI by GV_82_WM and T in P1. Experiment 2 reports errors by time since onset.
