@@ -1,0 +1,130 @@
+# Pre-registered protocol: paper experiments
+
+Status: APPROVED by the author on 2026-12-15; binding from this commit. No experiment in this file may be run
+before that commit. Any later change is a new dated section below, never an edit.
+
+Branch `paper`, started from tag `v1.0-freeze`. The frozen thesis system is not modified;
+paper code lives in `paper/` and imports from `atomic/` read-only.
+
+## 0. Data and what is not clean
+
+- NPPAD, 11 trainable scenarios (FLB, LLB, LOCA, LOCAC, LR, RI, RW, SGATR, SGBTR, SLBIC,
+  SLBOC), 1111 runs. Probes (ATWS, LACP, LOF, Normal, SP, TT, MD) are never trained on.
+- Disclosure: no NPPAD run is untouched. Design choices in the thesis (event memory,
+  pairwise feature selection, onset latch, thresholds) were made while looking at
+  train/val/test of these same runs, and the old test split was used for debugging
+  (thesis D-038, D-039, D-042). A fresh split removes threshold-tuning bias, not design bias.
+  The paper says this explicitly. Variable_Power (12 runs) is also touched.
+- Severity is a per-scenario file index (1..100, 1..101 for LLB/SLBIC, 1..110 for SGBTR,
+  -100..-1 for RI), not a common physical scale. All severity bands are defined by
+  rank of |severity| within a scenario, as percentiles.
+
+## 1. Splits (fixed now)
+
+`paper/make_folds.py`, seed 20261215, output `paper/splits/folds.json`,
+SHA-256 `44c01f69f8f05046e1861686413ccdd75a40726e2d0ef7657b7fba118937f80a`.
+
+- Final holdout: 222 runs (every 5th run in severity order per scenario, random phase).
+  Not loaded by any script until section 7 is reached.
+- Development: 5 grouped folds over the remaining 889 runs, stratified by scenario and
+  severity rank. Out-of-fold predictions are pooled over all 889 runs.
+- Inside each fold, everything that is fitted (scaler, classifier, temperature,
+  quantile intervals, verifier thresholds, novelty thresholds, decision margin) is fitted
+  on the fold's training runs only; tuning uses an inner run-level split of those runs.
+
+## 2. Leakage guards (hard assertions, fail the run)
+
+1. No run ID in two of {holdout, fold k train, fold k test}.
+2. Every fitted object records the run IDs it saw; asserted disjoint from evaluation runs.
+3. Onset detection and event memory at time t read only samples <= t (tested by
+   corrupting all samples > t and asserting identical output).
+4. Hint channels and the label never reach any model input (existing barrier tests).
+5. Every result file stores config hash, seed, git commit and folds.json hash.
+6. Human check by the author: read `make_folds.py`, the fold loop, and one raw run end to
+   end (CSV -> window -> features -> outcome) before results are interpreted.
+
+## 3. Experiment 0: where does the gain come from
+
+Arms: 2 x 2 x 2.
+
+| Factor | Levels |
+|---|---|
+| inputs | 6 allowed parameters / 82 verifier parameters |
+| features | window only / window + event memory |
+| decision core | calibrated GBM with abstention / generator + verifier + decision rule |
+
+All arms share the same novelty check (nearest-neighbour distance, thresholds refitted
+per fold), so arms differ only in the decision core. The GBM baseline abstains when
+max calibrated probability < tau. The thesis system abstains via its decision rule;
+for the curve, its score is the leader's support fraction.
+
+Metrics, per window, pooled out-of-fold:
+- coverage = share of windows with a diagnosis;
+- selective risk = share of wrong diagnoses among diagnosed windows;
+- risk-coverage curve and AURC.
+
+Operating points: primary, coverage at selective risk <= 1 %;
+secondary, coverage at selective risk <= 0.1 %. The 0.1 % point rests on few, correlated
+errors and is reported but does not drive decisions.
+
+Uncertainty: run-level bootstrap, 2000 resamples, runs resampled within scenario;
+differences between arms are paired (same resample for all arms). 95 % percentile CIs.
+
+Decision rule (fixed now), on the primary point, thesis system (6 params, memory,
+verifier) vs best baseline arm (82 params, memory, GBM with abstention):
+- baseline clearly worse: CI of coverage difference excludes 0 and difference >= 2 pp
+  -> variant B is viable;
+- neither clearly better, but the thesis system is better on probes/LOSO
+  (CI excludes 0) -> B reframed as reliability/abstention, or A;
+- otherwise -> variant A only, with the 2x2x2 result reported as a negative finding.
+
+Out-of-distribution, all arms: 7 probe runs, and leave-one-scenario-out over the 11
+scenarios (share of left-out windows ending NOVEL/UNCONFIRMED/AMBIGUOUS vs wrong
+IDENTIFIED), CI by run bootstrap.
+
+## 4. Experiment 1: severity
+
+- P1, interpolation across a gap: training excludes the 40-60th severity percentile
+  band of each scenario; tested on that band.
+- P2, extrapolation stress test: train <= 60th percentile, test > 70th.
+Reported separately from the main result. Expected mechanical effect: quantile intervals
+and novelty thresholds fitted on training severities push held-out windows to
+UNCONFIRMED/NOVEL. Reported as coverage loss; wrong-diagnosis rate is the safety metric.
+
+## 5. Experiment 2: onset robustness
+
+With fixed recordings, "varying the fault-injection time" and "a prefix of random
+length" are the same operation; both are done by one manipulation:
+- prefix = the run's own first sample held constant for L steps, L ~ U{5..60}
+  (50-600 s), drawn per run from the seed;
+- noise per channel: Gaussian, sigma_c from documented instrument accuracy
+  (source to be fixed in an addendum before this experiment runs), scaled by
+  m in {0, 0.5, 1, 2};
+- secondary: linear drift and dropped samples (hold last value), rates fixed in the
+  same addendum;
+- conditions: train clean / test noisy, and train noisy / test noisy.
+Metrics: onset error |t_hat - t_true| (steps), false onsets inside the prefix, and
+downstream coverage/risk and LOCA vs LOCAC separation with detected vs true onset.
+The Normal run is a secondary check only (it is not stationary).
+If the 1 % relative-threshold detector fails at m = 1, that is reported as a result;
+a noise-robust detector may then be developed, tuned only on inner training runs.
+
+## 6. Experiment 3: model families and protocols (variant C)
+
+Literature search first: list NPPAD papers, their split protocol and reported numbers.
+Then evaluate model families (GBM, 1D-CNN, LSTM or Transformer) under
+(a) window-level random split and (b) the run-level folds above. Published numbers are
+quoted separately; no claim of reproducing a specific paper unless its code is used.
+
+## 7. Final holdout
+
+Run once, after all choices above are frozen in a dated addendum and committed.
+Reported as the paper's headline, with run-level bootstrap CIs.
+
+## 8. Thesis side (separate, on branch `diploma`)
+
+Re-run the frozen v1.0 benchmark unchanged with per-window outputs saved, compute
+run-level bootstrap CIs for the headline numbers, and add to the thesis: the CIs, a
+statement that the 6-vs-82 comparison confounds data access with architecture, and an
+upper bound for "no false diagnoses" on 7 probe runs. Experiment 0's baseline row may be
+added, labelled as an additional experiment after the freeze.
