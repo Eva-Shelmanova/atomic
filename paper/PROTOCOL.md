@@ -202,3 +202,20 @@ Consequences.
 - All experiments not yet run (leave-one-scenario-out, sections 4-7) use the corrected data
   (exclusion list applied) as primary and report the as-published result alongside.
 - The thesis data check (thesis section 2.3) did not find this defect; this is reported.
+
+## Addendum A3 (2026-12-15, before leave-one-scenario-out was run)
+
+Design of the section 3 leave-one-scenario-out (LOSO) analysis. Data: corrected (A2).
+- For each of the 11 scenarios L: the models are trained on the other 10. Fitting runs =
+  folds 2, 3, 4 without L; tuning runs = fold 1 without L. Everything is fitted and tuned
+  exactly as in experiment 0 (same code path, `fit_score`), operating point tuned for
+  selective risk <= 1 % on the tuning runs.
+- Evaluation: all development runs of L (all five folds; none was used for fitting or
+  tuning). Any diagnosis given on these windows is wrong by construction.
+- Metric per arm: share of L windows diagnosed (wrong), and the split of the rest into
+  "no event", "new situation" and "abstained". Pooled over the 11 scenarios and per
+  scenario; 95 % CI by run-level bootstrap within L. In-distribution coverage on fold 0
+  runs of the 10 trained scenarios is reported alongside, to show the cost of each arm's
+  caution.
+- This analysis cannot change the section 3 decision (taken on the primary result); it
+  characterises how each arm fails on an unknown accident.
