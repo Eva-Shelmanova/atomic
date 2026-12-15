@@ -503,3 +503,28 @@ Rules (they replace the corresponding A9 rules):
   (commit 86663f9). The subset rule is unchanged. Manifest `paper/splits/tep_subset.json`
   (names only): 111 fault groups x (20 development + 5 holdout), IDV6_100 empty, normal
   operation per this addendum.
+
+## Addendum A11 (2026-12-15; Tennessee Eastman time grid, before any process values were read)
+
+Read since A10: the time column (column 0 of `processdata`) of all 2220 development fault
+runs and the 4 distinct normal runs; `idv_init` of all of them. No other values.
+
+Findings:
+- All 2220 development fault runs are on disk, none failed, no holdout run was fetched.
+  Every run has its own fault active at its group's magnitude, switching on at 30 h.
+- Magnitude-100 runs have 2001 samples, from t = 0 to 100 h. All other runs (75, 50,
+  25 % and normal operation) have 2000 samples, from t = 0.05 h to 100 h. The grids are
+  otherwise identical (3-minute steps). The format differs with the label.
+- Normal-operation duplicate check (A10): 48 development runs, 4 distinct (one per ramp
+  time; the SP index does not change a no-change simulation). Under A10 they are used for
+  false-alarm counts only.
+
+Rules:
+- The t = 0 sample is dropped wherever present, so every run has the same 2000-sample
+  grid, t = 0.05 ... 100 h. Windows (20 samples, stride 10) start at the first sample of
+  this grid.
+- Window labels (replaces the A10 rule): a window takes the run's fault label if its last
+  sample is strictly after the activation time (30 h); otherwise it is normal. The sample
+  stamped 30.0 h is the activation instant and carries no fault effect yet.
+- Memory features use the sample at the activation time (onset-given) or at the detected
+  onset (onset-detected) as the reference.
