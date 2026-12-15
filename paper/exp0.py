@@ -34,6 +34,12 @@ from atomic.diagnostics.signatures import ONSET_FEATURES, ScenarioSignatures  # 
 FOLDS_SHA256 = "44c01f69f8f05046e1861686413ccdd75a40726e2d0ef7657b7fba118937f80a"
 OUT = ROOT / "paper/results/exp0"  # overridden by --out
 EXCLUDE_A2 = frozenset({"7763026eb508"})  # PROTOCOL addendum A2: LOCAC/26.csv is an SLBIC trace
+# PROTOCOL addendum A5: identical recordings collapse to the member with the smallest |severity|.
+# RI/-83 (35bda4aca5fb) is kept; these 14 identical 11-point RI recordings are dropped. MD probe groups are
+# collapsed by the same rule in exclude_a5(); the RI list is fixed here so the rule can be audited.
+A5_RI_DROPPED = frozenset({"0224b74f0485", "a45ba0c2b125", "c81d55b192e4", "fbb8e7be8176", "474f82f43ec8",
+                           "4c7f3274a153", "7e07a40931fb", "9d620f028a76", "a5248b6013d2", "2f13f4f2d915",
+                           "2f6953e6556c", "37fe0a3c611e", "dc80a15b750f", "c3bed25206c8"})
 L, STRIDE, ONSET_K = 12, 6, (3, 6, 12)  # window 120 s / 60 s; d30, d60, d120
 TARGETS = (0.01, 0.001)
 S_GRID = np.round(np.arange(0.0, 1.0001, 0.01), 2)
@@ -45,6 +51,43 @@ LEVEL_LIKE = np.array([1, 1, 1, 0, 1, 1, 0], dtype=bool)  # affine in z vs scale
 
 
 # ---------------------------------------------------------------- data access
+def content_hash(time_: np.ndarray, raw: np.ndarray) -> str:
+    return hashlib.sha256(np.ascontiguousarray(time_).tobytes() + np.ascontiguousarray(raw).tobytes()).hexdigest()
+
+
+def exclude_a5() -> frozenset:
+    """Addendum A5: A2 plus every non-representative member of a group of identical recordings.
+
+    Only development and probe runs are hashed; the holdout is not read (its rule is in PROTOCOL A5)."""
+    folds = json.loads((ROOT / "paper/splits/folds.json").read_text())
+    holdout = set(folds["holdout"])
+    ds = NPPADDataset()
+    labels = json.loads((ds.directory / "labels.json").read_text())
+    groups: dict[str, list[str]] = {}
+    for r in sorted(labels):
+        if r in holdout or r in EXCLUDE_A2:
+            continue
+        groups.setdefault(content_hash(*ds.run_raw(r)), []).append(r)
+    drop = set()
+    for g in groups.values():
+        if len(g) > 1:
+            assert len({labels[r]["scenario"] for r in g}) == 1, f"identical recordings with different labels: {g}"
+            keep = min(g, key=lambda r: (abs(labels[r]["severity"]), r))
+            drop |= set(g) - {keep}
+    ri = {r for r in drop if labels[r]["scenario"] == "RI"}
+    assert ri == A5_RI_DROPPED, "A5: RI duplicate set differs from the audited list"
+    assert {labels[r]["scenario"] for r in drop} == {"RI", "MD"}, "A5: unexpected scenario with duplicates"
+    return frozenset(drop) | EXCLUDE_A2
+
+
+def provenance(d: "Data", script: str) -> dict:
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    dirty = subprocess.run(["git", "status", "--porcelain", "paper/exp0.py", script], cwd=ROOT,
+                           capture_output=True, text=True).stdout.strip()
+    return {"git_commit": commit, "code_uncommitted": bool(dirty), "folds_sha256": FOLDS_SHA256,
+            "config_fingerprint": d.cfg.fingerprint(), "seed": d.cfg.seed, "excluded_runs": sorted(d.exclude)}
+
+
 class Data:
     """Raw-domain features of every development and probe run; holdout is never read."""
 
@@ -127,12 +170,17 @@ class Data:
 
     def _load(self):
         t0 = time.time()
-        G, LAST, BASE, ON, WRUN, EP = [], [], [], [], [], []
+        G, LAST, BASE, ON, WRUN, EP, WH = [], [], [], [], [], [], []
         self.run_rows = {}
         for i, r in enumerate(self.runs):
             time_, raw = self.raw(r)
             g, last, base, on, ep = self.run_features(time_, raw)
             G.append(g); LAST.append(last); ON.append(on); EP.append(ep)
+            # guard 1b (A5): content hash of each window's raw values, as stored (8-byte digest)
+            WH.append(np.array([int.from_bytes(hashlib.blake2b(np.ascontiguousarray(raw[s:s + L]).tobytes(),
+                                                               digest_size=8).digest(), "little")
+                                for s in range(0, len(raw) - L + 1, STRIDE)], dtype=np.uint64))
+            assert len(WH[-1]) == len(g)
             BASE.append(np.repeat(base[None], len(g), 0))
             WRUN.append(np.full(len(g), i))
         self.gen7 = np.concatenate(G)            # (N, C, 7) raw
@@ -140,6 +188,7 @@ class Data:
         self.base = np.concatenate(BASE)         # (N, C) raw at onset (t = 0)
         self.onset = np.concatenate(ON)          # (N, C, 3) raw deltas, NaN until observed
         self.wrun = np.concatenate(WRUN)         # (N,) run index
+        self.whash = np.concatenate(WH)          # (N,) window content hash
         self.episode = np.stack(EP)              # (R, C, 3)
         self.run_index = {r: i for i, r in enumerate(self.runs)}
         self.run_sc = np.array([self.scenario[r] for r in self.runs])
@@ -322,6 +371,13 @@ def fit_score(d: Data, fit_runs, tune_runs, evals: dict, classes, check: bool, t
 
     masks = {"fit": d.win_mask(fit_runs), "tune": d.win_mask(tune_runs),
              **{p: d.win_mask(evals[p]) for p in parts_eval}}
+    # guard 1b (A5): no window content in two of fit / tune / evaluation parts. Asserted on corrected data;
+    # the as-published replay (no A2 exclusion) only records the count (LOCAC/26 repeats SLBIC/26).
+    hs = {p: set(d.whash[mk].tolist()) for p, mk in masks.items()}
+    names = list(hs)
+    shared_windows = sum(len(hs[a] & hs[b]) for i, a in enumerate(names) for b in names[i + 1:])
+    if EXCLUDE_A2 <= d.exclude:
+        assert shared_windows == 0, f"guard 1b: {shared_windows} identical windows in two parts"
     cls_index = {c: i for i, c in enumerate(classes)}
     y = {part: np.array([cls_index.get(sc, -1) for sc in d.wsc[mk]]) for part, mk in masks.items()}
 
@@ -363,6 +419,7 @@ def fit_score(d: Data, fit_runs, tune_runs, evals: dict, classes, check: bool, t
 
     fold = {"classes": classes, "fit_runs": fit_runs, "tune_runs": tune_runs,
             **{f"{p}_runs": list(evals[p]) for p in parts_eval},
+            "shared_window_contents": shared_windows,
             "n_verifier_channels": len(V), "constant_channels": [c for i, c in enumerate(d.channels) if constant[i]],
             "novelty_thresholds": [det.window_threshold, det.episode_threshold], "arms": {}}
     out = {}
@@ -447,13 +504,14 @@ def main():
     ap.add_argument("--folds", nargs="+", type=int, default=[0, 1, 2, 3, 4])
     ap.add_argument("--no-check", action="store_true")
     ap.add_argument("--exclude-a2", action="store_true", help="apply the addendum A2 exclusion list")
+    ap.add_argument("--exclude-a5", action="store_true", help="A2 plus collapsed identical recordings (A5)")
     ap.add_argument("--out", default=None, help="output directory (default paper/results/exp0)")
     args = ap.parse_args()
     global OUT
     if args.out:
         OUT = ROOT / args.out
     OUT.mkdir(parents=True, exist_ok=True)
-    d = Data(EXCLUDE_A2 if args.exclude_a2 else frozenset())
+    d = Data(exclude_a5() if args.exclude_a5 else EXCLUDE_A2 if args.exclude_a2 else frozenset())
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     dirty = subprocess.run(["git", "status", "--porcelain", "paper/exp0.py"], cwd=ROOT, capture_output=True,
                            text=True).stdout.strip()

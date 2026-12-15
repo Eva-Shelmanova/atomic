@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Experiment 1: severity interpolation (P1) and extrapolation (P2), PROTOCOL section 4 + addendum A4.
 
-    uv run python paper/exp1_severity.py            # run P1 and P2 (corrected data, A2)
-    uv run python paper/exp1_severity.py --report   # tables vs matched control (exp0_a2)
+    uv run python paper/exp1_severity.py [--data a5|a2]            # run P1 and P2; a5 is primary (addendum A5)
+    uv run python paper/exp1_severity.py [--data a5|a2] --report   # tables vs matched control (exp0_a5; exp0_a2 for --data a2)
+
+Writes paper/results/exp1_a5/ (primary) or paper/results/exp1/ (A2 data, sensitivity).
 """
 from __future__ import annotations
 
@@ -47,9 +49,11 @@ def designs(d: exp0.Data):
     return {"P1": p1, "P2": p2}, pct
 
 
-def run():
+def run(data: str):
     OUT.mkdir(parents=True, exist_ok=True)
-    d = exp0.Data(exp0.EXCLUDE_A2)
+    d = exp0.Data(exp0.exclude_a5() if data == "a5" else exp0.EXCLUDE_A2)
+    (OUT / "meta.json").write_text(json.dumps({"data": data, **exp0.provenance(d, "paper/exp1_severity.py")},
+                                              indent=1))
     des, pct = designs(d)
     for name, ds in des.items():
         t0 = time.time()
@@ -92,7 +96,7 @@ def report():
         z = dict(np.load(OUT / f"{name}.npz"))
         m = json.loads((OUT / f"{name}.json").read_text())
         ids = np.array(m["runs"])[z["run_test"]]
-        sel = np.isin(ctrl_ids, np.unique(ids))  # matched control: the same runs, scored out-of-fold in exp0_a2
+        sel = np.isin(ctrl_ids, np.unique(ids))  # matched control: the same runs, scored out-of-fold in experiment 0
         res[name] = {}
         for tgt in ("0.01", "0.001"):
             for arm in ARMS:
@@ -121,4 +125,8 @@ def report():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--report", action="store_true")
-    report() if ap.parse_args().report else run()
+    ap.add_argument("--data", choices=("a5", "a2"), default="a5")
+    a = ap.parse_args()
+    OUT = ROOT / ("paper/results/exp1_a5" if a.data == "a5" else "paper/results/exp1")
+    CONTROL = ROOT / ("paper/results/exp0_a5" if a.data == "a5" else "paper/results/exp0_a2")  # A5 item 4
+    report() if a.report else run(a.data)

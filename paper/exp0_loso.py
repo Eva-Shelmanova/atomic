@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Leave-one-scenario-out for all experiment 0 arms (PROTOCOL addendum A3).
 
-    uv run python paper/exp0_loso.py            # run (corrected data, A2)
-    uv run python paper/exp0_loso.py --report   # tables + run-level bootstrap
+    uv run python paper/exp0_loso.py [--data a5|a2]            # run; a5 (A2 + collapsed duplicates) is primary
+    uv run python paper/exp0_loso.py [--data a5|a2] --report   # tables + run-level bootstrap
 
-Writes paper/results/loso/<scenario>.npz|json and report.json.
+Writes paper/results/loso_a5/ (primary, addendum A5) or paper/results/loso/ (A2 data, sensitivity):
+<scenario>.npz|json, meta.json and report.json.
 """
 from __future__ import annotations
 
@@ -25,9 +26,10 @@ ARMS = ["GBM_6_W", "GBM_6_WM", "GBM_82_W", "GBM_82_WM", "GV_6_W", "GV_6_WM", "GV
 B, SEED = 2000, 20261215
 
 
-def run(only=None):
+def run(data: str, only=None):
     OUT.mkdir(parents=True, exist_ok=True)
-    d = exp0.Data(exp0.EXCLUDE_A2)
+    d = exp0.Data(exp0.exclude_a5() if data == "a5" else exp0.EXCLUDE_A2)
+    (OUT / "meta.json").write_text(json.dumps({"data": data, **exp0.provenance(d, "paper/exp0_loso.py")}, indent=1))
     dev = [r for v in d.folds.values() for r in v]
     for L in d.classes:
         if only and L not in only:
@@ -103,5 +105,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--data", choices=("a5", "a2"), default="a5")
     a = ap.parse_args()
-    report() if a.report else run(a.only)
+    OUT = ROOT / ("paper/results/loso_a5" if a.data == "a5" else "paper/results/loso")
+    report() if a.report else run(a.data, a.only)

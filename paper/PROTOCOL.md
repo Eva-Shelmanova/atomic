@@ -238,3 +238,51 @@ path (`fit_score`), operating point tuned for selective risk <= 1 % (and 0.1 %).
   control; 95 % CI by run-level bootstrap within scenario. Coverage loss with stable
   wrong-of-all is read as the expected effect of fitted intervals and thresholds; a rise
   in wrong-of-all is the safety-relevant finding.
+
+## Addendum A5 (2026-12-15, before any LOSO or experiment 1 output was read)
+
+Identical recordings. Zhang, Sha and Tao (Applied Sciences 16(19) 9622, 2026,
+doi:10.3390/app16199622) report exact duplicate records in NPPAD. Reproduced on our
+development and probe runs (holdout not read), comparing time stamps and all values:
+- 995 runs, 896 distinct contents. No group of identical runs mixes scenarios.
+- One RI group: 15 development runs (RI/-83 ... RI/-100), all 11 points long (110 s),
+  spread over all five folds.
+- Ten MD groups with 95 runs in total (probe runs only); 15 distinct MD recordings.
+
+Effect on results already reported (experiment 0 as published, A2 re-run): none on any
+evaluated window. A run of 11 points gives no window (a window is 12 points), so no test or
+tuning window came from these runs, and the 56,081 windows of the corrected development
+data are all distinct: no evaluated window had an identical copy in fitting. The
+duplicates did enter fitting as repeated copies, in the per-channel normalisation (11
+rows each) and in the episode references (novelty centre and scale, the RI event-memory
+signature of the verifier), where one recording counted as up to nine runs. That is a
+weighting effect, not leakage. Those results stand as reported.
+
+Rules from this addendum on:
+1. Guard 1b, added to `fit_score`: no window content (the raw values of its 12 points,
+   all channels) may occur in two of fitting / tuning / evaluation parts. Hard assertion
+   on corrected data; the as-published replay only records the count, since LOCAC/26
+   repeats SLBIC/26 (A2).
+2. Data "A5" = A2 plus, for each group of identical recordings, only the member with the
+   smallest |severity| kept (ties by run ID). RI/-83 is kept and 14 RI runs dropped (the
+   list is fixed in `paper/exp0.py`, `A5_RI_DROPPED`); 85 MD runs dropped, leaving 21
+   probe runs, one per distinct recording. 100 runs excluded in total.
+3. A5 data is primary for every experiment whose results have not been read: LOSO (A3),
+   experiment 1 (A4), experiments 2 and 3. The LOSO run on A2 data, in progress when this
+   was written, is kept as a sensitivity analysis; its output had not been read.
+4. A4 is amended accordingly: the matched control for experiment 1 is experiment 0
+   re-run on A5 data (`paper/results/exp0_a5`, out-of-fold), restricted to the same test
+   runs. Experiment 0 on A5 data is otherwise a further sensitivity analysis; the section
+   3 decision stays on the as-published data.
+5. Probes: MD windows also repeat across the 15 distinct MD recordings (1,428 windows,
+   105 distinct). Probe results are reported per run (share of probe runs with any
+   diagnosis) as well as per window.
+6. Holdout (section 7): immediately before the single evaluation, and before any model
+   output on it is computed, the holdout runs are hashed. A holdout run identical to a
+   development run, or a holdout window identical to a development window, is excluded
+   from the holdout evaluation and the count reported; identical holdout runs collapse by
+   the rule in 2. No other holdout content is read before section 7.
+7. Guard 5 now also covers the LOSO and experiment 1 scripts, which write `meta.json`
+   (git commit, uncommitted-code flag, folds hash, config fingerprint, seed, excluded
+   runs). The A2 LOSO run predates this; its provenance is the commit recorded in
+   `paper/results/loso/meta.json`, written by hand from git after it finishes.
