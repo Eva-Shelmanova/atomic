@@ -438,3 +438,68 @@ Fault families (for the A6-style reading), fixed before any values are read:
 
 Tests: as listed in A8, with these runs and windows. The six-channel thesis system T is
 not ported.
+
+## Addendum A10 (2026-12-15; Tennessee Eastman corrections, before any process values were read)
+
+Read since A9, nothing else: group and run names; array shapes; `idv_init`,
+`setpoint_init` and `time_info` of fetched runs; the dataset Readme (`Readme.html` in the
+figshare record); the revised simulator's paper (Bathelt, Ricker, Jelali, "Revision of
+the Tennessee Eastman Process Model", ADCHEM 2015 / IFAC-PapersOnLine 48(8), Tables 2
+and 5). Process values of fetched development runs are on disk and have not been looked
+at.
+
+Findings:
+1. `idv_init` is a 3 x 28 table (one column per IDV): magnitude before activation,
+   magnitude after activation, activation time in hours. In all 87 runs checked, exactly
+   the run's own fault is active, at its group's magnitude, switching on at 30 h. Each run
+   is 100 h, 2001 samples (`processdata` 2001 x 54, column 0 = time in hours).
+2. IDV6 at 100 % has no completed simulation: all are under
+   `SingleFault/SimulationStopped` (emergency shutdown). Under A9 ("fewer than 25: all of
+   them, reported") the group is empty; under A8 stopped simulations are reported
+   separately. Tests that need IDV6 at 100 % (magnitude extrapolation) run without IDV6
+   and say so.
+3. The A9 normal-operation path `SpVariation/SimulationCompleted/SP1/tRamp_0/SpMagnitude100`
+   is one simulation, not a group of numbered runs. There are 60 such simulations
+   (SP1-SP12 x ramp 0, 10, 20, 30, 40 h); in each, no IDV is active and the final
+   setpoints equal the initial ones (Readme: magnitude 100 = 100 % of the initial value).
+   `time_info` holds no seed, so whether they are distinct simulations is not known.
+4. Error in A9: IDV21 is not a sticking valve in this dataset. The data were generated
+   with the revised simulator of Bathelt et al. (Readme), whose Table 5 lists IDV21-28 as
+   random variations: IDV21 A feed temperature (stream 1); IDV22 E feed temperature
+   (stream 3); IDV23 A feed pressure (stream 1); IDV24 D feed pressure (stream 2); IDV25 E
+   feed pressure (stream 3); IDV26 A and C feed pressure (stream 4); IDV27 pressure
+   fluctuation in the cooling water re-circulating unit of the reactor; IDV28 the same for
+   the condenser. "Constant valve position" for IDV21 belongs to an older extension of the
+   benchmark. Table 2 of the same paper lists IDV16, 17, 18 and 20 among the
+   random-variation disturbances (16-18 "originally specified as unknown").
+
+Rules (they replace the corresponding A9 rules):
+- Families: step IDV1-7; random variation IDV8-12 and IDV21-28; slow drift IDV13;
+  sticking IDV14-15; unknown IDV16-20. Downs & Vogel's "unknown" is kept for 16-20; the
+  Bathelt description is reported in the paper, not used for grouping.
+- Inputs: the time column (column 0 of `processdata`) is never a model input. With the
+  onset at 30 h in every run, time alone would identify fault windows (section 2,
+  hint-channel guard).
+- Window labels: a window takes the run's fault label if its last sample is at or after
+  the activation time; otherwise it is normal.
+- Onset condition: the prefix is the recorded 0-30 h of normal operation, the same length
+  in every run. Detection delay is measured from 30 h; false alarms are counted on
+  windows ending before 30 h and on normal-operation runs.
+- Normal-operation runs: the 60 magnitude-100 simulations, ordered by SP number, then ramp
+  time.
+  - Holdout: the ramp-40 simulation of each SP (every 5th in this order; 12 runs), not
+    fetched before section 7.
+  - Development: the other 48. Before any other use, their `processdata` arrays are
+    hashed (values used only for equality, as in A5); identical simulations collapse to
+    the first in the order, and the count is reported. Holdout normal runs are hashed at
+    section 7 under the same rule.
+  - Folds: the A9 scheme on the distinct development runs.
+  - Normal windows come from two sources: the 0-30 h part of every fault run (A9) and the
+    normal-operation runs. If fewer than 5 distinct development normal runs remain, the
+    normal-operation runs are not used for fitting, only for false-alarm counts over
+    100 h; reported.
+- Reader: `paper/tep_remote.py` keeps HTTPS connections open (a new connection costs
+  3-4 s; the presigned URL is valid for 10 s) and the fetch runs in four parallel parts
+  (commit 86663f9). The subset rule is unchanged. Manifest `paper/splits/tep_subset.json`
+  (names only): 111 fault groups x (20 development + 5 holdout), IDV6_100 empty, normal
+  operation per this addendum.

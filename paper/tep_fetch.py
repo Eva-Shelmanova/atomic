@@ -45,11 +45,31 @@ def pick(names) -> tuple[list[str], list[str]]:
     return dev, hold
 
 
+SPV = "Mode1/SpVariation/SimulationCompleted"
+
+
+def normal_entry(f) -> dict:
+    """PROTOCOL A10: the magnitude-100 setpoint-variation simulations, ordered by SP number then ramp
+    time; holdout = every 5th in this order (the ramp-40 one of each SP)."""
+    ordered = []
+    for sp in sorted(f[SPV].keys(), key=lambda s: int(s[2:])):
+        for tr in sorted(f[f"{SPV}/{sp}"].keys(), key=lambda s: int(s.split("_")[1])):
+            if "SpMagnitude100" in f[f"{SPV}/{sp}/{tr}"]:
+                ordered.append(f"{sp}/{tr}/SpMagnitude100")
+    hold = [r for i, r in enumerate(ordered, 1) if i % HOLD_EVERY == 0]
+    return {"path": SPV, "dev": [r for r in ordered if r not in hold], "holdout": hold, "rule": "PROTOCOL A10"}
+
+
+def out_path(group: str, run: str) -> pathlib.Path:
+    return RUNS / f"{group}_{run.replace('/', '-')}.npz"
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--list-only", action="store_true", help="build the manifest and stop")
     ap.add_argument("--part", default="0/1", help="k/n: fetch only every n-th run of the round-robin order, from the k-th")
+    ap.add_argument("--only", default=None, help="fetch only this manifest group (e.g. NORMAL)")
     args = ap.parse_args()
     k_part, n_part = map(int, args.part.split("/"))
     assert 0 <= k_part < n_part
@@ -85,23 +105,25 @@ def main():
         if warm:
             say(f"cache warm-up part {args.part} done; run --list-only without --part to write the manifest")
             return
-        npath = "Mode1/SpVariation/SimulationCompleted/SP1/tRamp_0/SpMagnitude100"
-        if npath in f:
-            dev, hold = pick(list(f[npath].keys()))
-            manifest["groups"]["NORMAL"] = {"path": npath, "dev": dev, "holdout": hold}
-        else:
-            say("normal-operation group not found:", npath, "available:", list(f["Mode1/SpVariation/SimulationCompleted/SP1/tRamp_0"].keys()))
-            manifest["groups"]["NORMAL"] = {"path": npath, "dev": [], "holdout": [], "missing": True}
+        manifest["groups"]["NORMAL"] = normal_entry(f)
         manifest_p.write_text(json.dumps(manifest, indent=1))
         say("manifest written:", sum(len(g["dev"]) for g in manifest["groups"].values()), "development runs")
+    if "pending" in manifest["groups"].get("NORMAL", {}):  # manifest written before PROTOCOL A10
+        assert n_part == 1, "update the manifest with a single process"
+        manifest["groups"]["NORMAL"] = normal_entry(f)
+        manifest_p.write_text(json.dumps(manifest, indent=1))
+        n = manifest["groups"]["NORMAL"]
+        say(f"manifest: normal operation per A10, {len(n['dev'])} development, {len(n['holdout'])} holdout")
     if args.list_only:
         return
 
     groups = manifest["groups"]
     order = ["NORMAL"] + [g for g in groups if g != "NORMAL"]
+    if args.only:
+        order = [args.only]
     first = True
     item = -1
-    for rank in range(N_TAKE - N_TAKE // HOLD_EVERY):  # round-robin: rank 0 of every class, then rank 1, ...
+    for rank in range(max(len(groups[g]["dev"]) for g in order)):  # round-robin: rank 0 of every class, then rank 1, ...
         for g in order:
             info = groups[g]
             if rank >= len(info["dev"]):
@@ -111,7 +133,7 @@ def main():
                 continue
             run = info["dev"][rank]
             assert run not in info["holdout"], "holdout run requested"
-            out = RUNS / f"{g}_{run}.npz"
+            out = out_path(g, run)
             if out.exists():
                 continue
             try:
