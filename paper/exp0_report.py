@@ -89,7 +89,7 @@ def main():
     if lo > 0 and point >= 0.02:
         verdict = "baseline clearly worse -> variant B viable"
     elif hi < 0 and -point >= 0.02:
-        verdict = "thesis system clearly worse on coverage -> check probes/LOSO; else variant A only"
+        verdict = "thesis system clearly worse on coverage -> protocol 'otherwise' branch: variant A only"
     else:
         verdict = "neither clearly better on coverage -> decided by probes/LOSO (B reframed or A)"
     report["decision"] = {"coverage_diff_T_minus_GBM82WM": point, "ci": [lo, hi], "verdict": verdict}
