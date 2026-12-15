@@ -176,3 +176,29 @@ Implementation check. The verifier is re-implemented in vectorised form for spee
 before use it is asserted equal to the frozen `HypothesisVerifier.verify_one`
 (support ratio to 1e-9 and status) on at least 2000 random (window, hypothesis) cases
 per fold.
+
+## Addendum A2 (2026-12-15, after experiment 0 results were seen)
+
+Data defect found while inspecting experiment 0 errors.
+- `LOCAC/26.csv` (run 7763026eb508, fold 0) is not a cold-leg LOCA. Its simulator report
+  carries malfunction code 3 (the code of all 101 SLBIC runs; the other 98 LOCAC runs carry 2),
+  and its first 600 s are identical to `SLBIC/26.csv` (normalised RMS distance 0.000), while
+  its distance to its LOCAC neighbours (25, 27, 28) is about 1.0. It is an SLBIC trace filed
+  under LOCAC. Because it is labelled LOCAC in training, SLBIC/26 (run 7140e95800e4, fold 3)
+  is then diagnosed LOCAC with confidence 1.000 by every arm.
+- `LOCAC/30.csv` (run 507c8158f898) also carries code 3, but its data match its LOCAC
+  neighbours (distance 0.12-0.25) and no SLBIC run (about 1.0): a report typo only. Kept.
+
+Rule. A run is excluded if (i) its malfunction code differs from the code shared by the
+other runs of its scenario and (ii) its first 600 s are within normalised RMS distance 0.05
+of a run of the scenario its code belongs to. Criterion (i) is metadata and was checked
+for all 1111 trainable runs: only LOCAC/26 and LOCAC/30 fail it, neither is in the holdout,
+and only LOCAC/26 also fails (ii). Exclusion list: {7763026eb508}.
+
+Consequences.
+- Experiment 0 as already computed (as-published data) remains the primary, pre-registered
+  result, and the section 3 decision is taken on it. A re-run with the exclusion list,
+  folds otherwise unchanged, is reported as a sensitivity analysis.
+- All experiments not yet run (leave-one-scenario-out, sections 4-7) use the corrected data
+  (exclusion list applied) as primary and report the as-published result alongside.
+- The thesis data check (thesis section 2.3) did not find this defect; this is reported.
