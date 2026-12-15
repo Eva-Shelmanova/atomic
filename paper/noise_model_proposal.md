@@ -30,17 +30,17 @@ which are typical values, not plant-specific ones.
 | Power | 2.0 | PWNT, PWR, QMWT, TBLD, QMGA, QMGB, HTR, QRHR, QFCL | Ex-core nuclear instrumentation calibrated against heat balance; 2 % of rated power is the usual allowance |
 | Radiation | 20 (relative) | RM1–RM4, RC87, RC131, STRB, STSG, STTB, DTHY, DWB | Log-range monitors; relative, not span-based |
 | Computed | 5.0 | SCMA, SCMB, TSAT, VOL, VOID, DNBR, RRCA, RRCB, RRCO, PPM, CNH2 | Derived from measured quantities or sampled (boron); inherit the error of their inputs, so a wider class is used |
-| Not measured in a plant | see choice below | RHBR, RHMT, RHFL, RHRD, RH, TF, TFSB, TFPK, TPCT, FRCL, FRZR, MH2, HUP, RBLK, SGLK, severe-accident channels | Simulator internal states |
+| Not measured in a plant | 5.0 (decided) | RHBR, RHMT, RHFL, RHRD, RH, TF, TFSB, TFPK, TPCT, FRCL, FRZR, MH2, HUP, RBLK, SGLK, severe-accident channels | Simulator internal states |
 
 Channels the thesis treats as label proxies (WLR, HLW, WTRA, WTRB, WBK, MBK, EBK, WFLB) are
 never model inputs and get no class.
 
 ## Choices the author must make
 
-1. **Simulator internal states** (last row). Option A (recommended): keep the 82-channel arms
-   comparable with experiment 0 and give these the Computed class (5 %), and add a
-   sensitivity arm restricted to plant-measurable channels. Option B: drop them from all
-   experiment 2 arms.
+1. **Simulator internal states** (last row). DECIDED by the author on 2026-12-15: option A,
+   the Computed class (5 %) for these channels, keeping the 82-channel arms comparable with
+   experiment 0; a sensitivity arm restricted to plant-measurable channels is added.
+   (Option B, dropping them from all arms, was not chosen.)
 2. **Values**: confirm the classes, or replace them with plant specifications if the
    supervisor can provide them (better source than [1–4]).
 3. **Drift and dropout** (PROTOCOL section 5), proposed:
