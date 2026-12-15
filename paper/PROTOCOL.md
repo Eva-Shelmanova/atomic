@@ -345,3 +345,55 @@ Experiment 2 data rules (fixed now, before its noise values are set in a later a
 Observation recorded for later analysis design: in experiment 1, the systematic errors
 fall on the first window of a run (0-120 s), e.g. every RW test run's first window
 diagnosed RI by GV_82_WM and T in P1. Experiment 2 reports errors by time since onset.
+
+## Addendum A8 (2026-12-15; venue decision and added scope, before any added analysis was run)
+
+Decision by the author: the paper targets TMLR (Transactions on Machine Learning
+Research), pitch 1 in `paper/VENUES.md`: a pre-registered stress test of selective fault
+diagnosis. A follow-up for an AAAI-level conference (2027-28) is possible and is not part
+of this protocol. Everything already run stays as reported; the additions below are
+evaluated on the same folds, designs and operating points.
+
+Added analyses on NPPAD (A5 data):
+1. Standard baselines for selective prediction and unknown-class flagging, on the same
+   features and folds:
+   - maximum softmax probability (= the GBM arms);
+   - energy score from the GBM raw outputs;
+   - class-conditional Mahalanobis distance (shared covariance, fitting windows);
+   - k-nearest-neighbour distance to fitting windows;
+   - an ensemble of 5 GBMs with different seeds (disagreement as the score);
+   - split-conformal prediction sets (class-conditional), with abstention unless the set
+     is a single class.
+   Each is reported in distribution (coverage at the 1 % and 0.1 % points), in LOSO
+   (wrong share, family split) and on probes. Thresholds are tuned on the tuning fold
+   only, as before.
+2. One sequence model: a 1D convolutional network on the raw 12 x C window (with and
+   without the memory features), trained on fitting runs, early stopping on tuning runs.
+3. Seeds: headline arms re-run with model seeds 42-46; the spread is reported.
+
+Second testbed: the extended Tennessee Eastman process data (Reinartz, Kulahci, Ravn 2021,
+CC0, doi:10.11583/DTU.13385936), operating mode 1. Rules fixed now:
+- Before the design addendum for this testbed (A9), only metadata may be read: group
+  structure, run counts, array shapes, fault timing (`idv_init`) and labels. No process
+  values.
+- A9 fixes all of the following:
+  - the run subset, by a deterministic rule on run indices (the server allows about
+    0.1-0.3 MB/s, so not all 500 runs per fault are used);
+  - a holdout of every 5th run per fault and magnitude, set aside before any values are
+    read;
+  - window length and stride for the 3-minute sampling;
+  - fault families, from the published fault descriptions (type of disturbance: step,
+    random variation, slow drift, sticking, unknown), not from results.
+- No fault is removed for being hard to detect. Faults known in the literature to be
+  nearly undetectable are kept and reported per fault. Simulations that ended in an
+  emergency shutdown are reported separately.
+- Mapping of the tests:
+  - in-distribution: grouped folds by run;
+  - leave-one-fault-out;
+  - magnitude interpolation: 50 % held out;
+  - magnitude extrapolation: fit on 25 % and 50 %, test on 100 %;
+  - onset: the recorded normal operation before fault activation is the prefix; the
+    simulator's own measurement noise is kept;
+  - false alarms on setpoint-variation runs (normal operational transients).
+- The NPPAD-specific thesis system (T: six channels, thesis thresholds) is not ported.
+  GBM, GV and the baselines in 1 are.
