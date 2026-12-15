@@ -128,3 +128,51 @@ run-level bootstrap CIs for the headline numbers, and add to the thesis: the CIs
 statement that the 6-vs-82 comparison confounds data access with architecture, and an
 upper bound for "no false diagnoses" on 7 probe runs. Experiment 0's baseline row may be
 added, labelled as an additional experiment after the freeze.
+
+## Addendum A1 (2026-12-15, before any experiment was run)
+
+Clarifies section 3; nothing in sections 1-2 changes.
+
+Arms. Nine in total.
+- GBM(i, f), i in {6, 82}, f in {W, WM}: one calibrated gradient-boosting classifier
+  (same model class and hyperparameters as the thesis generator: HistGradientBoosting,
+  300 iterations, learning rate 0.1) on the window features of the i parameters
+  (7 per parameter, thesis `window_features`), plus, for WM, the event-memory deltas
+  d30/d60/d120 of the same parameters (missing until observed). Diagnosis = argmax;
+  abstains when max calibrated probability < tau.
+- GV(i, f): the classifier of GBM(i, f) used as generator (top-3), followed by the
+  thesis verifier on all verifier parameters, with event memory iff f = WM, and the
+  thesis decision rule. GV vs GBM within a cell isolates the verifier.
+- T: the thesis configuration (generator = 6 parameters, window only; verifier with
+  event memory). This is the "thesis system" of the section 3 decision rule.
+  GV(6, W) and GV(6, WM) bracket it.
+
+Shared parts, identical for all arms and refitted per fold: deviation gate (thesis
+values, fixed), novelty detector (thesis method, thresholds = 0.99 quantile on tuning
+runs). Windows flagged NO_ANOMALY or NOVEL are never diagnosed by any arm.
+
+Fold internals. For test fold k: tuning runs = fold (k+1) mod 5, fitting runs = the
+other three folds. Normalisation, constant-channel removal, classifier, temperature,
+signatures, novelty reference set are fitted on fitting runs; temperature, novelty
+thresholds, verifier structure (min_weight in {0.3, 0.5, 0.7} x onset_top in {15, 30};
+window-only fallback min_weight in {0.3, 0.5, 0.7}), margin in {0.05, 0.1, 0.2} and the
+abstention threshold are chosen on tuning runs. Contrast mode is fixed as in the thesis
+(pairwise with memory, mean without).
+
+Operating point. "Coverage at selective risk <= 1 %" is read as: the abstention
+threshold (tau for GBM; the confirm threshold s for GV/T, with s also sweeping the
+risk-coverage curve) is the one giving maximum tuning coverage with tuning selective
+risk <= 1 %; that threshold is then applied to the test fold, and test coverage and
+test selective risk are reported. This tuned-threshold result drives the decision
+rule. Coverage read off the pooled test curve at risk <= 1 % ("oracle threshold") and
+AURC are reported as secondary. Verifier structure and margin are chosen by the same
+criterion. The 0.1 % point is computed the same way.
+
+Order of work. In-distribution comparison and the probe runs first (probe runs = the
+106 runs of ATWS, LACP, LOF, MD, Normal, SP, TT, scored with each fold's models);
+leave-one-scenario-out second.
+
+Implementation check. The verifier is re-implemented in vectorised form for speed;
+before use it is asserted equal to the frozen `HypothesisVerifier.verify_one`
+(support ratio to 1e-9 and status) on at least 2000 random (window, hypothesis) cases
+per fold.
