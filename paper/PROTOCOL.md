@@ -397,3 +397,44 @@ CC0, doi:10.11583/DTU.13385936), operating mode 1. Rules fixed now:
   - false alarms on setpoint-variation runs (normal operational transients).
 - The NPPAD-specific thesis system (T: six channels, thesis thresholds) is not ported.
   GBM, GV and the baselines in 1 are.
+
+## Addendum A9 (2026-12-15; Tennessee Eastman design, before any process values were read)
+
+Metadata read so far, nothing else: file `TEP_Mode1.h5`, 54 process columns (time + 53
+variables), 28 faults under `Mode1/SingleFault/SimulationCompleted` (IDV1-IDV28), each
+with magnitude groups (100, 75, 50, 25 %) of numbered runs (`Run1`, `Run2`, ...).
+
+Network constraint: this machine reaches the data at about 0.03-0.7 MB/s (DTU, Harvard
+and GitHub all measured), so the full file (24 GB) is not downloaded. Runs are read
+remotely, one at a time, through `paper/tep_remote.py`, and cached locally outside the
+repository.
+
+Subset and holdout, by run number only (no values involved):
+- Per fault and magnitude, the 25 completed runs with the smallest run numbers.
+  Fewer than 25: all of them, reported.
+- Holdout: the 5th, 10th, ..., 25th of those (5 runs). Their values are not fetched
+  before section 7.
+- Development: the other 20, split into the same five-fold scheme as NPPAD (fold = rank
+  among the 20, modulo 5, with the same seed-based phase). Runs are the grouping unit.
+- Normal operation: the setpoint-variation runs with magnitude 100 (no change), the
+  smallest 25 run numbers, the same holdout rule. Setpoint-change runs (other magnitudes,
+  step profile only) are a later phase if bandwidth allows; they are used only as
+  non-fault transients for false alarms.
+
+Windows and memory, scaled to the 3-minute sampling (fault effects develop over hours):
+- window 20 samples (60 min), stride 10 (30 min);
+- memory features = change since onset at 5, 10 and 20 samples (15, 30, 60 min), the
+  same 1:2:4 ratio as NPPAD's 30/60/120 s;
+- onset = the fault activation time recorded in `idv_init` (onset-given condition);
+  the onset-detected condition follows experiment 2's rules.
+- Windows before onset are labelled normal, never a fault.
+
+Fault families (for the A6-style reading), fixed before any values are read:
+- IDV1-7 step, IDV8-12 random variation, IDV13 slow drift, IDV14-15 sticking, IDV16-20
+  unknown type (Downs & Vogel 1993), IDV21 constant valve position (sticking family).
+- IDV22-28: the type given in the dataset publication's fault table (Reinartz et al.
+  2021) or in the revised simulator's documentation (Bathelt et al. 2015). It is copied
+  into this protocol before any IDV22-28 values are read.
+
+Tests: as listed in A8, with these runs and windows. The six-channel thesis system T is
+not ported.
