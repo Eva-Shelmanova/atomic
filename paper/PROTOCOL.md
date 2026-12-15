@@ -286,3 +286,22 @@ Rules from this addendum on:
    (git commit, uncommitted-code flag, folds hash, config fingerprint, seed, excluded
    runs). The A2 LOSO run predates this; its provenance is the commit recorded in
    `paper/results/loso/meta.json`, written by hand from git after it finishes.
+
+## Addendum A6 (2026-12-15; exploratory, written after the A2 LOSO sensitivity output was read and before the primary A5 LOSO output existed)
+
+The A2 LOSO run (sensitivity, A5 item 3) showed that windows of a left-out scenario are
+mostly diagnosed as one physically close scenario (SGATR <-> SGBTR, LOCA -> LOCAC,
+RW -> RI, SLBOC -> SLBIC). To report this, a family-level reading of LOSO is added. It is
+exploratory: the idea came from seeing results, so it cannot count as pre-registered and
+does not change the A3 measures, which stay primary.
+- Families, from the NPPAD scenario definitions (Qi et al. 2022, README Table 1), not from
+  the confusions: primary coolant leak {LOCA (hot leg), LOCAC (cold leg), LLB (letdown
+  line, auxiliary building)}; steam generator tube rupture {SGATR, SGBTR};
+  secondary-side pipe break {SLBIC, SLBOC (steam line), FLB (feedwater line)}; control
+  rods {RI, RW}; load rejection {LR}.
+- Measure: for each arm, the share of the left-out scenario's windows diagnosed as a
+  member of its family, and the share diagnosed outside it; pooled over the 11
+  left-out scenarios, 95 % CI by run-level bootstrap within scenario, plus per scenario.
+  Script: `paper/loso_families.py`. Run on the primary A5 LOSO and the A2 sensitivity run.
+- Reading fixed now: an in-family diagnosis of an unknown scenario is still a wrong
+  diagnosis and is reported as such; the family split only says which kind of wrong.
