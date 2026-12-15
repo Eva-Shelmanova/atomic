@@ -1,0 +1,66 @@
+{
+ "rule": "PROTOCOL A10",
+ "n_development": 48,
+ "n_distinct": 4,
+ "distinct": [
+  "SP1/tRamp_0/SpMagnitude100",
+  "SP1/tRamp_10/SpMagnitude100",
+  "SP1/tRamp_20/SpMagnitude100",
+  "SP1/tRamp_30/SpMagnitude100"
+ ],
+ "collapsed": {
+  "SP1/tRamp_0/SpMagnitude100": [
+   "SP2/tRamp_0/SpMagnitude100",
+   "SP3/tRamp_0/SpMagnitude100",
+   "SP4/tRamp_0/SpMagnitude100",
+   "SP5/tRamp_0/SpMagnitude100",
+   "SP6/tRamp_0/SpMagnitude100",
+   "SP7/tRamp_0/SpMagnitude100",
+   "SP8/tRamp_0/SpMagnitude100",
+   "SP9/tRamp_0/SpMagnitude100",
+   "SP10/tRamp_0/SpMagnitude100",
+   "SP11/tRamp_0/SpMagnitude100",
+   "SP12/tRamp_0/SpMagnitude100"
+  ],
+  "SP1/tRamp_10/SpMagnitude100": [
+   "SP2/tRamp_10/SpMagnitude100",
+   "SP3/tRamp_10/SpMagnitude100",
+   "SP4/tRamp_10/SpMagnitude100",
+   "SP5/tRamp_10/SpMagnitude100",
+   "SP6/tRamp_10/SpMagnitude100",
+   "SP7/tRamp_10/SpMagnitude100",
+   "SP8/tRamp_10/SpMagnitude100",
+   "SP9/tRamp_10/SpMagnitude100",
+   "SP10/tRamp_10/SpMagnitude100",
+   "SP11/tRamp_10/SpMagnitude100",
+   "SP12/tRamp_10/SpMagnitude100"
+  ],
+  "SP1/tRamp_20/SpMagnitude100": [
+   "SP2/tRamp_20/SpMagnitude100",
+   "SP3/tRamp_20/SpMagnitude100",
+   "SP4/tRamp_20/SpMagnitude100",
+   "SP5/tRamp_20/SpMagnitude100",
+   "SP6/tRamp_20/SpMagnitude100",
+   "SP7/tRamp_20/SpMagnitude100",
+   "SP8/tRamp_20/SpMagnitude100",
+   "SP9/tRamp_20/SpMagnitude100",
+   "SP10/tRamp_20/SpMagnitude100",
+   "SP11/tRamp_20/SpMagnitude100",
+   "SP12/tRamp_20/SpMagnitude100"
+  ],
+  "SP1/tRamp_30/SpMagnitude100": [
+   "SP2/tRamp_30/SpMagnitude100",
+   "SP3/tRamp_30/SpMagnitude100",
+   "SP4/tRamp_30/SpMagnitude100",
+   "SP5/tRamp_30/SpMagnitude100",
+   "SP6/tRamp_30/SpMagnitude100",
+   "SP7/tRamp_30/SpMagnitude100",
+   "SP8/tRamp_30/SpMagnitude100",
+   "SP9/tRamp_30/SpMagnitude100",
+   "SP10/tRamp_30/SpMagnitude100",
+   "SP11/tRamp_30/SpMagnitude100",
+   "SP12/tRamp_30/SpMagnitude100"
+  ]
+ },
+ "use_for_fitting": false
+}
