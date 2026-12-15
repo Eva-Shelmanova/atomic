@@ -112,7 +112,7 @@ def report():
     def keyed(z, m, part):
         """window keys (original run id, position in run) for a part"""
         runs = np.array(m["runs"])[z[f"run_{part}"]]
-        orig = np.array([r.split(":", 1)[1] if r.startswith("cf") else r for r in runs])
+        orig = np.array([r[4:] if r[:4] in ("cf+:", "cf-:") else r for r in runs])  # run ids are hex: match the full prefix
         pos = np.zeros(len(runs), int)
         for r in np.unique(runs):
             i = np.where(runs == r)[0]
