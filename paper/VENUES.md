@@ -23,7 +23,14 @@ Claims, as supported by the results so far:
 3. Covariate shift (unseen severity) is handled cautiously, by abstaining. Semantic
    shift (unseen class) is not.
 4. Benchmark hygiene: a mislabelled run, duplicate recordings, a start-up artefact and an
-   initial-state shortcut (experiment S quantifies it).
+   initial-state shortcut. Experiment S measured the shortcut:
+   - sump level alone separates SLBIC/1–25 windows perfectly (AUROC 1.000);
+   - removing the offset collapses the 82-channel window model's coverage on those runs
+     from 92 % to 39 %;
+   - adding it to other accidents makes the best model call 7 % of their windows SLBIC.
+4b. Operating-point fragility: shifting the plant's initial state (about 5 % in power and
+   flows) changes the diagnosis in 34–59 % of windows for window-only models, but in
+   only 6–14 % with event memory, which is a difference from the start of the event.
 5. Online setting with unknown onset and instrument noise (experiment 2): errors
    concentrate in the first window after onset.
 6. Fully pre-registered evaluation with dated addenda; pre-registration is rare in ML.
