@@ -219,3 +219,22 @@ Design of the section 3 leave-one-scenario-out (LOSO) analysis. Data: corrected 
   caution.
 - This analysis cannot change the section 3 decision (taken on the primary result); it
   characterises how each arm fails on an unknown accident.
+
+## Addendum A4 (2026-12-15, before experiment 1 was run)
+
+Design of section 4 (severity). Data: corrected (A2). All nine experiment 0 arms, same code
+path (`fit_score`), operating point tuned for selective risk <= 1 % (and 0.1 %).
+- Severity percentile of a run = rank of |severity| among all runs of its scenario
+  (metadata of all 1111 trainable runs), scaled to 0-100.
+- P1, gap interpolation: test = development runs with percentile in [40, 60]; fitting =
+  the other development runs of folds 0, 2, 3, 4; tuning = the other development runs of
+  fold 1.
+- P2, extrapolation: test = development runs with percentile > 70; fitting = runs with
+  percentile <= 60 in folds 0, 2, 3, 4; tuning = runs with percentile <= 60 in fold 1.
+- Matched control: the same test runs as scored in the corrected experiment 0 re-run
+  (`paper/results/exp0_a2`, out-of-fold, neighbours in severity present in training).
+- Reported per arm: coverage, selective risk, wrong-of-all, and the split of
+  non-diagnosed windows into no event / new situation / abstained, for P1, P2 and the
+  control; 95 % CI by run-level bootstrap within scenario. Coverage loss with stable
+  wrong-of-all is read as the expected effect of fitted intervals and thresholds; a rise
+  in wrong-of-all is the safety-relevant finding.
