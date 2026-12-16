@@ -38,6 +38,7 @@ from atomic.diagnostics.generator import fit_temperature, make_model, softmax_te
 
 RES = ROOT / "paper/results"
 OUT = {"indist": RES / "base_a5", "loso": RES / "base_loso_a5"}
+OUT_CONF = {"indist": RES / "conf_a5", "loso": RES / "conf_loso_a5"}  # A13
 CONTROL = {"indist": RES / "exp0_a5", "loso": RES / "loso_a5"}
 SEEDS = (42, 43, 44, 45, 46)          # A8 item 3; the ensemble uses all five, single-model arms use 42
 VARIANTS = ("shared", "own")
@@ -165,7 +166,7 @@ def tune_apply(name: str, score: dict, pred: dict, ctx: dict, out: dict, log: di
 
 
 def conformal(p_cal, y_cal, cal, p_new, alpha):
-    """Class-conditional split conformal, nonconformity 1 - p_y. Returns (singleton, its class, quantiles)."""
+    """Class-conditional split conformal, nonconformity 1 - p_y. Returns (singleton, its class, quantiles, set size)."""
     K = p_cal.shape[1]
     q = np.full(K, np.inf)
     for c in range(K):
@@ -174,13 +175,15 @@ def conformal(p_cal, y_cal, cal, p_new, alpha):
         if r <= len(sc):
             q[c] = sc[r - 1]
     S = (1.0 - p_new) <= q[None, :]
-    return S.sum(1) == 1, S.argmax(1), q
+    size = S.sum(1)
+    return size == 1, S.argmax(1), q, size
 
 
-def conformal_arms(cell: str, praw: dict, ctx: dict, out: dict, log: dict):
-    """CONF: alpha tuned on the tuning runs (which also calibrate); CONFX: alpha fixed at the target."""
+def conformal_arms(cell: str, praw: dict, ctx: dict, out: dict, log: dict, tag: str = "", sizes: bool = False):
+    """CONF: alpha tuned on the tuning runs (which also calibrate); CONFX: alpha fixed at the target.
+    tag names a model seed other than 42 (A13); sizes stores the prediction-set size of every window."""
     y = ctx["y"]
-    for name, tuned in ((f"CONF_{cell}", True), (f"CONFX_{cell}", False)):
+    for name, tuned in ((f"CONF{tag}_{cell}", True), (f"CONFX{tag}_{cell}", False)):
         log[name] = {}
         for v in VARIANTS:
             ok = ctx["ok"][v]
@@ -189,22 +192,24 @@ def conformal_arms(cell: str, praw: dict, ctx: dict, out: dict, log: dict):
             if tuned:
                 pts = []
                 for a in ALPHAS:
-                    one, pr, _ = conformal(praw["tune"], y["tune"], cal, praw["tune"], a)
+                    one, pr, _, _ = conformal(praw["tune"], y["tune"], cal, praw["tune"], a)
                     pts.append((*cov_risk(ok["tune"] & one, pr != y["tune"]), a))
             for tgt in TARGETS:
                 if tuned:
                     (cv, rk, a), feasible = pick(pts, tgt)
                 else:
                     a, feasible = float(tgt), None
-                    one, pr, _ = conformal(praw["tune"], y["tune"], cal, praw["tune"], a)
+                    one, pr, _, _ = conformal(praw["tune"], y["tune"], cal, praw["tune"], a)
                     cv, rk = cov_risk(ok["tune"] & one, pr != y["tune"])
-                _, _, q = conformal(praw["tune"], y["tune"], cal, praw["tune"], a)
+                _, _, q, _ = conformal(praw["tune"], y["tune"], cal, praw["tune"], a)
                 log[name][v][str(tgt)] = {"alpha": a, "tune_coverage": cv, "tune_risk": rk, "feasible": feasible,
                                           "classes_never_singleton": int(np.isinf(q).sum())}
                 for p in ctx["parts_eval"]:
-                    one, pr, _ = conformal(praw["tune"], y["tune"], cal, praw[p], a)
+                    one, pr, _, size = conformal(praw["tune"], y["tune"], cal, praw[p], a)
                     out[f"{name}__{v}__{tgt}__diag_{p}"] = ok[p] & one
                     out[f"{name}__{v}__{tgt}__pred_{p}"] = pr
+                    if sizes:
+                        out[f"{name}__{v}__{tgt}__size_{p}"] = size.astype(np.int8)
 
 
 # ---------------------------------------------------------------- score baselines
@@ -314,6 +319,58 @@ def run_base(d, mode, key, control: dict, fold_json: dict):
         # split conformal on the uncalibrated seed-42 probabilities
         conformal_arms(cell, raw42, ctx, out, log["arms"])
         print(f"{mode} {key} cell {cell}: {time.time() - tc:.0f} s", flush=True)
+    log["seconds"] = round(time.time() - t0)
+    return out, log
+
+
+# ---------------------------------------------------------------- A13: conformal seed check
+def run_conf(d, mode, key, control: dict, base: dict, cells, seeds):
+    """CONF/CONFX and the MSP reference at each model seed (PROTOCOL A13, part 1). Seed 42 must reproduce the
+    stored A12 conformal outputs; MSP at every seed must reproduce the stored experiment 0 GBM arm of that seed."""
+    t0 = time.time()
+    fit, tune, evals, classes = splits(d, mode, key)
+    ctx = prepare(d, fit, tune, evals, classes)
+    check_shared(ctx, d, control)
+    parts = ("tune", *ctx["parts_eval"])
+    y, K = ctx["y"], ctx["K"]
+    stem = f"fold{key}" if mode == "indist" else key
+    out = {f"{a}_{p}": ctx[a][p] for a in ("y", "anomaly", "novel", "elig") for p in parts}
+    out.update({f"run_{p}": d.wrun[ctx["masks"][p]] for p in parts})
+    log = {"key": key, "classes": classes, "seeds": list(seeds), "cells": list(cells), "arms": {}, "members": {},
+           **{k: v for k, v in ctx.items() if k.endswith("_runs") or k == "novelty_thresholds"}}
+    for cell in cells:
+        ni, f = int(cell.split("_")[0]), cell.split("_")[1]
+        X = cell_features(d, ctx, ni, f, ("fit", *parts))
+        for seed in seeds:
+            tc = time.time()
+            model = make_model("hgb", seed)
+            model.fit(X["fit"], y["fit"])
+            assert list(model.classes_) == list(range(K))
+            pr = {p: model.predict_proba(X[p]) for p in parts}
+            T = fit_temperature(pr["tune"], y["tune"])
+            cal = {p: softmax_temperature(pr[p], T) for p in parts}
+            log["members"][f"{cell}_s{seed}"] = {"temperature": T, "n_iter": int(model.n_iter_)}
+            tag = "" if seed == 42 else f"s{seed}"
+            tune_apply(f"MSP{tag}_{cell}", {p: cal[p].max(1) for p in parts}, {p: cal[p].argmax(1) for p in parts},
+                       ctx, out, log["arms"])
+            conformal_arms(cell, pr, ctx, out, log["arms"], tag=tag, sizes=True)
+            ref = control if seed == 42 else dict(np.load(
+                RES / ("seeds_a5" if mode == "indist" else "seeds_loso_a5") / f"s{seed}" / f"{stem}.npz"))
+            g = f"GBM_{cell}"
+            for p in ctx["parts_eval"]:
+                assert np.array_equal(out[f"MSP{tag}_{cell}__pred_{p}"], ref[f"{g}__pred_{p}"]), f"check: {g} s{seed}"
+                assert np.array_equal(out[f"MSP{tag}_{cell}__score_{p}"], ref[f"{g}__score_{p}"]), f"check: {g} s{seed}"
+                for tgt in TARGETS:
+                    assert np.array_equal(out[f"MSP{tag}_{cell}__shared__{tgt}__diag_{p}"],
+                                          ref[f"{g}__{tgt}__diag_{p}"].astype(bool)), f"check: {g} s{seed} {p} {tgt}"
+                if seed == 42:
+                    for a in (f"CONF_{cell}", f"CONFX_{cell}"):
+                        for v in VARIANTS:
+                            for tgt in TARGETS:
+                                for kind in ("diag", "pred"):
+                                    k = f"{a}__{v}__{tgt}__{kind}_{p}"
+                                    assert np.array_equal(out[k], base[k]), f"check: {k} differs from A12"
+            print(f"{mode} {key} {cell} seed {seed}: {time.time() - tc:.0f} s", flush=True)
     log["seconds"] = round(time.time() - t0)
     return out, log
 
@@ -451,18 +508,18 @@ def run_seeds(d, mode, keys, seeds):
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=("base", "cnn", "seeds"))
+    ap.add_argument("what", choices=("base", "cnn", "seeds", "conf"))
     ap.add_argument("mode", choices=("indist", "loso"))
     ap.add_argument("--keys", nargs="*", help="folds (indist) or left-out scenarios (loso); default all")
     ap.add_argument("--seeds", nargs="*", type=int)
-    ap.add_argument("--cells", nargs="*", default=["6_W", "6_WM", "82_W", "82_WM"], help="CNN cells")
+    ap.add_argument("--cells", nargs="*", help="CNN cells (default all four); conf cells (default 6_WM 82_WM)")
     a = ap.parse_args()
     d = exp0.Data(exp0.exclude_a5())
     keys = a.keys or ([str(k) for k in range(5)] if a.mode == "indist" else list(d.classes))
     if a.what == "seeds":
         run_seeds(d, a.mode, keys, a.seeds or [43, 44, 45, 46])
         return
-    out_dir = OUT[a.mode]
+    out_dir = OUT_CONF[a.mode] if a.what == "conf" else OUT[a.mode]
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / f"meta_{a.what}.json").write_text(json.dumps(
         {"data": "a5", **exp0.provenance(d, "paper/exp_baselines.py"), "classes": d.classes, "runs": d.runs,
@@ -475,9 +532,13 @@ def main():
             fold_json = json.loads((CONTROL[a.mode] / f"{stem}.json").read_text())
             out, log = run_base(d, a.mode, key, control, fold_json)
             tag = stem
+        elif a.what == "conf":
+            base = dict(np.load(OUT[a.mode] / f"{stem}.npz"))
+            out, log = run_conf(d, a.mode, key, control, base, a.cells or ["6_WM", "82_WM"], a.seeds or list(SEEDS))
+            tag = stem
         else:
             seeds = a.seeds or [42]
-            out, log = run_cnn(d, a.mode, key, control, W, seeds, a.cells)
+            out, log = run_cnn(d, a.mode, key, control, W, seeds, a.cells or ["6_W", "6_WM", "82_W", "82_WM"])
             tag = f"{stem}_cnn_s{'-'.join(map(str, seeds))}"
         np.savez_compressed(out_dir / f"{tag}.npz", **out)
         (out_dir / f"{tag}.json").write_text(json.dumps(log, indent=1, default=str))

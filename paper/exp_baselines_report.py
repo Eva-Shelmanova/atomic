@@ -65,7 +65,7 @@ def exp0_view(z: dict, part: str) -> dict:
 
 
 # ---------------------------------------------------------------- in distribution and probes
-def indist_tables(c: dict, names, run_sc, n_all, M, test_runs):
+def indist_tables(c: dict, names, run_sc, n_all, M, test_runs, ref_arm: str = REF):
     y = c["y_test"]
     rows, cov_b = {}, {}
     for name in names:
@@ -95,14 +95,14 @@ def indist_tables(c: dict, names, run_sc, n_all, M, test_runs):
                     "probe_window_share": float(pdiag.mean()),
                 }
     for key, r in rows.items():
-        ref = (REF, "shared", key[2])
+        ref = (ref_arm, "shared", key[2])
         r["coverage_minus_ref"] = r["coverage"] - rows[ref]["coverage"]
         r["coverage_minus_ref_ci"] = ci(cov_b[key] - cov_b[ref])
     return rows, cov_b
 
 
 # ---------------------------------------------------------------- LOSO
-def loso_tables(per_L: dict, names, rng):
+def loso_tables(per_L: dict, names, rng, ref_arm: str = REF):
     """per_L: scenario -> (dict of arrays, classes). Paired run-level bootstrap within each left-out scenario."""
     groups, start, draws = [], 0, []
     order = sorted(per_L)
@@ -143,9 +143,9 @@ def loso_tables(per_L: dict, names, rng):
                 "test_coverage_mean": float(np.mean(test_cov)),
             }
     for key, r in rows.items():
-        if (REF, "shared") in boots:
-            r["minus_ref"] = r["wrong_share"] - rows[(REF, "shared")]["wrong_share"]
-            r["minus_ref_ci"] = ci(boots[key] - boots[(REF, "shared")])
+        if (ref_arm, "shared") in boots:
+            r["minus_ref"] = r["wrong_share"] - rows[(ref_arm, "shared")]["wrong_share"]
+            r["minus_ref_ci"] = ci(boots[key] - boots[(ref_arm, "shared")])
     return rows
 
 

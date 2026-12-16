@@ -609,3 +609,52 @@ Measures, as for experiment 0, A3, A5 item 5 and A6:
 Reading fixed now: these rows are added comparisons. They do not change the section 3 decision (taken on
 seed 42, as-published data) or the A3 measures; the seed spread qualifies that decision and is reported
 next to it. No threshold for a "large" difference is set.
+
+## Addendum A13 (2026-12-16; written after the A12 report was read)
+
+Status. The A12 report has been read. In it, class-conditional split conformal (CONF, 82 parameters with
+memory) cut the LOSO wrong share from 0.519 to 0.360 at a 1.2 pp in-distribution coverage cost. That was one
+model seed and one arm of about seventy. Part 1 below is therefore a robustness check of a result already
+seen, and is reported as such. Part 2 is a confirmatory hypothesis for the second testbed. It is fixed before
+any Tennessee Eastman model has been fitted and before any process values have been analysed (A10, A11: only
+time stamps, `idv_init` and equality hashes have been read).
+
+Part 1, NPPAD (A5 data): conformal seed check.
+- Arms: CONF and CONFX (A12 definitions) for the cells 82_WM (primary) and 6_WM, with model seeds 42-46. At
+  each seed, the reference is MSP of the same cell and seed, which is the experiment 0 GBM arm at that seed.
+  Variant "shared" is primary; "own" is reported.
+- Code: `paper/exp_baselines.py conf indist|loso`; report `paper/exp_conf_report.py`. Hard assertions: at seed
+  42 the conformal outputs equal the stored A12 outputs; at every seed the MSP arm equals the stored GBM arm
+  (`exp0_a5`, `loso_a5`, `seeds_a5`, `seeds_loso_a5`). The prediction-set size of every window is stored.
+- Measures per seed:
+  - LOSO: wrong-share difference CONF - MSP, paired run-level bootstrap within each left-out scenario
+    (B = 2000).
+  - In distribution: coverage difference at the 1 % and 0.1 % points, paired, with the `exp0_report.py`
+    resamples.
+- Reading fixed now: the 82_WM conformal LOSO advantage is called seed-robust if, at all five seeds,
+  (a) the 95 % CI of the LOSO difference lies below 0, and
+  (b) the in-distribution coverage difference at the 1 % point is no worse than -2 pp (point estimate).
+  Otherwise the paper reports the advantage as seed-dependent, with the per-seed numbers.
+- Descriptive: why CONF abstains. Among eligible windows without a diagnosis, the share whose prediction set
+  is empty and the share whose set holds two or more classes, in distribution and in LOSO.
+
+Part 2, Tennessee Eastman: confirmatory hypothesis H1.
+- H1: in the leave-one-fault-out test at the 1 % operating point, CONF (A12 definition) gives a lower wrong
+  share on the left-out fault than MSP of the same GBM, in the same cell.
+- Measures:
+  - Wrong share: the share of the left-out fault's windows after activation (A11 labelling) that receive a
+    diagnosis naming any trained fault. Pooled over all left-out faults, windows weighted. Paired run-level
+    bootstrap within each left-out fault, 95 % CI.
+  - In-distribution coverage: the share of test-fold windows after activation that receive a fault
+    diagnosis, at the 1 % point, with a paired run-level bootstrap.
+- H1 is supported if, at model seed 42:
+  (a) the CI of the CONF - MSP wrong-share difference lies below 0, and
+  (b) CONF's in-distribution coverage is no more than 2 pp below MSP's (point estimate).
+  It is also reported for seeds 42-46, and called robust if it holds at all five.
+- H1 is the only confirmatory comparison on Tennessee Eastman: one primary cell, one test. Everything else
+  there is descriptive, including per-family and per-fault results and the set-size breakdown.
+- The Tennessee Eastman design addendum (A14) fixes the primary cell, the features, how normal operation
+  enters the classifier, the gate and novelty parts, and the tuning rule. These apply to both arms together.
+  A14 is written before either arm is run on Tennessee Eastman values and may not refer to any model output
+  on them.
+- If H1 is not supported, the paper reports the NPPAD conformal result as specific to that testbed.
