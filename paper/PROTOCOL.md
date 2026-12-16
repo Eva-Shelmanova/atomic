@@ -658,3 +658,85 @@ Part 2, Tennessee Eastman: confirmatory hypothesis H1.
   A14 is written before either arm is run on Tennessee Eastman values and may not refer to any model output
   on them.
 - If H1 is not supported, the paper reports the NPPAD conformal result as specific to that testbed.
+
+## Addendum A14 (2026-12-16; Tennessee Eastman design, phase 1, before any model was fitted on Tennessee Eastman values)
+
+Read since A11: the array names and shapes of the fetched files. The pipeline `paper/tep_exp.py` has loaded the
+development runs once. It computed window features and ran its data assertions: time grid, `idv_init`
+against each run's label, and guard 3. It printed only the window count (442,576 windows, 2,224 runs). It was
+stopped before the gate, the novelty detector or any model was fitted, because A13 requires this addendum first.
+
+Scope of phase 1: onset given; in distribution, leave-one-fault-out (LOFO), and false alarms of the gate.
+Magnitude interpolation and extrapolation, the onset-detected condition and setpoint transients are phase 2,
+with their own addendum.
+
+Data, folds, classes:
+- Development fault runs: 111 groups x 20 = 2,220 (IDV6_100 is empty, A10). Normal-operation runs: the 4
+  distinct ones (A11), used for false-alarm counts only.
+- Folds: `paper/tep_make_folds.py`, output `paper/splits/tep_folds.json`, SHA-256
+  `3988a33a57b34b183affe675e7c8d2a859c59798c0965d3380023abd8d421c2e`. Per fault-magnitude group, the 20
+  development runs (ascending run number) are dealt round-robin over 5 folds from an offset drawn from seed
+  20261215, as `make_folds.py` does. This gives 444 runs per fold, 4 per group.
+- Classes: the 28 faults IDV1-28; the magnitudes of a fault are one class.
+
+Windows and features (A9, A11):
+- 20 samples, stride 10, on t = 0.05 ... 100 h: 199 windows per run. A window is a fault window if its last
+  sample is after 30 h (140 per fault run); otherwise it is a normal window (59 per fault run).
+- Inputs: the 53 process variables of `processdata`. Never the time column (A10). `additional_meas` was not
+  fetched and is not used. Channels constant on the fitting runs are dropped.
+- Window features: the 7 statistics per channel used by the NPPAD arms (`exp0.z_gen7`), scaled with the
+  fitting runs' mean and standard deviation.
+- Memory features (onset given): the change from the sample at 30.0 h to 5, 10 and 20 samples later, each
+  missing until observed, scaled by the standard deviation (`exp0.z_onset`).
+- Cells: all_W and all_WM. The primary cell for H1 is all_WM.
+- With the onset given, diagnosis is attempted only on fault windows. The classifier is fitted on fault
+  windows only, so it has no normal class. Normal windows enter through the gate.
+
+Fitting, tuning, evaluation:
+- In distribution: the experiment 0 design (fit on three folds, tune on fold k+1, test fold k).
+- LOFO: the A3 design with faults in place of scenarios. Fit on folds 2-4 without fault F; tune on fold 1
+  without F; evaluate all development runs of F (all magnitudes) and fold 0 of the other faults.
+- For compute, fitting uses every 4th window of the grid (start index a multiple of 40 samples): 35 fault
+  windows per run, about 46,600 per fold. Tuning and evaluation use all windows.
+
+Shared parts:
+- Gate. It replaces the NPPAD thesis gate, whose rule (1 % relative change since onset) does not transfer to
+  the noisy Tennessee Eastman measurements.
+  - Statistic: the squared Mahalanobis distance of a window's all_W features from the mean of the normal
+    windows of the fitting runs, with a Ledoit-Wolf covariance.
+  - Threshold: the 0.99 quantile over the normal windows of the tuning runs. A window above it passes.
+  - A fault window below the threshold is never diagnosed; it is reported per fault as a missed detection.
+- Novelty detector: the thesis method with unchanged settings (as in A1). Episodes are the memory deltas
+  (5, 10, 20 samples) of the fitting runs; thresholds are 0.99 quantiles over the tuning fault windows.
+- Variants "shared" (gate and novelty; primary) and "own" (gate only), as in A12.
+
+Arms:
+- As in A12, through the same code (`exp_baselines`): MSP, ENERGY, MAHA, KNN, ENSMI, ENSMSP, CONF, CONFX.
+- PCT (descriptive): CONF's class quantiles used as per-class thresholds. The argmax class c is diagnosed if
+  p_c >= 1 - q_c; there is no single-class condition. Alpha is chosen by the A1 rule. PCT separates "per-class
+  thresholds" from "single-class set" in the NPPAD conformal result (A13).
+- Seeds: model seeds 42-46 in the primary cell (MSP, CONF, CONFX, PCT; the ensemble is built from these);
+  seed 42 only in all_W.
+- Thresholds are tuned on the tuning runs' fault windows by the A1 rule (maximum tuning coverage with tuning
+  selective risk <= 1 %, and <= 0.1 %).
+- Not in phase 1:
+  - GV, listed in A8. Experiment 0 and A12 settled the decision-core question on NPPAD, and porting the
+    verifier needs its own tuning grid. If it is run later, it is descriptive.
+  - The 1D-CNN: phase 2, descriptive.
+
+Measures (report `paper/tep_report.py`):
+- H1 exactly as in A13: LOFO wrong share, and in-distribution coverage on the test folds' fault windows.
+- Descriptive:
+  - in distribution: coverage, selective risk and wrong-of-all at 1 % and 0.1 %, run-level bootstrap within
+    each fault;
+  - LOFO: wrong share with the A10 family split, per fault and per family;
+  - gate false alarms on the normal windows of test runs and on the normal-operation runs;
+  - missed detections per fault.
+
+Guards: 1 and 1b (runs and window contents disjoint, holdout never read), 3 (causality, 12 runs), 4 (the time
+column is never an input; `idv_init` is asserted against every run's label), 5 (`meta.json` with commit,
+uncommitted flag and folds hash).
+
+Reading fixed now: H1 as in A13. Faults known to be hard to detect (for example IDV3, IDV9, IDV15) stay in
+(A8). Their windows mostly fail the gate, so they count as neither diagnosed nor wrong; they are reported per
+fault.
