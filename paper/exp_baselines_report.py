@@ -253,6 +253,18 @@ def main():
         nG = np.bincount(z["run_test"], weights=dG, minlength=n_all)[test_runs]
         diff_b = (M @ nT - M @ nG) / (M @ n)
         seed_rep["T_minus_GBM_82_WM"][s] = {"diff": float((nT.sum() - nG.sum()) / n.sum()), "ci": ci(diff_b)}
+    # exploratory, not specified in A12 (added after the A12 report was read): T - GBM_82_WM in LOSO per seed,
+    # paired run-level bootstrap within each left-out scenario
+    seed_rep["exploratory_loso_T_minus_GBM_82_WM"] = {}
+    for s, per in sorted(seeds_lo.items()):
+        sub = {L: ({"run_loso": z["run_loso"], "T__shared__0.01__diag_loso": z["T__shared__0.01__diag_loso"],
+                    "T__shared__0.01__pred_loso": z["T__shared__0.01__pred_loso"],
+                    "T__shared__0.01__diag_test": z["T__shared__0.01__diag_test"],
+                    **{k.replace("GBM_82_WM", REF): v for k, v in z.items() if k.startswith("GBM_82_WM__")}}, cl)
+               for L, (z, cl) in per.items()}
+        r = loso_tables(sub, ["T", REF], np.random.default_rng(SEED))[("T", "shared")]
+        seed_rep["exploratory_loso_T_minus_GBM_82_WM"][s] = {"T": r["wrong_share"], "diff": r["minus_ref"],
+                                                             "ci": r["minus_ref_ci"]}
     for stem in ("MSP", "CNN"):
         for cell in ("82_W", "82_WM"):
             vals = {}
@@ -304,7 +316,10 @@ def main():
         print(f"  {a:12s} cov {r['mean']:.3f} sd {r['sd']:.4f} [{r['min']:.3f}, {r['max']:.3f}] n={len(r['seeds'])}"
               + (f" | LOSO {lo['mean']:.3f} sd {lo['sd']:.4f} [{lo['min']:.3f}, {lo['max']:.3f}]" if lo else ""))
     for s, r in seed_rep["T_minus_GBM_82_WM"].items():
-        print(f"  seed {s}: T - GBM_82_WM = {r['diff']:+.3f} [{r['ci'][0]:+.3f}, {r['ci'][1]:+.3f}]")
+        lo = seed_rep["exploratory_loso_T_minus_GBM_82_WM"].get(s)
+        print(f"  seed {s}: in distribution T - GBM_82_WM = {r['diff']:+.3f} [{r['ci'][0]:+.3f}, {r['ci'][1]:+.3f}]"
+              + (f" | LOSO wrong share (exploratory) {lo['diff']:+.3f} [{lo['ci'][0]:+.3f}, {lo['ci'][1]:+.3f}]"
+                 if lo else ""))
 
 
 if __name__ == "__main__":
