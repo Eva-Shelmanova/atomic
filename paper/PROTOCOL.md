@@ -528,3 +528,84 @@ Rules:
   stamped 30.0 h is the activation instant and carries no fault effect yet.
 - Memory features use the sample at the activation time (onset-given) or at the detected
   onset (onset-detected) as the reference.
+
+## Addendum A12 (2026-12-16; implementation of the A8 additions on NPPAD, before any of their outputs was read)
+
+A8 named the added baselines, the sequence model and the seeds; this fixes what it left open. Data: A5.
+Designs: the experiment 0 folds (in distribution, plus the 21 probe runs) and the A3 LOSO design.
+Code: `paper/exp_baselines.py` (runs), `paper/exp_baselines_report.py` (measures). The code was debugged on
+fold 0 with only run times and the equality checks below printed; those outputs were deleted unread.
+The 1D-CNN code had not been run when this was committed (torch was still being installed). A change
+needed only to make it run is a bug fix; any change to a CNN setting below gets its own addendum before
+any CNN output is read.
+
+Common to every added arm:
+- Inputs: the four experiment 0 cells (6 or 82 parameters; window features W, or window plus event memory
+  WM), the same features as the GBM arms.
+- A window can be diagnosed only if it passes the shared deviation gate. Two variants:
+  - "shared" (primary): it must also pass the shared novelty detector, as in every experiment 0 arm, so
+    arms differ only in their score and prediction;
+  - "own": gate only, so the arm's own score is its only check for an unknown situation.
+- Threshold: diagnose if and only if score >= t, with t chosen on the tuning runs by the A1 rule (maximum
+  tuning coverage with tuning selective risk <= 1 %, and separately <= 0.1 %; `exp0.pick`), for each variant.
+- Prediction: the cell's seed-42 GBM (argmax of temperature-scaled probabilities), unless stated below.
+
+Score arms:
+- MSP: the experiment 0 GBM arms. Recomputed and asserted equal, bit for bit, to the stored experiment 0
+  (A5) and LOSO (A5) outputs: predictions, scores, diagnoses and tuning points. The shared gate and
+  novelty outputs are asserted equal as well. This checks that the added arms run on the same data,
+  folds and shared parts.
+- ENERGY: log-sum-exp of the GBM's raw multiclass outputs, temperature 1 (Liu et al. 2020).
+- MAHA: missing event-memory deltas (not yet observed) set to 0, features standardised on fitting windows
+  (constant ones dropped); class means and one shared covariance on fitting windows, with Ledoit-Wolf
+  shrinkage; score = minus the smallest squared class Mahalanobis distance (Lee et al. 2018, on features).
+- KNN: the same standardised features; score = minus the Euclidean distance to the 50th nearest fitting
+  window (Sun et al. 2022).
+- ENSMI, ENSMSP: GBMs with model seeds 42-46, each temperature-scaled on the tuning runs; prediction =
+  argmax of the mean probability. The only randomness in scikit-learn's HistGradientBoosting here is its
+  early-stopping split (10 % of fitting windows, on above 10,000 windows), so members differ by that alone;
+  this is the A8 definition and is reported as such. ENSMI (primary, "disagreement"): minus the mutual
+  information (entropy of the mean minus mean member entropy). ENSMSP (secondary): maximum mean probability.
+- CONF, CONFX: class-conditional split conformal on the uncalibrated seed-42 GBM probabilities;
+  nonconformity 1 - p(true class); calibration windows = the tuning windows that can be diagnosed in the
+  variant; quantile of class c = the ceil((n_c + 1)(1 - alpha))-th smallest score (none if that exceeds n_c,
+  so c is always in the set); a diagnosis only when the set holds one class, which is the prediction.
+  - CONF (primary): alpha from {0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, ..., 0.50} chosen by the A1 rule
+    on the tuning runs, which then serve as both calibration and selection set (optimistic; stated).
+  - CONFX (secondary): alpha fixed at 0.01 and 0.001, the textbook use. Its guarantee (true class outside
+    the set for at most alpha of each class's windows) bounds wrong-of-all, not selective risk, and needs
+    exchangeable windows; windows of one run are not exchangeable.
+
+1D-CNN (A8 item 2):
+- Input: the raw 12-point window of the cell's channels, scaled with the fitting-run mean and standard
+  deviation (the experiment 0 normalisation). Windows are asserted identical to the experiment 0 windows
+  (guard 1b hashes). WM appends the cell's event-memory deltas (missing = 0) after the convolutions.
+- Network: two 1-D convolutions (64 filters, kernel 3, padding 1, ReLU), flattened (64 x 12), memory
+  appended, a dense layer of 128 with ReLU and dropout 0.2, a dense output layer over the classes.
+- Training: cross-entropy without class weights, Adam (learning rate 1e-3, weight decay 1e-4), batch 256,
+  at most 60 epochs; early stopping on the tuning-run cross-entropy (patience 8, best epoch kept); then
+  temperature on the tuning runs and abstention on the maximum probability, as for the GBM. CPU,
+  deterministic algorithms.
+- All four cells, in distribution, probes and LOSO. The settings are not tuned: the CNN is one reasonable
+  sequence model, not an optimised one, and the paper says so.
+
+Seeds (A8 item 3):
+- All nine experiment 0 arms re-run through `exp0.fit_score` with model seeds 43-46 (seed 42 is experiment 0
+  itself), in distribution and LOSO. Only the GBM seed changes; for GV and T this changes the generator's
+  hypotheses. The single-seed MSP arms of the baseline run must equal these GBM outputs (asserted in the report).
+- CNN: model seeds 42-46 in distribution for the two 82-parameter cells; seed 42 only elsewhere.
+- Reported per arm: mean, standard deviation, minimum and maximum over the five seeds of in-distribution
+  coverage at the 1 % point and of the LOSO wrong share, and T - GBM_82_WM (with its CI) per seed.
+
+Measures, as for experiment 0, A3, A5 item 5 and A6:
+- In distribution: pooled out-of-fold coverage, selective risk and wrong-of-all at the 1 % and 0.1 % points,
+  95 % CI by the run-level bootstrap of `exp0_report.py` (same resamples), and the paired coverage
+  difference to GBM_82_WM.
+- Probes: number of the 21 probe runs with any diagnosis, and the share of windows.
+- LOSO: wrong share with a run-level bootstrap within each left-out scenario, paired across arms; the
+  paired difference to GBM_82_WM; the A6 family split (exploratory, as in A6); coverage on the fold-0 runs
+  of the trained scenarios.
+
+Reading fixed now: these rows are added comparisons. They do not change the section 3 decision (taken on
+seed 42, as-published data) or the A3 measures; the seed spread qualifies that decision and is reported
+next to it. No threshold for a "large" difference is set.
