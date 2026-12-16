@@ -65,7 +65,9 @@ def exp0_view(z: dict, part: str) -> dict:
 
 
 # ---------------------------------------------------------------- in distribution and probes
-def indist_tables(c: dict, names, run_sc, n_all, M, test_runs, ref_arm: str = REF):
+def indist_tables(c: dict, names, run_sc, n_all, M, test_runs, ref_arm: str = REF, same_variant: bool = False):
+    """same_variant=False: every row against the reference arm's shared variant (A12: the experiment 0 arm);
+    True: against the reference arm in the row's own variant (A13)."""
     y = c["y_test"]
     rows, cov_b = {}, {}
     for name in names:
@@ -95,14 +97,14 @@ def indist_tables(c: dict, names, run_sc, n_all, M, test_runs, ref_arm: str = RE
                     "probe_window_share": float(pdiag.mean()),
                 }
     for key, r in rows.items():
-        ref = (ref_arm, "shared", key[2])
+        ref = (ref_arm, key[1] if same_variant else "shared", key[2])
         r["coverage_minus_ref"] = r["coverage"] - rows[ref]["coverage"]
         r["coverage_minus_ref_ci"] = ci(cov_b[key] - cov_b[ref])
     return rows, cov_b
 
 
 # ---------------------------------------------------------------- LOSO
-def loso_tables(per_L: dict, names, rng, ref_arm: str = REF):
+def loso_tables(per_L: dict, names, rng, ref_arm: str = REF, same_variant: bool = False):
     """per_L: scenario -> (dict of arrays, classes). Paired run-level bootstrap within each left-out scenario."""
     groups, start, draws = [], 0, []
     order = sorted(per_L)
@@ -143,9 +145,10 @@ def loso_tables(per_L: dict, names, rng, ref_arm: str = REF):
                 "test_coverage_mean": float(np.mean(test_cov)),
             }
     for key, r in rows.items():
-        if (ref_arm, "shared") in boots:
-            r["minus_ref"] = r["wrong_share"] - rows[(ref_arm, "shared")]["wrong_share"]
-            r["minus_ref_ci"] = ci(boots[key] - boots[(ref_arm, "shared")])
+        rk = (ref_arm, key[1] if same_variant else "shared")
+        if rk in boots:
+            r["minus_ref"] = r["wrong_share"] - rows[rk]["wrong_share"]
+            r["minus_ref_ci"] = ci(boots[key] - boots[rk])
     return rows
 
 

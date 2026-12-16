@@ -47,8 +47,8 @@ def main():
             tag = "" if s == 42 else f"s{s}"
             ref = f"MSP{tag}_{cell}"
             names = [ref, f"CONF{tag}_{cell}", f"CONFX{tag}_{cell}"]
-            rows, _ = indist_tables(c, names, run_sc, n_all, M, test_runs, ref_arm=ref)
-            lrows = loso_tables(per_L, names, np.random.default_rng(SEED), ref_arm=ref)
+            rows, _ = indist_tables(c, names, run_sc, n_all, M, test_runs, ref_arm=ref, same_variant=True)
+            lrows = loso_tables(per_L, names, np.random.default_rng(SEED), ref_arm=ref, same_variant=True)
             for arm in names[1:]:
                 for v in ("shared", "own"):
                     r = {"indist": {t: {k: rows[(arm, v, t)][k] for k in
