@@ -311,8 +311,8 @@ def load_nppad_raws(exclude_slbic125: bool = True):
     excl = set(exp0.exclude_a5())
     ds = NPPADDataset()
     labels = json.loads((ds.directory / "labels.json").read_text())
-    channels = tuple(ds.channel_names)
-    folds = [[r for r in f if r not in excl] for f in folds_j["folds"]]
+    channels = tuple(ds.channels)
+    folds = [[r for r in folds_j["folds"][str(k)] if r not in excl] for k in range(5)]
     if exclude_slbic125:
         slbic125 = {r for r, m in labels.items() if m["scenario"] == "SLBIC" and 1 <= int(m["severity"]) <= 25}
         folds = [[r for r in f if r not in slbic125] for f in folds]
