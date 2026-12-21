@@ -51,3 +51,8 @@ node_modules/
 !reports/*.docx
 !reports/*.pdf
 !materials/**
+
+# сборка отчётов: кэш расчётов для графиков (производные данные NPPAD) и временные файлы сборки
+reports/tools/fig/.cache/
+reports/src/.*.resolved.md
+reports/src/fig/task-*.png

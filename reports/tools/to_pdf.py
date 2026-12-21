@@ -13,7 +13,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 SOFFICE = "/Applications/LibreOffice.app/Contents/MacOS/soffice"
-PROFILE = Path(tempfile.gettempdir()) / "atomic-lo-profile"
+PROFILE = Path(os.environ.get("LO_PROFILE") or Path(tempfile.gettempdir()) / "atomic-lo-profile")  # отдельный профиль — для параллельных запусков
 BASIC = r'''
 Sub ConvertWithToc(inPath As String, outPdf As String)
     Dim args(0) As New com.sun.star.beans.PropertyValue
