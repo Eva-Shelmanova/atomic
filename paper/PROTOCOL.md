@@ -740,3 +740,47 @@ uncommitted flag and folds hash).
 Reading fixed now: H1 as in A13. Faults known to be hard to detect (for example IDV3, IDV9, IDV15) stay in
 (A8). Their windows mostly fail the gate, so they count as neither diagnosed nor wrong; they are reported per
 fault.
+
+## Addendum A15 (2026-12-21; Experiment 3 design — window-level vs run-level split across model families, before any Experiment 3 run)
+
+Status since A14: Tennessee Eastman phase 1 (`paper/tep_report.py`, `paper/results/tep/report.json`) has been
+read. Confirmatory hypothesis H1 (A13 part 2) is **not supported** (`supported_at_seed_42 = False`,
+`robust_all_seeds = False`): on `all_WM` (`shared`, 1 %), `CONF` reduces LOFO wrong share (0.078 -> 0.022 at
+seed 42), but in-distribution coverage collapses by 22.0 to 44.0 pp across seeds 42-46 (well beyond the 2 pp
+bound) because hard-to-detect faults leave too few eligible tuning windows per class, forcing infinite
+class-conditional quantiles and eliminating singleton sets. The NPPAD conformal result is therefore reported
+as specific to NPPAD, and the small-\(n_c\) collapse is reported as a structural failure mode of
+class-conditional split conformal prediction under unequal fault detectability.
+
+Literature search (PROTOCOL section 6): compiled in `paper/lit_nppad.md` before running Experiment 3. Published
+numbers are quoted separately; no claim is made of reproducing any specific paper.
+
+Experiment 3 design (A5 data, development runs only, holdout never read; script `paper/exp3.py`, report
+`paper/exp3_report.py`):
+- Purpose: isolate the inflation caused by splitting overlapping windows randomly instead of grouping by run,
+  holding data, channels, windowing, and model families fixed.
+- Inputs: the 82 observable non-constant channels (`82_W` window-only and `82_WM` window + event memory;
+  12-step windows, stride 6, 56,081 windows across 874 development runs).
+- Model families (3 families, model seed 42):
+  1. **GBM**: `HistGradientBoostingClassifier` (experiment 0 settings) on `z_gen7` (+ `z_onset` for `WM`).
+  2. **1D-CNN**: exact A12 architecture (`Conv1d(C,64,3) -> ReLU -> Conv1d(64,64,3) -> ReLU -> flatten (+ mem)
+     -> Linear(128) -> ReLU -> Dropout(0.2) -> Linear(K)`) on raw standardised 12 x C windows.
+  3. **GRU**: 2-layer GRU (`hidden = 64`, `dropout = 0.2`) on raw standardised 12 x C windows, final hidden
+     state (+ mem) -> `Linear(128) -> ReLU -> Dropout(0.2) -> Linear(K)`, same optimiser (`Adam(1e-3,
+     wd=1e-4)`), batch 256, max 60 epochs, early stopping on tuning cross-entropy (patience 8), deterministic CPU.
+- Split protocols (exact same 56,081 windows, 5-fold CV, 3:1:1 fit:tune:test):
+  - `run`: the pre-registered grouped run-level folds (`paper/splits/folds.json`, guards 1 and 1b enforced;
+    normalisation fitted on fitting runs).
+  - `win`: stratified 5-fold random split over windows (`StratifiedKFold`, seed 20261215, fold k test,
+    (k+1) mod 5 tune, other 3 fit; normalisation fitted on fitting windows so only window-split leakage is
+    measured, not global scaling leakage).
+- Calibration & selective abstention: temperature scaling on tuning windows; thresholds tuned on tuning windows
+  by the A1 rule for selective risk <= 1 % and <= 0.1 %, reported under both `all` (unfiltered MSP, directly
+  comparable across protocols without run-level novelty reference sets) and `own` (shared deviation gate only).
+- Measures (pooled out-of-fold over all 56,081 windows, aligned window-for-window between protocols):
+  - plain closed-set accuracy and macro-F1;
+  - selective coverage and realised selective risk at 1 % and 0.1 %;
+  - paired inflation (`win - run`) with 95 % run-level bootstrap CIs (B = 2000, seed 20261215, resampled within
+    scenario).
+- Reading fixed now: descriptive protocol benchmark; no threshold for "large". Every arm and metric is reported.
+
