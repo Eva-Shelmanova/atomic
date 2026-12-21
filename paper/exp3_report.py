@@ -76,7 +76,7 @@ def main():
     run_sc = np.array(meta_r["run_scenarios"])
     test_runs = np.unique(runs)
     n_all = len(run_sc)
-    M = bootstrap_index(test_runs, run_sc, B, SEED)
+    M = bootstrap_index(test_runs, run_sc, np.random.default_rng(SEED))
     n_win_per_run = np.bincount(runs, minlength=n_all)[test_runs]
     Nb = M @ n_win_per_run
 

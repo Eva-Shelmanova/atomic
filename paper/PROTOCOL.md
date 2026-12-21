@@ -784,3 +784,50 @@ Experiment 3 design (A5 data, development runs only, holdout never read; script 
     scenario).
 - Reading fixed now: descriptive protocol benchmark; no threshold for "large". Every arm and metric is reported.
 
+## Addendum A16 (2026-12-21; Experiment 3 summary and TEP Phase 2 design, before SP fetch or Phase 2 is run)
+
+Experiment 3 (`paper/results/exp3/report.json`) completed cleanly on all 56,081 windows (873 runs).
+Window-level random splitting places 100 % of development runs (873/873) in both fitting and test in every
+fold (vs 0/873 under the run split) and inflates every metric:
+- Plain accuracy (`win - run`, 95 % run-level bootstrap CI): `GBM_82_W` 0.8847 -> 0.9870 (+10.23 pp [+9.09,
+  +11.38]); `CNN_82_W` 0.8796 -> 0.9129 (+3.32 pp [+2.21, +4.47]); `CNN_82_WM` 0.9564 -> 0.9924 (+3.60 pp
+  [+2.54, +4.74]); `GRU_82_W` 0.8739 -> 0.9022 (+2.83 pp [+1.66, +4.01]); `GRU_82_WM` 0.9653 -> 0.9889
+  (+2.35 pp [+1.48, +3.30]); `GBM_82_WM` 0.9976 -> 0.9999 (+0.24 pp [-0.01, +0.64]).
+- Selective coverage inflation (`all`, 1 % target): `GBM_82_W` +18.7 pp (0.808 -> 0.995), `CNN_82_W` +13.3 pp,
+  `CNN_82_WM` +15.3 pp (0.847 -> 1.000), `GRU_82_W` +11.4 pp, `GRU_82_WM` +6.0 pp. At 0.1 % target, inflation
+  reaches +20.9 pp (`GBM_82_W`), +28.9 pp (`CNN_82_W`), and +38.7 pp (`CNN_82_WM`, 0.591 -> 0.978), while
+  window splitting masks the 2-6x risk overshoot that appears on unseen runs.
+
+TEP Phase 2 design (development runs only, holdout never read; scripts `paper/tep_fetch_sp.py`,
+`paper/tep_phase2.py`, `paper/tep_phase2_report.py`):
+1. **Smoothed pre-onset memory (`all_WM_smooth`)**: to test whether Phase 1's in-distribution memory sign
+   reversal (`MSP_all_WM` 0.513 vs `MSP_all_W` 0.591) is caused by subtracting a single noisy sample at
+   30.0 h, replace the single-sample baseline with the causal 20-sample pre-onset window mean ending at
+   `onset_idx`, and replace single-sample endpoints at `onset_idx + {5, 10, 20}` with trailing 5-sample
+   means (strictly causal, guard 3 verified). Evaluated on all 5 folds alongside `all_W` and `all_WM`.
+2. **Online causal onset detection (`onset`)**: on each 199-window test run (444 runs/fold x 5 = 2,220 runs)
+   and the 4 distinct 100 h normal-operation runs, scan windows sequentially with the fold's Phase 1
+   Mahalanobis gate. Detected onset window `w_hat` is the first window with `k_persist in {1, 2}` consecutive
+   gate triggers; causal anchor sample is the last sample of window `w_hat - k_persist` (or 0 if `w_hat < k_persist`).
+   Reports pre-onset false-alarm run share, post-onset detection rate, missed-run share, detection delay in
+   hours (median, IQR, p90), normal-run trigger rate, and downstream coverage/selective risk/pre-onset false
+   diagnoses for `all_W`, `all_WM`, and `all_WM_smooth` (`shared` and `own`, 1 % and 0.1 %).
+3. **Setpoint-change transient false alarms (`sp`)**: fetch all non-100 step-profile runs under
+   `Mode1/SpVariation/SimulationCompleted/SP*/tRamp_0/SpMagnitude*` (67 runs total), ordered by `(SP index,
+   numeric magnitude)`, holding out every 5th run (13 holdout runs never fetched; 54 development runs fetched
+   to `~/Documents/datasets/tep/runs/SPV_*.npz`, manifest `paper/splits/tep_sp_subset.json`). Score all 54
+   runs x 199 windows with each of the 5 Phase 1 fold gates and classifiers (`k_persist in {1, 2}`, `shared`
+   and `own`, 1 % and 0.1 %), reporting window-level and run-level false-alarm and false-diagnosis rates.
+4. **Magnitude interpolation (M1) and extrapolation (M2)** (`mag`):
+   - M1: 50 % magnitude held out (fit on 25/75/100 % in folds 0,2,3,4; tune on 25/75/100 % in fold 1; test on
+     all 50 % development runs across all 28 faults).
+   - M2: train/tune on 25 % and 50 % (same 4:1 fold split, 27 faults excluding empty `IDV6_100` per A10); test
+     on all 100 % development runs.
+   - Arms: `MSP`, `ENERGY`, `CONF` x `{all_W, all_WM}` (`shared` and `own`, 1 % and 0.1 %), compared against
+     the matched control (exact same test runs from Phase 1 in-distribution CV) with run-level bootstrap CIs.
+5. **1D-CNN on TEP (`cnn`)**: exact A12 architecture (`Conv1d(53,64,3) -> ReLU -> Conv1d(64,64,3) -> ReLU ->
+   flatten (+ mem) -> Linear(128) -> ReLU -> Dropout(0.2) -> Linear(28)`), `all_W` and `all_WM`, seed 42,
+   5 folds, temperature-scaled MSP, `shared` and `own` at 1 % and 0.1 %, asserting exact bit-equality of
+   gate and novelty masks with Phase 1.
+
+
