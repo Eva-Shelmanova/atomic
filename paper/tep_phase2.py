@@ -150,7 +150,7 @@ def z_levelslope_arr(gen7: np.ndarray, m: np.ndarray, s: np.ndarray, idx: np.nda
     g = gen7[:, idx, :]
     lvl = (g[:, :, 2].astype(np.float64) - m[idx]) / s[idx]
     slp = g[:, :, 6].astype(np.float64) / s[idx]
-    return np.concatenate([lvl, slp], axis=1)
+    return np.stack([lvl, slp], 2).reshape(len(g), -1)
 
 
 # ---------------------------------------------------------------- Part 1: onset detected + smoothed memory + SP false alarms
@@ -220,6 +220,7 @@ def run_onset_sp(d: TEPData, keys):
         E_sm = (sm_ep[fit_ri][:, idx] / s[idx][:, None]).reshape(len(fit_ri), -1)
         Fw_fit = exp0.z_levelslope(d, m, s, idx, ctx["masks"]["fit"])
         Fw_tune = exp0.z_levelslope(d, m, s, idx, ctx["masks"]["tune"])
+        assert np.allclose(z_levelslope_arr(d.gen7[ctx["masks"]["tune"]], m, s, idx), Fw_tune, atol=1e-12), "z_levelslope_arr mismatch"
         det_raw = fit_novelty(E_raw, d.run_cls[fit_ri], Fw_fit, d.wcls[ctx["masks"]["fit"]],
                               window_stride=int(nov["window_stride"]))
         det_sm = fit_novelty(E_sm, d.run_cls[fit_ri], Fw_fit, d.wcls[ctx["masks"]["fit"]],

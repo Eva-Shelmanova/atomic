@@ -139,10 +139,11 @@ def report_onset_sp():
               f"median delay {o['delay_hours_median']:.2f} h (IQR {o['delay_hours_iqr'][0]:.2f}-{o['delay_hours_iqr'][1]:.2f} h), "
               f"100h normal runs triggered {o['normal_100h_runs_any_trigger']:.2f}")
         for cell in ("all_W", "all_WM", "all_WM_smooth"):
-            d1 = down[f"{cell}|shared|0.01"]
-            print(f"    {cell:15s} (shared, 1%): post cov {d1['post_coverage']:.3f} "
-                  f"[{d1['post_coverage_ci'][0]:.3f},{d1['post_coverage_ci'][1]:.3f}] "
-                  f"risk {d1['post_selective_risk']:.4f} | pre false-diag {d1['pre_false_diag_share']:.5f}")
+            for v in ("shared", "own"):
+                d1 = down[f"{cell}|{v}|0.01"]
+                print(f"    {cell:15s} ({v:6s}, 1%): post cov {d1['post_coverage']:.3f} "
+                      f"[{d1['post_coverage_ci'][0]:.3f},{d1['post_coverage_ci'][1]:.3f}] "
+                      f"risk {d1['post_selective_risk']:.4f} | pre false-diag {d1['pre_false_diag_share']:.5f}")
 
     # 3. Setpoint-change false alarms (54 runs x 199 windows, averaged across 5 folds)
     sp = {}
