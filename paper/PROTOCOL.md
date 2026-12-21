@@ -830,4 +830,68 @@ TEP Phase 2 design (development runs only, holdout never read; scripts `paper/te
    5 folds, temperature-scaled MSP, `shared` and `own` at 1 % and 0.1 %, asserting exact bit-equality of
    gate and novelty masks with Phase 1.
 
+## Addendum A17 (2026-12-21; TEP Phase 2 summary and Experiment 2 noise model, before Experiment 2 is run)
+
+TEP Phase 2 (`paper/results/tep_phase2/report.json`) completed cleanly on all development runs:
+- **Smoothed memory (`all_WM_smooth`)**: 1 % coverage `0.533` (`risk 0.0132`) vs `all_WM 0.513` (`0.0122`) and
+  `all_W 0.591` (`0.0100`); smoothing recovers only +2.0 pp of the -7.8 pp gap, showing the in-distribution
+  memory penalty on TEP is not purely single-sample variance.
+- **Online causal onset detection**: `k_persist = 1` triggers pre-onset false alarms on 41.4 % of fault runs
+  and 100 % of 100 h normal runs; `k_persist = 2` cuts pre-onset false alarms to 5.4 % (25 % of 100 h normal
+  runs), detects 77.4 % post-onset (median delay 1.50 h, IQR 1.00-2.50 h), and preserves `all_W` calibration
+  (`0.575` cov, `0.0092` risk, `0.00001` pre-onset false diagnoses) while `all_WM` risk doubles (`0.0196`;
+  `all_WM_smooth` `0.0293`) due to onset-anchor shift.
+- **Setpoint-change false alarms** (54 dev runs, 10,746 windows): gate fires on 58.4 % of windows (90.7 % of
+  runs); without novelty (`own`, `kp=2`, 1 %), false diagnoses hit 70.7 % of runs (`all_W`, 14.0 % of windows)
+  and 45.6 % (`all_WM`, 12.8 %); the shared novelty detector cuts false diagnoses to 0.59 % of windows (13.0 %
+  of runs) for `all_W` and 0.66 % (6.7 % of runs) for `all_WM_smooth`.
+- **Magnitude shift**: under interpolation M1 (50 % held out), `MSP_all_W` risk rises `0.0062 -> 0.0175` while
+  `MSP_all_WM` holds `0.0048`; under extrapolation M2 (25+50 % -> 100 %), `MSP_all_W` risk explodes 21x
+  (`0.0058 -> 0.1220`, `ENERGY_all_W 0.1243`) and `MSP_all_WM` cuts it 2.5x (`0.0480`, still 4.8x over 1 %);
+  `CONF` collapses to `0.000` coverage on both M1 and M2.
+- **1D-CNN**: `CNN_all_W` matches GBM (`0.592` cov at `0.0100` risk; 0.1 %: `0.516` at `0.0010`) and replicates
+  the exact memory sign reversal (`CNN_all_WM 0.497`, `acc|elig 0.895` vs `0.950`).
+
+Experiment 2 design (PROTOCOL section 5 + A7; development runs only, holdout never read; scripts
+`paper/exp2.py`, `paper/exp2_report.py`):
+- **Noise model (locked from `paper/noise_model_proposal.md`; no plant-specific supervisor override was
+  received, so the typical NRC/Westinghouse accuracy classes and multiplier sweep are fixed here)**:
+  - Calibrated span per channel = 0.1-99.9 percentile range computed strictly on each fold's fitting runs.
+  - Accuracy classes `a` (2-sigma % of span, so `sigma_c = m * (a / 200) * span_c`):
+    - Pressure (1.0 %): `P, PSGA, PSGB, PRB, PRBA`;
+    - Temperature (1.0 %): `TAVG, THA, THB, TCA, TCB, TRB`;
+    - Level (2.0 %): `LVPZ, LSGA, LSGB, NSGA, NSGB, LVCR, LWRB, TKLV`;
+    - Flow (2.0 %): `WRCA, WRCB, WFWA, WFWB, WSTA, WSTB, WHPI, WECS, WSPY, WCSP, WCFT, WLPI, WCHG, WLD, WUP, WRLA, WRLB`;
+    - Power (2.0 %): `PWNT, PWR, QMWT, TBLD, QMGA, QMGB, HTR, QRHR, QFCL`;
+    - Radiation (20 % relative, multiplicative `val * exp(N(0, m * ln(1.20) / 2))` with 1 % span near-zero floor):
+      `RM1-RM4, RC87, RC131, STRB, STSG, STTB, DTHY, DWB`;
+    - Computed (5.0 %): `SCMA, SCMB, TSAT, VOL, VOID, DNBR, RRCA, RRCB, RRCO, PPM, CNH2`;
+    - Simulator internal states not measured in a plant (5.0 %, per author decision 2026-12-15):
+      `RHBR, RHMT, RHFL, RHRD, RH, TF, TFSB, TFPK, TPCT, FRCL, FRZR, MH2, HUP, RBLK, SGLK, MDBR, MCRT, MGAS, TDBR, TSLP, TCRT`.
+  - Noise multipliers `m in {0, 0.5, 1.0, 2.0}` plus secondary `m1_dd` (`m = 1` + per-channel linear drift to
+    `+/- a %` of span over the run + independent 1 % per-run channel freeze/dropout from a random step).
+- **Prefix & data rules (section 5, A7)**:
+  - Prefix length `L_r ~ U{5..60}` drawn deterministically per run; `L_r` copies of `raw[0]` prepended before
+    corrupting every step independently.
+  - Primary analysis excludes `SLBIC/1-25` (854 dev runs, 5 folds) and excludes the 7 start-up artefact
+    channels (`WECS, HTR, RHMT, RHFL, RH, WCHG, RBLK`) from onset monitoring (kept as classifier inputs).
+  - Three sensitivity runs at `m = 1`: `inc_slbic125` (all 874 runs), `inc_artefact7` (monitor all 82 channels),
+    and `plant_only` (drop the 21 unmeasured simulator internal states from both onset detection and classifiers).
+  - Secondary check on the `Normal` probe run across all conditions.
+- **Causal onset detectors (guard 3 verified)**:
+  1. `thesis_rel1`: frozen thesis 1 % relative-threshold `AnomalyGate` + `stationary_points(lookback=6)` from
+     `atomic/diagnostics/onset.py`.
+  2. `robust_z`: causal top-5 channel mean squared z-score comparing trailing 3-step mean to running prefix mean
+     (variance-normalised by `1/3 + 1/(t-2)`), persistence `k_persist = 2`. Per-channel noise scale fitted on
+     inner fitting prefixes (or nominal `m = 1` class spec under clean training); threshold tuned strictly on
+     tuning prefixes for <= 1 % per-run false-onset rate.
+- **Training regimes & classifiers**: `clean_train` (fit on `m = 0`, test on all 5 conditions) and `noisy_train`
+  (fit & test at same condition for `m0.5, m1, m2, m1_dd`), for `MSP_82_W`, `MSP_82_WM`, and `MSP_82_WM_smooth`
+  (prefix-mean baseline + trailing 3-step delta endpoints), temperature-scaled at 1 % and 0.1 % target risk.
+- **Reported metrics**: onset false-in-prefix rate, missed rate, `|t_hat - t_true|` (median, IQR, p90);
+  downstream coverage, selective risk, wrong-of-all (with 95 % run-level bootstrap CIs); LOCA vs LOCAC
+  separation and swap share; and errors stratified by time since onset (`0-120 s`, `120-300 s`, `300-600 s`,
+  `>600 s`, per A7).
+
+
 
