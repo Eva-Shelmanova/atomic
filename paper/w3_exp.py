@@ -345,7 +345,7 @@ def run_split_hierarchy(meta: dict, Xs: dict[int, np.ndarray]) -> dict:
         d_tune = extract_windows(tune_r, Xs, mu, sd, keep, "post")
         d_test = extract_windows(test_r, Xs, mu, sd, keep, "post")
 
-        clf = make_model(SEED)
+        clf = make_model("hgb", SEED)
         clf.fit(d_fit["W"], d_fit["y"])
         p_tune = clf.predict_proba(d_tune["W"])
         p_test = clf.predict_proba(d_test["W"])
@@ -422,7 +422,7 @@ def run_split_hierarchy(meta: dict, Xs: dict[int, np.ndarray]) -> dict:
         W_tune = feat_batch(raw_slices[m_tune])
         W_test = feat_batch(raw_slices[m_test])
 
-        clf = make_model(SEED)
+        clf = make_model("hgb", SEED)
         clf.fit(W_fit, wy[m_fit])
         p_tune = clf.predict_proba(W_tune)
         p_test = clf.predict_proba(W_test)
@@ -484,7 +484,7 @@ def run_split_hierarchy(meta: dict, Xs: dict[int, np.ndarray]) -> dict:
         y_tune_m = np.array([remap[c] for c in d_tune["y"][tune_seen]], np.int32)
         y_test_m = np.array([remap[c] for c in d_test["y"][test_seen]], np.int32)
 
-        clf = make_model(SEED)
+        clf = make_model("hgb", SEED)
         clf.fit(d_fit["W"], y_fit_m)
         p_tune = clf.predict_proba(d_tune["W"][tune_seen])
         p_test = clf.predict_proba(d_test["W"][test_seen])
@@ -655,7 +655,7 @@ def run_boost_b(meta: dict, Xs: dict[int, np.ndarray]) -> dict:
         counts_sh = {str(TRAIN_CLASSES[c]): int(((d_tune["y"] == c) & g_tune & n_tune).sum()) for c in range(K)}
         gate_stats["cal_class_counts"].append({"fold": k, "all": counts_all, "shared": counts_sh})
 
-        clf = make_model(SEED)
+        clf = make_model("hgb", SEED)
         clf.fit(d_fit["W"], d_fit["y"])
         p_tune = clf.predict_proba(d_tune["W"])
         p_test = clf.predict_proba(d_test["W"])
@@ -761,7 +761,7 @@ def run_boost_b(meta: dict, Xs: dict[int, np.ndarray]) -> dict:
         n_id = score_maha(d_id["W"], np_) <= n_thr
         n_oo = score_maha(d_oo["W"], np_) <= n_thr
 
-        clf = make_model(SEED)
+        clf = make_model("hgb", SEED)
         clf.fit(d_fit["W"], yf)
         p_tu = clf.predict_proba(d_tune["W"])
         p_id = clf.predict_proba(d_id["W"])
@@ -987,16 +987,16 @@ def run_boost_a(meta: dict, Xs: dict[int, np.ndarray]) -> dict:
             continue
 
         # Train W (window-only) & WM_oracle (oracle onset memory)
-        clf_w = make_model(SEED)
+        clf_w = make_model("hgb", SEED)
         clf_w.fit(d_fit_orc["W"], remap_y(d_fit_orc["y"]))
-        clf_wm_orc = make_model(SEED)
+        clf_wm_orc = make_model("hgb", SEED)
         clf_wm_orc.fit(np.hstack([d_fit_orc["W"], d_fit_orc["M"]]), remap_y(d_fit_orc["y"]))
 
         # Train DOM (detected onset + tau)
         X_fit_dom = np.hstack([d_fit_det["W"], d_fit_det["M"], d_fit_det["tau"]])
         X_tune_dom = np.hstack([d_tune_det["W"], d_tune_det["M"], d_tune_det["tau"]])
         X_test_dom = np.hstack([d_test_det["W"], d_test_det["M"], d_test_det["tau"]])
-        clf_dom = make_model(SEED)
+        clf_dom = make_model("hgb", SEED)
         clf_dom.fit(X_fit_dom, remap_y(d_fit_det["y"]))
 
         # Train OJM (detected + K_jit=2 inner-fold empirical error jittered anchors)
@@ -1013,7 +1013,7 @@ def run_boost_a(meta: dict, Xs: dict[int, np.ndarray]) -> dict:
             if len(dj["y"]):
                 ojm_X_parts.append(np.hstack([dj["W"], dj["M"], dj["tau"]]))
                 ojm_y_parts.append(remap_y(dj["y"]))
-        clf_ojm = make_model(SEED)
+        clf_ojm = make_model("hgb", SEED)
         clf_ojm.fit(np.vstack(ojm_X_parts), np.concatenate(ojm_y_parts))
 
         # Helper to calibrate + tune + evaluate an arm

@@ -46,8 +46,9 @@ def downsample_5s(X: np.ndarray, cls_arr: np.ndarray) -> tuple[np.ndarray, np.nd
     nb = n // BIN_SEC
     if nb == 0:
         return np.empty((0, X.shape[1]), np.float32), np.empty((0,), np.float32)
-    X_trim = X[: nb * BIN_SEC].reshape(nb, BIN_SEC, X.shape[1])
-    # Suppress all-NaN slice warning cleanly
+    X_trim = X[: nb * BIN_SEC].reshape(nb, BIN_SEC, X.shape[1]).astype(np.float64)
+    # Treat unphysical overflow sentinels (|x| > 1e30) as missing NaN
+    X_trim = np.where(np.isfinite(X_trim) & (np.abs(X_trim) <= 1e30), X_trim, np.nan)
     valid_cnt = np.sum(np.isfinite(X_trim), axis=1)
     X_sum = np.nansum(X_trim, axis=1)
     X_ds = np.where(valid_cnt > 0, X_sum / np.maximum(valid_cnt, 1), np.nan).astype(np.float32)
@@ -70,9 +71,9 @@ def read_run(fpath: Path, expected_cls: int, is_normal: bool) -> dict | None:
     n = tbl.num_rows
     if n < BIN_SEC * 12:
         return None
-    X = np.empty((n, len(SENSOR_COLS)), np.float32)
+    X = np.empty((n, len(SENSOR_COLS)), np.float64)
     for j, col in enumerate(SENSOR_COLS):
-        X[:, j] = tbl[col].to_numpy(zero_copy_only=False).astype(np.float32)
+        X[:, j] = tbl[col].to_numpy(zero_copy_only=False).astype(np.float64)
     c_raw = tbl["class"].to_numpy(zero_copy_only=False).astype(np.float32)
 
     X_ds, c_ds = downsample_5s(X, c_raw)
@@ -140,14 +141,23 @@ def main() -> None:
     dev_paths = [x["path"] for x, _ in dev_entries]
     assert not (set(dev_paths) & holdout_paths), "LEAK: dev intersects holdout!"
 
-    # Checkout ONLY development files in batches of 100
-    missing = [p for p in dev_paths if not (REPO / p).exists()]
+    # Checkout ONLY development files in batches of 50 with retry and gc.auto=0
+    missing = [p for p in dev_paths if (not (REPO / p).exists()) or ((REPO / p).stat().st_size == 0)]
     if missing:
         print(f"Checking out {len(missing)} dev Parquet files from 3w_repo...", flush=True)
-        for i in range(0, len(missing), 100):
-            batch = missing[i : i + 100]
-            subprocess.check_call(["git", "-C", str(REPO), "checkout", "HEAD", "--"] + batch)
-            print(f"  checked out {min(i + 100, len(missing))}/{len(missing)} ({time.time()-t0:.0f}s)", flush=True)
+        for i in range(0, len(missing), 50):
+            batch = missing[i : i + 50]
+            for attempt in range(4):
+                try:
+                    subprocess.check_call(
+                        ["git", "-c", "gc.auto=0", "-C", str(REPO), "checkout", "HEAD", "--"] + batch
+                    )
+                    break
+                except subprocess.CalledProcessError:
+                    if attempt == 3:
+                        raise
+                    time.sleep(3 * (attempt + 1))
+            print(f"  checked out {min(i + 50, len(missing))}/{len(missing)} ({time.time()-t0:.0f}s)", flush=True)
 
     # HARD GUARD: confirm ZERO holdout files exist on disk
     present_holdout = [p for p in holdout_paths if (REPO / p).exists()]
