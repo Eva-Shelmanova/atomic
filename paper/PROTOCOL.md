@@ -927,6 +927,56 @@ All development experiments (Exp 0, Exp 1, Shortcut S, Baselines, TEP Phase 1, E
 now complete. Holdout runs (222 NPPAD, 567 TEP fault, 13 TEP setpoint) remain untouched pending a freeze
 addendum (PROTOCOL section 7).
 
+## Addendum A19 (2026-12-22; Methodological Boosts A & B pre-registered before running)
+
+Two failure modes established in development experiments motivate two principled, zero-extra-hyperparameter
+methodological fixes, pre-registered here before any boost code is run (all development folds only; holdout
+remains untouched):
+
+### Boost B — Detectability-Aware Selective Conformal Prediction (`DACP`, `paper/boost_b.py`, `paper/boost_b_report.py`)
+- **Proposition 1 (Finite-sample collapse boundary of class-conditional split conformal)**: Under singleton-set
+  abstention at level `alpha`, if any class `c*` has fewer than `n_min(alpha) = ceil((1 - alpha) / alpha)`
+  eligible calibration windows (e.g., `n_c* <= 99` at `alpha = 0.01`), then `ceil((n_c* + 1)(1 - alpha)) > n_c*`,
+  so `q_c*(alpha) = +inf` and `c*` enters every prediction set `C_alpha(x)`. Consequently, no class `c != c*`
+  can ever form a singleton, collapsing overall singleton coverage toward zero even on abundant classes.
+- **Proposed fixes** (partitioning classes strictly on the calibration split into feasible `K_+ = {c : n_c >= n_min}`
+  and under-sampled `K_- = {c : n_c < n_min}`, with pooled marginal quantile `q_pool(alpha)`):
+  1. `DACP_S` (Empirical-Bayes shrinkage): exact `q_c(alpha)` for `c in K_+`; for `c in K_-`,
+     `q_c^EB = lambda_c * q_c^emp(alpha) + (1 - lambda_c) * q_pool(alpha)` with `lambda_c = n_c / (n_c + n_min)`.
+  2. `DACP_A` (Certified feasible-set abstention): exact `q_c(alpha)` for `c in K_+`; blocking threshold
+     `q_pool(alpha)` for `c in K_-`; abstain whenever the singleton class lies in `K_-` (preserving exact
+     finite-sample per-class conformal validity for every diagnosed class in `K_+`).
+  3. Baselines on identical probabilities: `MSP` (temperature-scaled), `MCONF` (pooled marginal conformal),
+     standard `CONF`/`CONFX` (reproducing Phase 1 / A12), plus fixed-alpha `DACPX_S`/`DACPX_A`.
+- **Evaluation**: NPPAD (`indist` + `LOSO`, `82_W` and `82_WM`), TEP (`indist` + `LOFO` + `M1`/`M2` magnitude
+  shift, `all_W` and `all_WM`), `shared` and `own`, 1 % and 0.1 % target risk.
+- **Pre-registered confirmatory criteria for H2 (Boost B on TEP, `all_WM`, `shared`, 1 % target, seed 42)**:
+  `DACP_S` or `DACP_A` achieves (a) zero collapsed folds (`0` of 5 folds at zero coverage, vs 3/5 for `CONF`),
+  (b) in-distribution coverage within 3 pp of `MSP_all_WM` (recovering the -31.3 pp collapse of `CONF`), and
+  (c) strictly lower LOFO wrong-diagnosis share than `MSP_all_WM` (upper 95 % CI of `d_OOD < 0`).
+
+### Boost A — Detected-Onset & Onset-Jitter-Aware Memory (`DOM`, `OJM`, `OJM_ENS`, `OJM_GATE`; `paper/boost_a_nppad.py`, `paper/boost_a_tep.py`, `paper/boost_a_report.py`)
+- **Problem**: Oracle-trained event-onset memory (`WM`) fails under realistic causal onset detection because
+  causal detectors fire with non-zero delay (`~8` steps on NPPAD, `~1.5 h` on TEP) or occasional pre-onset
+  false alarms, shifting the latched memory anchor (`risk 0.0046 -> 0.1516` on NPPAD `m1`; `0.0132 -> 0.0293`
+  on TEP `kp=2`).
+- **Proposed fixes** (strictly causal, fitted & tuned inside each fold using that fold's causal onset detector):
+  1. `DOM`: train and tune smoothed event memory + causal elapsed-time feature `tau = end - t_anchor` strictly
+     on causally detected onsets inside each fold (`robust_z` on NPPAD; `kp=2` Mahalanobis gate on TEP).
+  2. `OJM`: augment fitting runs with `K_jit` extra causal anchors sampled from the inner-fold empirical
+     detection-error distribution (`K_jit = 3` on NPPAD, `K_jit = 2` on TEP), tuned on detected-onset tuning runs.
+  3. `OJM_ENS` & `OJM_GATE`: dual-head pairings with onset-invariant window-only `W`:
+     `OJM_ENS` averages calibrated probabilities `0.5 * (p_OJM + p_W)`; `OJM_GATE` uses agreement-gated
+     confidence (`p_OJM` when `argmax(OJM) == argmax(W)`, else `0.5 * p_OJM`), swept on tuning runs with zero
+     extra hyperparameters.
+- **Pre-registered confirmatory criteria for H3 (Boost A)**:
+  - On NPPAD (`m1`, causal `robust_z`, 1 % target): `DOM`/`OJM`/`OJM_GATE` reduces realized selective risk
+    by at least 5x relative to `WM_oracle` (from `~0.15` toward `<= 0.025`) while maintaining LOCA/LOCAC
+    separation strictly superior to window-only `W` (`loca_swap` < half of `W`).
+  - On TEP (online `kp=2`, `shared`, 1 % target): restores realized selective risk from `WM_oracle` (`0.0293`)
+    to `<= 0.015` while maintaining low setpoint-change false diagnoses on the 54 SP runs.
+
+
 
 
 
