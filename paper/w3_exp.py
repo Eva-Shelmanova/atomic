@@ -97,6 +97,25 @@ def scale_run(X: np.ndarray, mu: np.ndarray, sd: np.ndarray, keep: np.ndarray) -
     return np.ascontiguousarray(((X[:, keep] - mu[keep]) / sd[keep]).astype(np.float32))
 
 
+def fit_hgb_finite(W_fit: np.ndarray, y_fit: np.ndarray):
+    """Fit HGB after dropping columns that are entirely non-finite on the fitting windows (A23).
+
+    sklearn 1.9.1 HistGradientBoosting binning crashes on all-NaN columns. A channel can be
+    kept by the raw-trace scaler and still be unobserved in post-onset fitting windows.
+    The mask is computed on the fitting matrix only and reused at prediction time.
+    """
+    mask = np.any(np.isfinite(W_fit), axis=0)
+    if not np.any(mask):
+        raise RuntimeError("HGB fitting matrix has no finite feature columns")
+    clf = make_model("hgb", SEED)
+    clf.fit(np.ascontiguousarray(W_fit[:, mask]), y_fit)
+    return clf, mask
+
+
+def predict_hgb_finite(clf, mask: np.ndarray, W: np.ndarray) -> np.ndarray:
+    return clf.predict_proba(np.ascontiguousarray(W[:, mask]))
+
+
 def z_gen7_nan(W: np.ndarray) -> np.ndarray:
     """NaN-safe 7 window statistics per channel (mean, std, min, max, last, slope, diff_std).
     W has shape (WIN_LEN, C), already standardised on fitting runs. Strictly causal.
@@ -347,10 +366,9 @@ def run_split_hierarchy(meta: dict, Xs: dict[int, np.ndarray]) -> dict:
         d_tune = extract_windows(tune_r, Xs, mu, sd, keep, "post")
         d_test = extract_windows(test_r, Xs, mu, sd, keep, "post")
 
-        clf = make_model("hgb", SEED)
-        clf.fit(d_fit["W"], d_fit["y"])
-        p_tune = clf.predict_proba(d_tune["W"])
-        p_test = clf.predict_proba(d_test["W"])
+        clf, mask = fit_hgb_finite(d_fit["W"], d_fit["y"])
+        p_tune = predict_hgb_finite(clf, mask, d_tune["W"])
+        p_test = predict_hgb_finite(clf, mask, d_test["W"])
         T = fit_temperature(p_tune, d_tune["y"])
         cp_tune = softmax_temperature(p_tune, T)
         cp_test = softmax_temperature(p_test, T)
@@ -424,10 +442,9 @@ def run_split_hierarchy(meta: dict, Xs: dict[int, np.ndarray]) -> dict:
         W_tune = feat_batch(raw_slices[m_tune])
         W_test = feat_batch(raw_slices[m_test])
 
-        clf = make_model("hgb", SEED)
-        clf.fit(W_fit, wy[m_fit])
-        p_tune = clf.predict_proba(W_tune)
-        p_test = clf.predict_proba(W_test)
+        clf, mask = fit_hgb_finite(W_fit, wy[m_fit])
+        p_tune = predict_hgb_finite(clf, mask, W_tune)
+        p_test = predict_hgb_finite(clf, mask, W_test)
         T = fit_temperature(p_tune, wy[m_tune])
         cp_tune = softmax_temperature(p_tune, T)
         cp_test = softmax_temperature(p_test, T)
@@ -486,10 +503,9 @@ def run_split_hierarchy(meta: dict, Xs: dict[int, np.ndarray]) -> dict:
         y_tune_m = np.array([remap[c] for c in d_tune["y"][tune_seen]], np.int32)
         y_test_m = np.array([remap[c] for c in d_test["y"][test_seen]], np.int32)
 
-        clf = make_model("hgb", SEED)
-        clf.fit(d_fit["W"], y_fit_m)
-        p_tune = clf.predict_proba(d_tune["W"][tune_seen])
-        p_test = clf.predict_proba(d_test["W"][test_seen])
+        clf, mask = fit_hgb_finite(d_fit["W"], y_fit_m)
+        p_tune = predict_hgb_finite(clf, mask, d_tune["W"][tune_seen])
+        p_test = predict_hgb_finite(clf, mask, d_test["W"][test_seen])
         T = fit_temperature(p_tune, y_tune_m)
         cp_tune = softmax_temperature(p_tune, T)
         cp_test = softmax_temperature(p_test, T)
@@ -657,12 +673,11 @@ def run_boost_b(meta: dict, Xs: dict[int, np.ndarray]) -> dict:
         counts_sh = {str(TRAIN_CLASSES[c]): int(((d_tune["y"] == c) & g_tune & n_tune).sum()) for c in range(K)}
         gate_stats["cal_class_counts"].append({"fold": k, "all": counts_all, "shared": counts_sh})
 
-        clf = make_model("hgb", SEED)
-        clf.fit(d_fit["W"], d_fit["y"])
-        p_tune = clf.predict_proba(d_tune["W"])
-        p_test = clf.predict_proba(d_test["W"])
-        p_ood = clf.predict_proba(d_ood["W"])
-        p_norm = clf.predict_proba(dn_test["W"])
+        clf, mask = fit_hgb_finite(d_fit["W"], d_fit["y"])
+        p_tune = predict_hgb_finite(clf, mask, d_tune["W"])
+        p_test = predict_hgb_finite(clf, mask, d_test["W"])
+        p_ood = predict_hgb_finite(clf, mask, d_ood["W"])
+        p_norm = predict_hgb_finite(clf, mask, dn_test["W"])
 
         ok_map = {
             "all": (np.ones(len(p_tune), bool), np.ones(len(p_test), bool), np.ones(len(p_ood), bool), np.ones(len(p_norm), bool)),
@@ -763,11 +778,10 @@ def run_boost_b(meta: dict, Xs: dict[int, np.ndarray]) -> dict:
         n_id = score_maha(d_id["W"], np_) <= n_thr
         n_oo = score_maha(d_oo["W"], np_) <= n_thr
 
-        clf = make_model("hgb", SEED)
-        clf.fit(d_fit["W"], yf)
-        p_tu = clf.predict_proba(d_tune["W"])
-        p_id = clf.predict_proba(d_id["W"])
-        p_oo = clf.predict_proba(d_oo["W"])
+        clf, mask = fit_hgb_finite(d_fit["W"], yf)
+        p_tu = predict_hgb_finite(clf, mask, d_tune["W"])
+        p_id = predict_hgb_finite(clf, mask, d_id["W"])
+        p_oo = predict_hgb_finite(clf, mask, d_oo["W"])
 
         ok_map = {
             "all": (np.ones(len(p_tu), bool), np.ones(len(p_id), bool), np.ones(len(p_oo), bool)),
@@ -989,17 +1003,15 @@ def run_boost_a(meta: dict, Xs: dict[int, np.ndarray]) -> dict:
             continue
 
         # Train W (window-only) & WM_oracle (oracle onset memory)
-        clf_w = make_model("hgb", SEED)
-        clf_w.fit(d_fit_orc["W"], remap_y(d_fit_orc["y"]))
-        clf_wm_orc = make_model("hgb", SEED)
-        clf_wm_orc.fit(np.hstack([d_fit_orc["W"], d_fit_orc["M"]]), remap_y(d_fit_orc["y"]))
+        clf_w, mask_w = fit_hgb_finite(d_fit_orc["W"], remap_y(d_fit_orc["y"]))
+        X_fit_wm = np.hstack([d_fit_orc["W"], d_fit_orc["M"]])
+        clf_wm_orc, mask_wm = fit_hgb_finite(X_fit_wm, remap_y(d_fit_orc["y"]))
 
         # Train DOM (detected onset + tau)
         X_fit_dom = np.hstack([d_fit_det["W"], d_fit_det["M"], d_fit_det["tau"]])
         X_tune_dom = np.hstack([d_tune_det["W"], d_tune_det["M"], d_tune_det["tau"]])
         X_test_dom = np.hstack([d_test_det["W"], d_test_det["M"], d_test_det["tau"]])
-        clf_dom = make_model("hgb", SEED)
-        clf_dom.fit(X_fit_dom, remap_y(d_fit_det["y"]))
+        clf_dom, mask_dom = fit_hgb_finite(X_fit_dom, remap_y(d_fit_det["y"]))
 
         # Train OJM (detected + K_jit=2 inner-fold empirical error jittered anchors)
         rng_j = np.random.default_rng(SEED + 100 * k)
@@ -1015,8 +1027,7 @@ def run_boost_a(meta: dict, Xs: dict[int, np.ndarray]) -> dict:
             if len(dj["y"]):
                 ojm_X_parts.append(np.hstack([dj["W"], dj["M"], dj["tau"]]))
                 ojm_y_parts.append(remap_y(dj["y"]))
-        clf_ojm = make_model("hgb", SEED)
-        clf_ojm.fit(np.vstack(ojm_X_parts), np.concatenate(ojm_y_parts))
+        clf_ojm, mask_ojm = fit_hgb_finite(np.vstack(ojm_X_parts), np.concatenate(ojm_y_parts))
 
         # Helper to calibrate + tune + evaluate an arm
         def _eval_arm(arm_name: str, p_tu_raw: np.ndarray, y_tu: np.ndarray, p_te_raw: np.ndarray, y_te: np.ndarray, r_te: np.ndarray, already_cal: bool = False):
@@ -1036,20 +1047,20 @@ def run_boost_a(meta: dict, Xs: dict[int, np.ndarray]) -> dict:
 
         # Oracle-evaluated baselines
         y_tu_o, y_te_o = remap_y(d_tune_orc["y"]), remap_y(d_test_orc["y"])
-        _eval_arm("W_orc", clf_w.predict_proba(d_tune_orc["W"]), y_tu_o, clf_w.predict_proba(d_test_orc["W"]), y_te_o, d_test_orc["rid"])
+        _eval_arm("W_orc", predict_hgb_finite(clf_w, mask_w, d_tune_orc["W"]), y_tu_o, predict_hgb_finite(clf_w, mask_w, d_test_orc["W"]), y_te_o, d_test_orc["rid"])
         _eval_arm("WM_orc_on_orc",
-                  clf_wm_orc.predict_proba(np.hstack([d_tune_orc["W"], d_tune_orc["M"]])), y_tu_o,
-                  clf_wm_orc.predict_proba(np.hstack([d_test_orc["W"], d_test_orc["M"]])), y_te_o, d_test_orc["rid"])
+                  predict_hgb_finite(clf_wm_orc, mask_wm, np.hstack([d_tune_orc["W"], d_tune_orc["M"]])), y_tu_o,
+                  predict_hgb_finite(clf_wm_orc, mask_wm, np.hstack([d_test_orc["W"], d_test_orc["M"]])), y_te_o, d_test_orc["rid"])
 
         # Detected-onset evaluation (note: WM_orc_on_det uses its oracle-tuned T & threshold, matching real deployment!)
         y_tu_d, y_te_d = remap_y(d_tune_det["y"]), remap_y(d_test_det["y"])
-        cp_w_tu, cp_w_te = _eval_arm("W_det", clf_w.predict_proba(d_tune_det["W"]), y_tu_d, clf_w.predict_proba(d_test_det["W"]), y_te_d, d_test_det["rid"])
+        cp_w_tu, cp_w_te = _eval_arm("W_det", predict_hgb_finite(clf_w, mask_w, d_tune_det["W"]), y_tu_d, predict_hgb_finite(clf_w, mask_w, d_test_det["W"]), y_te_d, d_test_det["rid"])
 
         # WM_orc_on_det: temperature & threshold fitted on oracle tuning set, applied to detected-onset test windows
-        p_wm_tu_orc = clf_wm_orc.predict_proba(np.hstack([d_tune_orc["W"], d_tune_orc["M"]]))
+        p_wm_tu_orc = predict_hgb_finite(clf_wm_orc, mask_wm, np.hstack([d_tune_orc["W"], d_tune_orc["M"]]))
         T_wm = fit_temperature(p_wm_tu_orc, y_tu_o)
         cp_wm_tu_orc = softmax_temperature(p_wm_tu_orc, T_wm)
-        cp_wm_te_det = softmax_temperature(clf_wm_orc.predict_proba(np.hstack([d_test_det["W"], d_test_det["M"]])), T_wm)
+        cp_wm_te_det = softmax_temperature(predict_hgb_finite(clf_wm_orc, mask_wm, np.hstack([d_test_det["W"], d_test_det["M"]])), T_wm)
         for tgt in TARGETS_W3:
             thr, _, _, _ = tune_msp_threshold(cp_wm_tu_orc, y_tu_o, np.ones(len(y_tu_o), bool), tgt)
             oof["WM_orc_on_det"][str(tgt)]["diag"].append(cp_wm_te_det.max(1) >= thr)
@@ -1058,8 +1069,8 @@ def run_boost_a(meta: dict, Xs: dict[int, np.ndarray]) -> dict:
             oof["WM_orc_on_det"][str(tgt)]["rid"].append(d_test_det["rid"])
 
         # Boost A arms: DOM, OJM, OJM_ENS, OJM_GATE
-        _eval_arm("DOM", clf_dom.predict_proba(X_tune_dom), y_tu_d, clf_dom.predict_proba(X_test_dom), y_te_d, d_test_det["rid"])
-        cp_ojm_tu, cp_ojm_te = _eval_arm("OJM", clf_ojm.predict_proba(X_tune_dom), y_tu_d, clf_ojm.predict_proba(X_test_dom), y_te_d, d_test_det["rid"])
+        _eval_arm("DOM", predict_hgb_finite(clf_dom, mask_dom, X_tune_dom), y_tu_d, predict_hgb_finite(clf_dom, mask_dom, X_test_dom), y_te_d, d_test_det["rid"])
+        cp_ojm_tu, cp_ojm_te = _eval_arm("OJM", predict_hgb_finite(clf_ojm, mask_ojm, X_tune_dom), y_tu_d, predict_hgb_finite(clf_ojm, mask_ojm, X_test_dom), y_te_d, d_test_det["rid"])
 
         # OJM_ENS: 0.5 * (p_OJM + p_W)
         p_ens_tu = 0.5 * (cp_ojm_tu + cp_w_tu)

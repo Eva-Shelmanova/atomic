@@ -1050,6 +1050,27 @@ view vs a contiguous copy differed at float32 roundoff. Fix: `scale_run` now ret
 and Guard 3 uses `allclose(rtol=1e-5, atol=1e-6)` rather than exact equality. No design, split, or
 metric change. 3W experiments start only after this addendum is committed and Guard 3 passes.
 
+## Addendum A23 (2026-12-22; 3W HGB all-NaN columns, before any 3W Boost B/A metrics are written)
+
+The first 3W run after A22 completed Guard 3 and the pre-registered split hierarchy, then aborted
+inside `run_boost_b` at the real 7-class LOFO loop (`paper/w3_exp.py` `clf.fit`). No Boost B or
+Boost A metrics were written (`paper/results/w3/` remained empty). The aborted split log line is
+discarded; split, Boost B, and Boost A are re-run after this addendum.
+
+Diagnosis used only the development cache and fitting-window feature matrices (no model fitted, no
+accuracy computed): leave-one-fault-out holding class 8 yields 14 all-NaN window-statistic columns
+(`mean/std/min/max/last/slope/diff_std` of kept-channel indices 10 and 16 among 19 kept channels).
+The raw-trace scaler can keep a channel that has finite variance somewhere on the fitting traces
+while that channel is never finite in the post-onset fitting windows. sklearn 1.9.1
+`HistGradientBoostingClassifier` binning then crashes (`window shape cannot be larger than input
+array shape`) because `np.unique` of the remaining finite values is empty. Other LOFO holds and
+the five in-distribution Boost B / run-level split folds had zero all-NaN columns.
+
+Fix (implementation only): before every HGB fit in `paper/w3_exp.py`, drop columns that are
+entirely non-finite on the fitting matrix and apply the same mask at tune/test/OOD/normal
+prediction. No split, target, arm, or confirmatory-criterion change. Holdout files remain absent
+from disk. 3W experiments restart only after this addendum is committed.
+
 
 
 
