@@ -1238,6 +1238,40 @@ cross-dataset result is evaluative: on real 3W wells, run-level accuracy 0.965 c
 under well holdout, below majority 0.743, while NPPAD and TEP have no physical-asset split of this
 kind. These development results still do not justify a holdout freeze.
 
+## Addendum A30 (2026-12-22; paper identity and 3W support diagnostics, before any A30 output is read)
+
+Paper identity, locked before these diagnostics: write an evaluation paper for TMLR. No further
+method cycle is started here. The 3W headline "well accuracy about 0.15, below majority 0.74" is
+**not** adopted. It may partly reflect test classes with little or no training-well support.
+
+The following checks are diagnostic, because the A20/A26/A28 well-split accuracies have already
+been seen. They use development labels, folds, and cache metadata only. No new sensor classifier
+is fitted in the first A30 pass. Holdout parquet files are not read. Holdout well IDs may be read
+from `paper/splits/w3_split.json` filenames only.
+
+1. Tabulate development wells per class, including the five multi-class wells.
+2. Reconstruct the A20/A26 well split (`GroupKFold`, tune fold `(k+1) mod 5`) and, for every
+   evaluation window, record how many **fitting** wells contain that window's class. Report
+   window counts and majority accuracy separately for support 0, 1, and ≥2 fitting wells.
+3. Under the run split, predict each test run by its well's majority class among that fold's
+   fitting runs, using no sensor values. Also report the training-fold global majority baseline.
+   If the no-sensor well-majority predictor is near the sensor run-split accuracy 0.965, that
+   comparison becomes the candidate key figure.
+4. Report window-weighted, macro-class, and per-well summaries for these no-sensor predictors.
+5. Reconcile A20 well accuracy 0.182 (`n=30362`, 498 unseen-class windows dropped) with A26
+   well accuracy 0.152 (`n=30362`) by comparing window counts, class mix, and pipeline differences
+   already recorded in code: A26 applies an extra column standardisation and a well-split
+   `seen_classes` remap.
+6. From split-file metadata only, test whether any of the 220 holdout files belong to wells
+   outside the development-well set.
+7. H6 recheck, features only: after A28 median imputation, a fully missing channel is constant,
+   so its window `std` and `slope` are exactly zero. Record whether A28 `SHAPE_IMP` therefore
+   still encodes missingness. No retraining.
+
+A locked HGB re-score of supported versus unsupported well-split windows is **not** part of this
+first pass. If needed, it will be a later addendum. A30 outputs start only after this addendum
+is committed. Code: `paper/w3_support_diag.py`.
+
 
 
 
