@@ -1378,6 +1378,37 @@ already been seen. Holdout parquet files are not read. Code: `paper/w3_claim_che
 A34 outputs start only after this addendum is committed. The 3W wording stays provisional
 until these checks are recorded.
 
+## Addendum A35 (2026-12-22; A34 3W claim-check results)
+
+Recorded after A34 completed. Holdout parquet files unread. A30 and A32 run-split folds match,
+and the reconstructed window order matches the saved A32 predictions.
+
+- Run-split test runs with no same-well fitting run: 13 runs from 13 wells, 1,046 windows.
+  Sensor ABS accuracy on exactly those windows is 0.860. On windows whose well is present in
+  fitting, sensor accuracy is 0.968. The 13 wells are classes 2, 5, 7, 8 and 9, not class 4.
+  Per-run accuracies are 1.000 on 9 runs, 0.980 and 0.988 on two class-2 runs, 0.265 on
+  `WELL-00027`, and 0.000 on `WELL-00006`.
+- Well-split per-class recall: class 2 0.905 (6 wells), class 3 0.000 (2 wells), class 4 0.101
+  (7 wells), class 5 0.563 (1 well), class 7 0.095 (6 wells), class 8 0.470 (7 wells),
+  class 9 0.435 (6 wells). Class 4 is 0.743 of evaluation windows. Predicted-class shares:
+  class 2 0.336, class 4 0.100, class 7 0.325. Predictions are pushed away from class 4.
+- Pooled top-5% confidence windows all come from `WELL-00002`; risk 0.945. Per-fold top-5%
+  risk is 0.777, 0.426, 1.000, 1.000 and 0.280. Pooling confidence across fold models drives
+  the extreme pooled top-5% figure.
+- `WELL-00014` filename timestamps: class 4 2017-09-15 to 2017-09-24; class 3 2017-09-17 to
+  2017-10-28; class 9 2016-03-04 to 2017-02-14. Class 9 is a different period; classes 3 and 4
+  overlap in September 2017.
+- A20 versus A26/A32: same 30,362 windows. A26/A32 standardise feature columns on fitting
+  windows; A20 does not. Report 0.152 for the locked pipeline.
+- Eight holdout wells absent from development: `WELL-00008` class 0 only; `WELL-00009` class 2;
+  `WELL-00025` and `WELL-00028` class 8; `WELL-00033`, `WELL-00034`, `WELL-00035` and
+  `WELL-00038` class 9. They cannot test unseen-well transfer for classes 3, 4, 5 or 7.
+- Shuffle null, B=20: window accuracy [0.923, 0.942], macro recall [0.675, 0.879], mean
+  per-well accuracy [0.529, 0.684]. Real run-split macro recall 0.899 and per-well accuracy
+  0.903 also sit above those null ranges. The shuffle margin is still not clean fault signal.
+
+The 3W wording remains provisional.
+
 
 
 

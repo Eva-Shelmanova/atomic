@@ -1,0 +1,636 @@
+{
+  "run_split_order_matches_a32": true,
+  "well_split_order_matches_a32": true,
+  "run_fold_match": [
+    {
+      "fold": 0,
+      "n_fit": 224,
+      "n_test": 80,
+      "n_test_no_same_well_fit": 3
+    },
+    {
+      "fold": 1,
+      "n_fit": 229,
+      "n_test": 76,
+      "n_test_no_same_well_fit": 3
+    },
+    {
+      "fold": 2,
+      "n_fit": 230,
+      "n_test": 75,
+      "n_test_no_same_well_fit": 2
+    },
+    {
+      "fold": 3,
+      "n_fit": 231,
+      "n_test": 75,
+      "n_test_no_same_well_fit": 3
+    },
+    {
+      "fold": 4,
+      "n_fit": 226,
+      "n_test": 74,
+      "n_test_no_same_well_fit": 2
+    }
+  ],
+  "a30_run_fold_counts": [
+    {
+      "fold": 0,
+      "n_fit_runs": 224,
+      "n_test_runs": 80
+    },
+    {
+      "fold": 1,
+      "n_fit_runs": 229,
+      "n_test_runs": 76
+    },
+    {
+      "fold": 2,
+      "n_fit_runs": 230,
+      "n_test_runs": 75
+    },
+    {
+      "fold": 3,
+      "n_fit_runs": 231,
+      "n_test_runs": 75
+    },
+    {
+      "fold": 4,
+      "n_fit_runs": 226,
+      "n_test_runs": 74
+    }
+  ],
+  "test_runs_without_same_well_fit": [
+    {
+      "rid": 319,
+      "well": "WELL-00015",
+      "cls": 5,
+      "fold": 0,
+      "file": "WELL-00015_20170620122925.parquet",
+      "n_windows": 83
+    },
+    {
+      "rid": 367,
+      "well": "WELL-00031",
+      "cls": 8,
+      "fold": 0,
+      "file": "WELL-00031_20140403170404.parquet",
+      "n_windows": 83
+    },
+    {
+      "rid": 375,
+      "well": "WELL-00041",
+      "cls": 9,
+      "fold": 0,
+      "file": "WELL-00041_20181013160201.parquet",
+      "n_windows": 83
+    },
+    {
+      "rid": 16,
+      "well": "WELL-00012",
+      "cls": 2,
+      "fold": 1,
+      "file": "WELL-00012_20170320123144.parquet",
+      "n_windows": 50
+    },
+    {
+      "rid": 329,
+      "well": "WELL-00006",
+      "cls": 7,
+      "fold": 1,
+      "file": "WELL-00006_20180618103000.parquet",
+      "n_windows": 83
+    },
+    {
+      "rid": 368,
+      "well": "WELL-00032",
+      "cls": 8,
+      "fold": 1,
+      "file": "WELL-00032_20110830235321.parquet",
+      "n_windows": 83
+    },
+    {
+      "rid": 17,
+      "well": "WELL-00013",
+      "cls": 2,
+      "fold": 2,
+      "file": "WELL-00013_20170329010229.parquet",
+      "n_windows": 83
+    },
+    {
+      "rid": 364,
+      "well": "WELL-00027",
+      "cls": 8,
+      "fold": 2,
+      "file": "WELL-00027_20230918170106.parquet",
+      "n_windows": 83
+    },
+    {
+      "rid": 331,
+      "well": "WELL-00021",
+      "cls": 7,
+      "fold": 3,
+      "file": "WELL-00021_20180611011218.parquet",
+      "n_windows": 83
+    },
+    {
+      "rid": 365,
+      "well": "WELL-00029",
+      "cls": 8,
+      "fold": 3,
+      "file": "WELL-00029_20201020231724.parquet",
+      "n_windows": 83
+    },
+    {
+      "rid": 373,
+      "well": "WELL-00037",
+      "cls": 9,
+      "fold": 3,
+      "file": "WELL-00037_20181013022427.parquet",
+      "n_windows": 83
+    },
+    {
+      "rid": 366,
+      "well": "WELL-00030",
+      "cls": 8,
+      "fold": 4,
+      "file": "WELL-00030_20141108012623.parquet",
+      "n_windows": 83
+    },
+    {
+      "rid": 374,
+      "well": "WELL-00040",
+      "cls": 9,
+      "fold": 4,
+      "file": "WELL-00040_20181013160242.parquet",
+      "n_windows": 83
+    }
+  ],
+  "sensor_on_no_same_well_fit": {
+    "n_runs": 13,
+    "n_wells": 13,
+    "n_windows": 1046,
+    "acc_window": 0.8604206500956023,
+    "runs": [
+      {
+        "rid": 319,
+        "well": "WELL-00015",
+        "cls": 5,
+        "fold": 0,
+        "file": "WELL-00015_20170620122925.parquet",
+        "n_windows": 83
+      },
+      {
+        "rid": 367,
+        "well": "WELL-00031",
+        "cls": 8,
+        "fold": 0,
+        "file": "WELL-00031_20140403170404.parquet",
+        "n_windows": 83
+      },
+      {
+        "rid": 375,
+        "well": "WELL-00041",
+        "cls": 9,
+        "fold": 0,
+        "file": "WELL-00041_20181013160201.parquet",
+        "n_windows": 83
+      },
+      {
+        "rid": 16,
+        "well": "WELL-00012",
+        "cls": 2,
+        "fold": 1,
+        "file": "WELL-00012_20170320123144.parquet",
+        "n_windows": 50
+      },
+      {
+        "rid": 329,
+        "well": "WELL-00006",
+        "cls": 7,
+        "fold": 1,
+        "file": "WELL-00006_20180618103000.parquet",
+        "n_windows": 83
+      },
+      {
+        "rid": 368,
+        "well": "WELL-00032",
+        "cls": 8,
+        "fold": 1,
+        "file": "WELL-00032_20110830235321.parquet",
+        "n_windows": 83
+      },
+      {
+        "rid": 17,
+        "well": "WELL-00013",
+        "cls": 2,
+        "fold": 2,
+        "file": "WELL-00013_20170329010229.parquet",
+        "n_windows": 83
+      },
+      {
+        "rid": 364,
+        "well": "WELL-00027",
+        "cls": 8,
+        "fold": 2,
+        "file": "WELL-00027_20230918170106.parquet",
+        "n_windows": 83
+      },
+      {
+        "rid": 331,
+        "well": "WELL-00021",
+        "cls": 7,
+        "fold": 3,
+        "file": "WELL-00021_20180611011218.parquet",
+        "n_windows": 83
+      },
+      {
+        "rid": 365,
+        "well": "WELL-00029",
+        "cls": 8,
+        "fold": 3,
+        "file": "WELL-00029_20201020231724.parquet",
+        "n_windows": 83
+      },
+      {
+        "rid": 373,
+        "well": "WELL-00037",
+        "cls": 9,
+        "fold": 3,
+        "file": "WELL-00037_20181013022427.parquet",
+        "n_windows": 83
+      },
+      {
+        "rid": 366,
+        "well": "WELL-00030",
+        "cls": 8,
+        "fold": 4,
+        "file": "WELL-00030_20141108012623.parquet",
+        "n_windows": 83
+      },
+      {
+        "rid": 374,
+        "well": "WELL-00040",
+        "cls": 9,
+        "fold": 4,
+        "file": "WELL-00040_20181013160242.parquet",
+        "n_windows": 83
+      }
+    ]
+  },
+  "sensor_on_same_well_fit": {
+    "n_windows": 29814,
+    "acc_window": 0.9682028577178506
+  },
+  "well_split_per_class_recall": {
+    "2": {
+      "n_windows": 1301,
+      "recall": 0.9046887009992314,
+      "n_wells": 6
+    },
+    "3": {
+      "n_windows": 2132,
+      "recall": 0.0,
+      "n_wells": 2
+    },
+    "4": {
+      "n_windows": 22550,
+      "recall": 0.10146341463414635,
+      "n_wells": 7
+    },
+    "5": {
+      "n_windows": 192,
+      "recall": 0.5625,
+      "n_wells": 1
+    },
+    "7": {
+      "n_windows": 2407,
+      "recall": 0.09513917739925218,
+      "n_wells": 6
+    },
+    "8": {
+      "n_windows": 996,
+      "recall": 0.46987951807228917,
+      "n_wells": 7
+    },
+    "9": {
+      "n_windows": 784,
+      "recall": 0.43494897959183676,
+      "n_wells": 6
+    }
+  },
+  "well_split_true_share": {
+    "2": 0.04284961464989131,
+    "3": 0.0702193531387919,
+    "4": 0.742704696660299,
+    "5": 0.006323694091298334,
+    "7": 0.07927672748830775,
+    "8": 0.032804163098610103,
+    "9": 0.02582175087280153
+  },
+  "well_split_pred_share": {
+    "2": 0.33555101771951784,
+    "3": 0.00019761544035307293,
+    "4": 0.100256900072459,
+    "5": 0.1580264804690073,
+    "7": 0.325275014821158,
+    "8": 0.025294776365193335,
+    "9": 0.05539819511231144
+  },
+  "top5_pooled": {
+    "n_windows": 1518,
+    "n_wells": 1,
+    "wells": [
+      "WELL-00002"
+    ],
+    "risk": 0.9453227931488801,
+    "acc": 0.054677206851119896
+  },
+  "top5_per_fold": [
+    {
+      "fold": 0,
+      "n_windows": 373,
+      "n_wells": 1,
+      "risk": 0.7774798927613941,
+      "acc": 0.2225201072386059
+    },
+    {
+      "fold": 1,
+      "n_windows": 298,
+      "n_wells": 3,
+      "risk": 0.4261744966442953,
+      "acc": 0.5738255033557047
+    },
+    {
+      "fold": 2,
+      "n_windows": 286,
+      "n_wells": 2,
+      "risk": 1.0,
+      "acc": 0.0
+    },
+    {
+      "fold": 3,
+      "n_windows": 268,
+      "n_wells": 2,
+      "risk": 1.0,
+      "acc": 0.0
+    },
+    {
+      "fold": 4,
+      "n_windows": 293,
+      "n_wells": 4,
+      "risk": 0.27986348122866894,
+      "acc": 0.7201365187713311
+    }
+  ],
+  "well14_periods": {
+    "3": {
+      "n": 25,
+      "min": "20170917140000",
+      "max": "20171028170038",
+      "stamps": [
+        "20170917140000",
+        "20170917190000",
+        "20170918010114",
+        "20170918110103",
+        "20170919200016",
+        "20170920000042",
+        "20170920050228",
+        "20170920180207",
+        "20170920230053",
+        "20170921040404",
+        "20170921090155",
+        "20170921190114",
+        "20170922000042",
+        "20170922050124",
+        "20170922100042",
+        "20170925000031",
+        "20170925050042",
+        "20170925100124",
+        "20170925150218",
+        "20170926010340",
+        "20170926060042",
+        "20170926110103",
+        "20170926160228",
+        "20171028120000",
+        "20171028170038"
+      ]
+    },
+    "4": {
+      "n": 17,
+      "min": "20170915080021",
+      "max": "20170924160050",
+      "stamps": [
+        "20170915080021",
+        "20170915100033",
+        "20170915140059",
+        "20170915160012",
+        "20170915180050",
+        "20170915200116",
+        "20170916190112",
+        "20170916210059",
+        "20170916230042",
+        "20170917010012",
+        "20170917050111",
+        "20170917070112",
+        "20170917090055",
+        "20170917110016",
+        "20170923170059",
+        "20170923190120",
+        "20170924160050"
+      ]
+    },
+    "9": {
+      "n": 3,
+      "min": "20160304155906",
+      "max": "20170214190000",
+      "stamps": [
+        "20160304155906",
+        "20160306070000",
+        "20170214190000"
+      ]
+    }
+  },
+  "pipeline_diff_a20_vs_a26": {
+    "a20_well_acc": 0.18190501284500363,
+    "a26_well_acc": 0.15186746591133654,
+    "same_eval_windows": 30362,
+    "differences": [
+      "A26/A32 standardise feature columns on the fitting windows; A20 feeds raw z_gen7_nan to HGB.",
+      "A26/A32 remap well-split labels onto the classes present in the fitting wells; A20 does the same restriction.",
+      "A20 uses HistGradientBoosting without the A26 column-standardisation wrapper."
+    ]
+  },
+  "holdout_unseen_well_classes": {
+    "WELL-00008": {
+      "n_files": 11,
+      "classes": [
+        0
+      ]
+    },
+    "WELL-00009": {
+      "n_files": 1,
+      "classes": [
+        2
+      ]
+    },
+    "WELL-00025": {
+      "n_files": 1,
+      "classes": [
+        8
+      ]
+    },
+    "WELL-00028": {
+      "n_files": 1,
+      "classes": [
+        8
+      ]
+    },
+    "WELL-00033": {
+      "n_files": 1,
+      "classes": [
+        9
+      ]
+    },
+    "WELL-00034": {
+      "n_files": 2,
+      "classes": [
+        9
+      ]
+    },
+    "WELL-00035": {
+      "n_files": 1,
+      "classes": [
+        9
+      ]
+    },
+    "WELL-00038": {
+      "n_files": 1,
+      "classes": [
+        9
+      ]
+    }
+  },
+  "shuffle_null": [
+    {
+      "draw": 0,
+      "acc_window": 0.933052495139339,
+      "macro_recall": 0.8304778776199171,
+      "mean_per_well_acc": 0.5699763564927884
+    },
+    {
+      "draw": 1,
+      "acc_window": 0.9263771872974724,
+      "macro_recall": 0.8008187180522921,
+      "mean_per_well_acc": 0.5632966215755056
+    },
+    {
+      "draw": 2,
+      "acc_window": 0.9277057679844459,
+      "macro_recall": 0.7593631864206979,
+      "mean_per_well_acc": 0.5748963040152966
+    },
+    {
+      "draw": 3,
+      "acc_window": 0.9245949449125082,
+      "macro_recall": 0.8078999607490485,
+      "mean_per_well_acc": 0.577048625788403
+    },
+    {
+      "draw": 4,
+      "acc_window": 0.9315618924173688,
+      "macro_recall": 0.8573015236285969,
+      "mean_per_well_acc": 0.6261106975636068
+    },
+    {
+      "draw": 5,
+      "acc_window": 0.9246921581335061,
+      "macro_recall": 0.8152694551853044,
+      "mean_per_well_acc": 0.5725858521203013
+    },
+    {
+      "draw": 6,
+      "acc_window": 0.9410239792611795,
+      "macro_recall": 0.8792062145437575,
+      "mean_per_well_acc": 0.6843578939349076
+    },
+    {
+      "draw": 7,
+      "acc_window": 0.9295204147764096,
+      "macro_recall": 0.756606538919158,
+      "mean_per_well_acc": 0.5775743497508911
+    },
+    {
+      "draw": 8,
+      "acc_window": 0.9238172391445236,
+      "macro_recall": 0.7545715590959906,
+      "mean_per_well_acc": 0.5399233798665236
+    },
+    {
+      "draw": 9,
+      "acc_window": 0.9344134802333117,
+      "macro_recall": 0.8448153521545463,
+      "mean_per_well_acc": 0.5553245350738123
+    },
+    {
+      "draw": 10,
+      "acc_window": 0.9422877511341542,
+      "macro_recall": 0.8412335297613539,
+      "mean_per_well_acc": 0.6731737806205357
+    },
+    {
+      "draw": 11,
+      "acc_window": 0.922553467271549,
+      "macro_recall": 0.7900660820985429,
+      "mean_per_well_acc": 0.5342287611988108
+    },
+    {
+      "draw": 12,
+      "acc_window": 0.9315294880103694,
+      "macro_recall": 0.7892133508430396,
+      "mean_per_well_acc": 0.6129139251350252
+    },
+    {
+      "draw": 13,
+      "acc_window": 0.9239792611795205,
+      "macro_recall": 0.8239285762675317,
+      "mean_per_well_acc": 0.5614771937072518
+    },
+    {
+      "draw": 14,
+      "acc_window": 0.9287103046014258,
+      "macro_recall": 0.8332846607962094,
+      "mean_per_well_acc": 0.5464998660442592
+    },
+    {
+      "draw": 15,
+      "acc_window": 0.9262151652624757,
+      "macro_recall": 0.8357579334357873,
+      "mean_per_well_acc": 0.5545732737736294
+    },
+    {
+      "draw": 16,
+      "acc_window": 0.9357096565132859,
+      "macro_recall": 0.6747994956972578,
+      "mean_per_well_acc": 0.5962994311722956
+    },
+    {
+      "draw": 17,
+      "acc_window": 0.9233311730395334,
+      "macro_recall": 0.7865591153205628,
+      "mean_per_well_acc": 0.535325184968478
+    },
+    {
+      "draw": 18,
+      "acc_window": 0.9278029812054439,
+      "macro_recall": 0.791059780318418,
+      "mean_per_well_acc": 0.529106695070062
+    },
+    {
+      "draw": 19,
+      "acc_window": 0.9268632534024628,
+      "macro_recall": 0.8515834658099148,
+      "mean_per_well_acc": 0.625017868329477
+    }
+  ]
+}
