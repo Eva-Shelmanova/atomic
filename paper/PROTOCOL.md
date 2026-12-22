@@ -1133,6 +1133,45 @@ TEP LOFO arrays under the key suffix `unseen`; the runner writes `lofo`. The rep
 These development results do not by themselves justify a holdout freeze. The next methodological
 step, if pursued, must be pre-registered before any further model run.
 
+## Addendum A26 (2026-12-22; asset-confounded real-well diagnosis and window-referenced features, before any A26 model is run)
+
+Development-cache diagnostics, computed before this addendum and without fitting a classifier:
+- 25 of 30 real 3W development wells have a single fault class. Predicting each well's majority class
+  would score 0.934 run accuracy.
+- 301 of 380 cached fault runs have `pre_len = 0`, so a pre-onset run prefix is unavailable for most
+  instances.
+- Within class 4 (275 runs, 7 wells), the mean standardised distance from a run-mean vector to its
+  well centroid is 0.48, while the mean pairwise distance between class-4 well centroids is 7.17.
+  The class-4 vs class-7 global mean distance is 2.40. Well identity is a stronger linear signal
+  than this fault contrast.
+- A20/A25 already recorded the split hierarchy: window accuracy 0.9998, run accuracy 0.9645, well
+  accuracy 0.1819. Well accuracy is below the global majority-class share 275/380 = 0.724.
+
+Interpretation locked before the method run: run-level 3W accuracy can be produced by recognising
+the well. The proposed fix is **window-referenced features (`WINREF`)**: after the usual fitting-run
+channel scaling, subtract each window's own per-channel mean and recompute the dataset's window
+statistics. Absolute well baselines that are constant inside a 60 s / 120 s / 60 min window are
+removed; within-window dynamics remain. The current absolute-level features are the `ABS` control.
+A secondary `SHAPE` arm keeps only level-invariant statistics (`std` and `slope` on NPPAD/TEP;
+`std`, `slope`, and `diff_std` on 3W).
+
+Evaluation, development only, seed 42, HGB:
+1. 3W well-grouped 5-fold (same `GroupKFold` and unseen-class restriction as A20) — primary.
+2. 3W run-grouped 5-fold — leakage contrast.
+3. NPPAD A5 run-level 5-fold, 82 observable channels, window-only.
+4. TEP in-distribution 5-fold, post-activation windows, all non-constant channels, window-only.
+Holdout runs are not read. Code: `paper/asset_inv.py`.
+
+**Pre-registered confirmatory criteria for H5**:
+- (a) 3W well-split `WINREF` accuracy exceeds `ABS` accuracy by at least 20 pp.
+- (b) 3W well-split `WINREF` accuracy exceeds the majority-class accuracy on the same evaluation windows.
+- (c) NPPAD run-split `WINREF` accuracy is at least `ABS` accuracy minus 10 pp.
+- (d) TEP in-distribution `WINREF` accuracy is at least `ABS` accuracy minus 10 pp.
+H5 is supported only if (a)–(d) all hold. Selective coverage/risk at the dataset's primary target
+and the `SHAPE` arm are descriptive. A well-identity probe on the 3W run split is descriptive.
+
+A26 models start only after this addendum is committed.
+
 
 
 
