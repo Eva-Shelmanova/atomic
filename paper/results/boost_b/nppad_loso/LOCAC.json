@@ -1,0 +1,610 @@
+{
+ "key": "LOCAC",
+ "classes": [
+  "FLB",
+  "LLB",
+  "LOCA",
+  "LR",
+  "RI",
+  "RW",
+  "SGATR",
+  "SGBTR",
+  "SLBIC",
+  "SLBOC"
+ ],
+ "arms": {
+  "MSP_82_W": {
+   "shared": {
+    "0.01": {
+     "threshold": 0.20538320132485324,
+     "tune_coverage": 0.9817819810851169,
+     "tune_risk": 0.006692354491989455,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9880645417512531,
+     "tune_coverage": 0.9541065206570433,
+     "tune_risk": 0.0009390651085141904,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": 0.20538320132485324,
+     "tune_coverage": 0.9987058237929318,
+     "tune_risk": 0.006578947368421052,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9880645417512531,
+     "tune_coverage": 0.9704330512692882,
+     "tune_risk": 0.0009232663110381617,
+     "feasible": true
+    }
+   }
+  },
+  "CONF_82_W": {
+   "shared": {
+    "0.01": {
+     "alpha": 0.005,
+     "tune_coverage": 0.9627675460428073,
+     "tune_risk": 0.0004136076931030917,
+     "feasible": true,
+     "classes_never_singleton": 0
+    },
+    "0.001": {
+     "alpha": 0.005,
+     "tune_coverage": 0.9627675460428073,
+     "tune_risk": 0.0004136076931030917,
+     "feasible": true,
+     "classes_never_singleton": 0
+    }
+   },
+   "own": {
+    "0.01": {
+     "alpha": 0.005,
+     "tune_coverage": 0.9794922847187656,
+     "tune_risk": 0.0005081817257851408,
+     "feasible": true,
+     "classes_never_singleton": 0
+    },
+    "0.001": {
+     "alpha": 0.005,
+     "tune_coverage": 0.9794922847187656,
+     "tune_risk": 0.0005081817257851408,
+     "feasible": true,
+     "classes_never_singleton": 0
+    }
+   }
+  },
+  "CONFX_82_W": {
+   "shared": {
+    "0.01": {
+     "alpha": 0.01,
+     "tune_coverage": 0.9618715778994524,
+     "tune_risk": 0.0009314841647691989,
+     "feasible": null,
+     "classes_never_singleton": 0
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "classes_never_singleton": 5
+    }
+   },
+   "own": {
+    "0.01": {
+     "alpha": 0.01,
+     "tune_coverage": 0.978397212543554,
+     "tune_risk": 0.0009157509157509158,
+     "feasible": null,
+     "classes_never_singleton": 0
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "classes_never_singleton": 4
+    }
+   }
+  },
+  "MCONF_82_W": {
+   "shared": {
+    "0.01": {
+     "alpha": 0.01,
+     "tune_coverage": 0.977799900447984,
+     "tune_risk": 0.005803298717165547,
+     "feasible": true
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.9668491786958686,
+     "tune_risk": 0.0008237232289950577,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "alpha": 0.01,
+     "tune_coverage": 0.9945246391239423,
+     "tune_risk": 0.005705705705705706,
+     "feasible": true
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.9832752613240419,
+     "tune_risk": 0.0009112078566366306,
+     "feasible": true
+    }
+   }
+  },
+  "DACP_S_82_W": {
+   "shared": {
+    "0.01": {
+     "alpha": 0.0005,
+     "tune_coverage": 0.9672473867595819,
+     "tune_risk": 0.0003087690407575134,
+     "feasible": true,
+     "n_feasible_classes": 0,
+     "n_undersampled_classes": 10,
+     "min_nc": 504
+    },
+    "0.001": {
+     "alpha": 0.0005,
+     "tune_coverage": 0.9672473867595819,
+     "tune_risk": 0.0003087690407575134,
+     "feasible": true,
+     "n_feasible_classes": 0,
+     "n_undersampled_classes": 10,
+     "min_nc": 504
+    }
+   },
+   "own": {
+    "0.01": {
+     "alpha": 0.0005,
+     "tune_coverage": 0.98397212543554,
+     "tune_risk": 0.0003035208417644678,
+     "feasible": true,
+     "n_feasible_classes": 0,
+     "n_undersampled_classes": 10,
+     "min_nc": 510
+    },
+    "0.001": {
+     "alpha": 0.0005,
+     "tune_coverage": 0.98397212543554,
+     "tune_risk": 0.0003035208417644678,
+     "feasible": true,
+     "n_feasible_classes": 0,
+     "n_undersampled_classes": 10,
+     "min_nc": 510
+    }
+   }
+  },
+  "DACPX_S_82_W": {
+   "shared": {
+    "0.01": {
+     "alpha": 0.01,
+     "tune_coverage": 0.9618715778994524,
+     "tune_risk": 0.0009314841647691989,
+     "feasible": null,
+     "n_feasible_classes": 10,
+     "n_undersampled_classes": 0,
+     "min_nc": 504
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.9672473867595819,
+     "tune_risk": 0.0003087690407575134,
+     "feasible": null,
+     "n_feasible_classes": 5,
+     "n_undersampled_classes": 5,
+     "min_nc": 504
+    }
+   },
+   "own": {
+    "0.01": {
+     "alpha": 0.01,
+     "tune_coverage": 0.978397212543554,
+     "tune_risk": 0.0009157509157509158,
+     "feasible": null,
+     "n_feasible_classes": 10,
+     "n_undersampled_classes": 0,
+     "min_nc": 510
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.98397212543554,
+     "tune_risk": 0.0003035208417644678,
+     "feasible": null,
+     "n_feasible_classes": 6,
+     "n_undersampled_classes": 4,
+     "min_nc": 510
+    }
+   }
+  },
+  "DACP_A_82_W": {
+   "shared": {
+    "0.01": {
+     "alpha": 0.005,
+     "tune_coverage": 0.9627675460428073,
+     "tune_risk": 0.0004136076931030917,
+     "feasible": true,
+     "n_feasible_classes": 10,
+     "n_undersampled_classes": 0,
+     "min_nc": 504
+    },
+    "0.001": {
+     "alpha": 0.005,
+     "tune_coverage": 0.9627675460428073,
+     "tune_risk": 0.0004136076931030917,
+     "feasible": true,
+     "n_feasible_classes": 10,
+     "n_undersampled_classes": 0,
+     "min_nc": 504
+    }
+   },
+   "own": {
+    "0.01": {
+     "alpha": 0.005,
+     "tune_coverage": 0.9794922847187656,
+     "tune_risk": 0.0005081817257851408,
+     "feasible": true,
+     "n_feasible_classes": 10,
+     "n_undersampled_classes": 0,
+     "min_nc": 510
+    },
+    "0.001": {
+     "alpha": 0.005,
+     "tune_coverage": 0.9794922847187656,
+     "tune_risk": 0.0005081817257851408,
+     "feasible": true,
+     "n_feasible_classes": 10,
+     "n_undersampled_classes": 0,
+     "min_nc": 510
+    }
+   }
+  },
+  "DACPX_A_82_W": {
+   "shared": {
+    "0.01": {
+     "alpha": 0.01,
+     "tune_coverage": 0.9618715778994524,
+     "tune_risk": 0.0009314841647691989,
+     "feasible": null,
+     "n_feasible_classes": 10,
+     "n_undersampled_classes": 0,
+     "min_nc": 504
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.6606271777003484,
+     "tune_risk": 0.0003013863773357444,
+     "feasible": null,
+     "n_feasible_classes": 5,
+     "n_undersampled_classes": 5,
+     "min_nc": 504
+    }
+   },
+   "own": {
+    "0.01": {
+     "alpha": 0.01,
+     "tune_coverage": 0.978397212543554,
+     "tune_risk": 0.0009157509157509158,
+     "feasible": null,
+     "n_feasible_classes": 10,
+     "n_undersampled_classes": 0,
+     "min_nc": 510
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.7636635141861623,
+     "tune_risk": 0.00026072220049537216,
+     "feasible": null,
+     "n_feasible_classes": 6,
+     "n_undersampled_classes": 4,
+     "min_nc": 510
+    }
+   }
+  },
+  "MSP_82_WM": {
+   "shared": {
+    "0.01": {
+     "threshold": 0.37905978880111246,
+     "tune_coverage": 0.9817819810851169,
+     "tune_risk": 0.009024538633137295,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.3948056508857756,
+     "tune_coverage": 0.9734196117471379,
+     "tune_risk": 0.0005113520147269381,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": 0.37905978880111246,
+     "tune_coverage": 0.9987058237929318,
+     "tune_risk": 0.008871610845295056,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.3948056508857756,
+     "tune_coverage": 0.9903434544549528,
+     "tune_risk": 0.0005026135906714917,
+     "feasible": true
+    }
+   }
+  },
+  "CONF_82_WM": {
+   "shared": {
+    "0.01": {
+     "alpha": 0.002,
+     "tune_coverage": 0.9813837730214037,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "classes_never_singleton": 0
+    },
+    "0.001": {
+     "alpha": 0.002,
+     "tune_coverage": 0.9813837730214037,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "classes_never_singleton": 0
+    }
+   },
+   "own": {
+    "0.01": {
+     "alpha": 0.002,
+     "tune_coverage": 0.9982080637132902,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "classes_never_singleton": 0
+    },
+    "0.001": {
+     "alpha": 0.002,
+     "tune_coverage": 0.9982080637132902,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "classes_never_singleton": 0
+    }
+   }
+  },
+  "CONFX_82_WM": {
+   "shared": {
+    "0.01": {
+     "alpha": 0.01,
+     "tune_coverage": 0.9737182677949229,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "classes_never_singleton": 0
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "classes_never_singleton": 5
+    }
+   },
+   "own": {
+    "0.01": {
+     "alpha": 0.01,
+     "tune_coverage": 0.990443006470881,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "classes_never_singleton": 0
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "classes_never_singleton": 4
+    }
+   }
+  },
+  "MCONF_82_WM": {
+   "shared": {
+    "0.01": {
+     "alpha": 0.002,
+     "tune_coverage": 0.9741164758586361,
+     "tune_risk": 0.0012263668880940215,
+     "feasible": true
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.9737182677949229,
+     "tune_risk": 0.0008179122789080871,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "alpha": 0.005,
+     "tune_coverage": 0.9947237431557989,
+     "tune_risk": 0.004903923138510809,
+     "feasible": true
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.990741662518666,
+     "tune_risk": 0.0009043408360128617,
+     "feasible": true
+    }
+   }
+  },
+  "DACP_S_82_WM": {
+   "shared": {
+    "0.01": {
+     "alpha": 0.0005,
+     "tune_coverage": 0.981483325037332,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "n_feasible_classes": 0,
+     "n_undersampled_classes": 10,
+     "min_nc": 504
+    },
+    "0.001": {
+     "alpha": 0.0005,
+     "tune_coverage": 0.981483325037332,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "n_feasible_classes": 0,
+     "n_undersampled_classes": 10,
+     "min_nc": 504
+    }
+   },
+   "own": {
+    "0.01": {
+     "alpha": 0.0005,
+     "tune_coverage": 0.9984071677451468,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "n_feasible_classes": 0,
+     "n_undersampled_classes": 10,
+     "min_nc": 510
+    },
+    "0.001": {
+     "alpha": 0.0005,
+     "tune_coverage": 0.9984071677451468,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "n_feasible_classes": 0,
+     "n_undersampled_classes": 10,
+     "min_nc": 510
+    }
+   }
+  },
+  "DACPX_S_82_WM": {
+   "shared": {
+    "0.01": {
+     "alpha": 0.01,
+     "tune_coverage": 0.9737182677949229,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "n_feasible_classes": 10,
+     "n_undersampled_classes": 0,
+     "min_nc": 504
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.981483325037332,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "n_feasible_classes": 5,
+     "n_undersampled_classes": 5,
+     "min_nc": 504
+    }
+   },
+   "own": {
+    "0.01": {
+     "alpha": 0.01,
+     "tune_coverage": 0.990443006470881,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "n_feasible_classes": 10,
+     "n_undersampled_classes": 0,
+     "min_nc": 510
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.9984071677451468,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "n_feasible_classes": 6,
+     "n_undersampled_classes": 4,
+     "min_nc": 510
+    }
+   }
+  },
+  "DACP_A_82_WM": {
+   "shared": {
+    "0.01": {
+     "alpha": 0.002,
+     "tune_coverage": 0.9813837730214037,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "n_feasible_classes": 10,
+     "n_undersampled_classes": 0,
+     "min_nc": 504
+    },
+    "0.001": {
+     "alpha": 0.002,
+     "tune_coverage": 0.9813837730214037,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "n_feasible_classes": 10,
+     "n_undersampled_classes": 0,
+     "min_nc": 504
+    }
+   },
+   "own": {
+    "0.01": {
+     "alpha": 0.002,
+     "tune_coverage": 0.9982080637132902,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "n_feasible_classes": 10,
+     "n_undersampled_classes": 0,
+     "min_nc": 510
+    },
+    "0.001": {
+     "alpha": 0.002,
+     "tune_coverage": 0.9982080637132902,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "n_feasible_classes": 10,
+     "n_undersampled_classes": 0,
+     "min_nc": 510
+    }
+   }
+  },
+  "DACPX_A_82_WM": {
+   "shared": {
+    "0.01": {
+     "alpha": 0.01,
+     "tune_coverage": 0.9737182677949229,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "n_feasible_classes": 10,
+     "n_undersampled_classes": 0,
+     "min_nc": 504
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.6607267297162768,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "n_feasible_classes": 5,
+     "n_undersampled_classes": 5,
+     "min_nc": 504
+    }
+   },
+   "own": {
+    "0.01": {
+     "alpha": 0.01,
+     "tune_coverage": 0.990443006470881,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "n_feasible_classes": 10,
+     "n_undersampled_classes": 0,
+     "min_nc": 510
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.7637630662020906,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "n_feasible_classes": 6,
+     "n_undersampled_classes": 4,
+     "min_nc": 510
+    }
+   }
+  }
+ },
+ "seconds": 84
+}

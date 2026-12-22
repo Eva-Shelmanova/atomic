@@ -1,0 +1,187 @@
+{
+ "fold": 3,
+ "n_ojm_fit": 62563,
+ "thresholds": {
+  "W": {
+   "shared": {
+    "0.01": {
+     "threshold": 0.8781289282836993,
+     "tune_cov": 0.8649289673031777,
+     "tune_risk": 0.009989367060271979,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9868821376618971,
+     "tune_cov": 0.7719693119388175,
+     "tune_risk": 0.0009718782330626704,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": 0.870995748334353,
+     "tune_cov": 0.9204966238292311,
+     "tune_risk": 0.009991060629962665,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.98651476103686,
+     "tune_cov": 0.8216316948619279,
+     "tune_risk": 0.0009720463047512445,
+     "feasible": true
+    }
+   }
+  },
+  "WM_oracle": {
+   "shared": {
+    "0.01": {
+     "threshold": 0.9723551191510412,
+     "tune_cov": 0.5046653796653797,
+     "tune_risk": 0.009977685686962065,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9976782101808308,
+     "tune_cov": 0.4075611325611326,
+     "tune_risk": 0.0009868161364174628,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": 0.9731273082227695,
+     "tune_cov": 0.5202702702702703,
+     "tune_risk": 0.009987631416202845,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9976782101808308,
+     "tune_cov": 0.41592664092664094,
+     "tune_risk": 0.0009669683607952347,
+     "feasible": true
+    }
+   }
+  },
+  "DOM": {
+   "shared": {
+    "0.01": {
+     "threshold": Infinity,
+     "tune_cov": 0.0,
+     "tune_risk": 0.0,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": Infinity,
+     "tune_cov": 0.0,
+     "tune_risk": 0.0,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": Infinity,
+     "tune_cov": 0.0,
+     "tune_risk": 0.0,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": Infinity,
+     "tune_cov": 0.0,
+     "tune_risk": 0.0,
+     "feasible": true
+    }
+   }
+  },
+  "OJM": {
+   "shared": {
+    "0.01": {
+     "threshold": Infinity,
+     "tune_cov": 0.0,
+     "tune_risk": 0.0,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": Infinity,
+     "tune_cov": 0.0,
+     "tune_risk": 0.0,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": Infinity,
+     "tune_cov": 0.0,
+     "tune_risk": 0.0,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": Infinity,
+     "tune_cov": 0.0,
+     "tune_risk": 0.0,
+     "feasible": true
+    }
+   }
+  },
+  "OJM_ENS": {
+   "shared": {
+    "0.01": {
+     "threshold": 0.6250910504230665,
+     "tune_cov": 0.7994143130279049,
+     "tune_risk": 0.00999061487693379,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.7820753366324982,
+     "tune_cov": 0.7175633485805561,
+     "tune_risk": 0.0009781105602212554,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": 0.616566646123204,
+     "tune_cov": 0.850553014351751,
+     "tune_risk": 0.009987480081948554,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.7809514167450522,
+     "tune_cov": 0.7615140734286889,
+     "tune_risk": 0.0009852216748768472,
+     "feasible": true
+    }
+   }
+  },
+  "OJM_GATE": {
+   "shared": {
+    "0.01": {
+     "threshold": 0.5000829891768704,
+     "tune_cov": 0.7546891260679106,
+     "tune_risk": 0.006894782413494532,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": Infinity,
+     "tune_cov": 0.0,
+     "tune_risk": 0.0,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": 0.5000829891768704,
+     "tune_cov": 0.8002613809627532,
+     "tune_risk": 0.006502147220710095,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": Infinity,
+     "tune_cov": 0.0,
+     "tune_risk": 0.0,
+     "feasible": true
+    }
+   }
+  }
+ },
+ "seconds": 465
+}

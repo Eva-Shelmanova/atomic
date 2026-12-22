@@ -150,7 +150,7 @@ def summarize_tep_mag():
 def main():
     rep = {
         "nppad": summarize_domain(RES / "nppad", RES / "nppad_loso", ("82_W", "82_WM"), "loso", "LOSO"),
-        "tep": summarize_domain(RES / "tep_indist", RES / "tep_lofo", ("all_W", "all_WM"), "unseen", "LOFO"),
+        "tep": summarize_domain(RES / "tep_indist", RES / "tep_lofo", ("all_W", "all_WM"), "lofo", "LOFO"),
         "tep_mag": summarize_tep_mag(),
     }
     RES.mkdir(parents=True, exist_ok=True)

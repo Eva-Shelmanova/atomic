@@ -1,0 +1,26 @@
+{
+ "git_commit": "880e15bd41dcb4ab577ed8398c487495c4e69112",
+ "code_uncommitted": false,
+ "classes": [
+  "FLB",
+  "LLB",
+  "LOCA",
+  "LOCAC",
+  "LR",
+  "RI",
+  "RW",
+  "SGATR",
+  "SGBTR",
+  "SLBIC",
+  "SLBOC"
+ ],
+ "conditions": [
+  "m0",
+  "m0.5",
+  "m1",
+  "m2",
+  "m1_dd"
+ ],
+ "seed": 42,
+ "k_jit": 3
+}

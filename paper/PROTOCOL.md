@@ -1093,6 +1093,46 @@ classes) with zero mass on classes absent from the fitting windows. Also write
 split, detector, target, arm, or confirmatory-criterion change. Holdout files remain absent
 from disk. 3W experiments restart only after this addendum is committed.
 
+## Addendum A25 (2026-12-22; Boost A / Boost B / 3W development results)
+
+Recorded after A19–A24 development runs completed. Holdout files remain unread (0/220 3W holdout
+files on disk; NPPAD and TEP holdouts untouched). `paper/boost_b_report.py` previously requested
+TEP LOFO arrays under the key suffix `unseen`; the runner writes `lofo`. The report now reads
+`lofo`. No scores or thresholds were changed.
+
+### H2 (Boost B on TEP, `all_WM`, `shared`, 1 %, seed 42) — not supported
+- (a) supported: `CONF` collapses on 3/5 folds (coverage 0.200); `DACP_S` and `DACP_A` collapse on 0/5.
+- (b) supported on the point estimates: `MSP` coverage 0.513; `DACP_S` 0.488 (−2.5 pp); `DACP_A` 0.486 (−2.7 pp).
+- (c) not supported: LOFO wrong share `MSP` 0.078, `DACP_S` 0.076 (paired `d_OOD` −0.1 pp, 95 % CI [−0.5, +0.2] pp),
+  `DACP_A` 0.076 (CI [−0.5, +0.1] pp). The upper CI is not strictly below 0. `CONF` still has the lower LOFO
+  wrong share (0.022) at the cost of the coverage collapse that DACP was meant to repair.
+- Magnitude shift: DACP restores non-zero coverage where `CONF` is 0.000, but M2 `all_W` risk rises
+  (`MSP` 0.122, `DACP_S` 0.170). On NPPAD, DACP does not improve on standard Mondrian `CONF`.
+
+### H3 (Boost A) — NPPAD supported; TEP not supported
+- NPPAD `m1`, causal `robust_z`, 1 %: `WM_oracle` risk 0.1516. `DOM` 0.0133, `OJM` 0.0163, `OJM_GATE` 0.0120
+  (all ≥ 5× lower and ≤ 0.025). LOCA swap: `W` 0.743, `DOM` 0.076, `OJM` 0.144, `OJM_GATE` 0.162
+  (all < half of `W`). `DOM` coverage falls to 0.434 vs `W` 0.635.
+- TEP online `kp=2`, `shared`, 1 %: `WM_oracle` risk 0.0241 (this run; A19 cited the Phase-2 value 0.0293).
+  `DOM` and `OJM` have no finite tuning threshold with risk ≤ 1 % on any fold, so coverage is 0.
+  `OJM_ENS` risk 0.0107 and `OJM_GATE` 0.0110 meet the numeric ≤ 0.015 bar, but setpoint-change run
+  false-diagnosis rates are 0.137 and 0.167 vs `W` 0.111 and `WM_oracle` 0.081.
+
+### H4 (Petrobras 3W real wells) — leakage clause supported; conformal-collapse clause not supported
+- Split hierarchy accuracy: window 0.9998, run 0.9645, well 0.1819 (monotonic). Well-level 1 % selective
+  risk is 0.933.
+- Ungated `all` at 1 %: `CONF` collapses on 0/5 folds (coverage 0.888); `DACP_S` 0.895 and `DACP_A` 0.893
+  also have 0/5 collapsed folds. The pre-registered requirement that `CONF` collapse on ≥ 3/5 folds fails.
+- Under `own`/`shared` gates, `CONF` collapses on 5/5 folds because the Mahalanobis gate passes only
+  0–8.7 % of fault windows; gated coverage stays near 3 %. Ungated MSP still diagnoses 49.1 % of unseen
+  class-1/6 windows and 49.3 % of normal windows.
+- Causal `robust_z` on the 79 real pre-onset runs: missed-onset rate 0.608, pre-onset run FA 0.101,
+  median absolute error 165 s. Detected-onset `DOM` risk 0.059 vs `WM_oracle` on detected onset 0.090,
+  with coverage 0.699 vs 0.916. `OJM` / `OJM_ENS` / `OJM_GATE` do not beat `W_det` risk (0.093).
+
+These development results do not by themselves justify a holdout freeze. The next methodological
+step, if pursued, must be pre-registered before any further model run.
+
 
 
 
