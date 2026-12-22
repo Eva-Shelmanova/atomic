@@ -460,13 +460,18 @@ def main() -> None:
     rep = json.loads(report_path.read_text()) if report_path.exists() else {}
     if args.part in ("all", "w3"):
         rep["w3"] = run_w3()
-        report_path.write_text(json.dumps(rep, indent=2) + "\n")
+        (OUT / "w3.json").write_text(json.dumps(rep["w3"], indent=2) + "\n")
     if args.part in ("all", "nppad"):
         rep["nppad"] = run_nppad()
-        report_path.write_text(json.dumps(rep, indent=2) + "\n")
+        (OUT / "nppad.json").write_text(json.dumps(rep["nppad"], indent=2) + "\n")
     if args.part in ("all", "tep"):
         rep["tep"] = run_tep()
-        report_path.write_text(json.dumps(rep, indent=2) + "\n")
+        (OUT / "tep.json").write_text(json.dumps(rep["tep"], indent=2) + "\n")
+
+    for part in ("w3", "nppad", "tep"):
+        part_path = OUT / f"{part}.json"
+        if part not in rep and part_path.exists():
+            rep[part] = json.loads(part_path.read_text())
 
     if all(k in rep for k in ("w3", "nppad", "tep")):
         w3s, npd, tep = rep["w3"], rep["nppad"], rep["tep"]
@@ -484,7 +489,9 @@ def main() -> None:
         rep["h5"] = h5
         report_path.write_text(json.dumps(rep, indent=2) + "\n")
         print(f"[H5] {h5}", flush=True)
-    print(f"Saved {report_path}", flush=True)
+        print(f"Saved {report_path}", flush=True)
+    else:
+        print(f"Saved partial results under {OUT}", flush=True)
 
 
 if __name__ == "__main__":

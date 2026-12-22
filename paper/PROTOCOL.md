@@ -1172,6 +1172,15 @@ and the `SHAPE` arm are descriptive. A well-identity probe on the 3W run split i
 
 A26 models start only after this addendum is committed.
 
+## Addendum A26b (2026-12-22; A26 output-path fix, before any A26 metric is read)
+
+The first A26 launch started `w3`, `nppad`, and `tep` in parallel. All three processes wrote the
+same `paper/results/asset_inv/report.json`. They were stopped during startup, before any fold
+metric was printed or any report file was written. No A26 accuracy was read. The runner now
+writes `w3.json`, `nppad.json`, and `tep.json` separately and builds `report.json` only after
+all three parts exist. No design, split, arm, or confirmatory-criterion change. A26 runs restart
+only after this addendum is committed.
+
 
 
 
