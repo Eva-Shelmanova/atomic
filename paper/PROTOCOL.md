@@ -1222,6 +1222,22 @@ Holdouts unread. Code: `paper/asset_inv.py mask`.
   `ABS` probe mean 0.510.
 H6 is supported only if (a)–(c) all hold. A28 models start only after this addendum is committed.
 
+## Addendum A29 (2026-12-22; A28 development results)
+
+Recorded after A28 completed. Holdouts unread.
+
+### H6 — not supported
+- 3W well-split accuracy: `ABS_IMP` 0.175, `WINREF_IMP` 0.231, `SHAPE_IMP` 0.252; majority 0.743.
+  `WINREF_IMP` exceeds A26 `ABS` 0.152 by 7.9 pp, below the 20 pp bar, and remains far below majority.
+- 3W run-split accuracy remains high: `ABS_IMP` 0.969, `WINREF_IMP` 0.948, `SHAPE_IMP` 0.965.
+- Mean run-split well-identity probe for `WINREF_IMP` is 0.508, essentially unchanged from the A26
+  `ABS` probe 0.510. Missingness masking does not remove well identity from the remaining values.
+
+Neither window referencing nor missingness masking restores unseen-well diagnosis. The durable
+cross-dataset result is evaluative: on real 3W wells, run-level accuracy 0.965 collapses to 0.152
+under well holdout, below majority 0.743, while NPPAD and TEP have no physical-asset split of this
+kind. These development results still do not justify a holdout freeze.
+
 
 
 
