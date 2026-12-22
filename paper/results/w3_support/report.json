@@ -1,0 +1,368 @@
+{
+  "n_fault_runs": 380,
+  "n_dev_wells": 30,
+  "wells_per_class": {
+    "2": [
+      "WELL-00002",
+      "WELL-00003",
+      "WELL-00010",
+      "WELL-00011",
+      "WELL-00012",
+      "WELL-00013"
+    ],
+    "3": [
+      "WELL-00001",
+      "WELL-00014"
+    ],
+    "4": [
+      "WELL-00001",
+      "WELL-00002",
+      "WELL-00004",
+      "WELL-00005",
+      "WELL-00007",
+      "WELL-00010",
+      "WELL-00014"
+    ],
+    "5": [
+      "WELL-00015",
+      "WELL-00016",
+      "WELL-00020"
+    ],
+    "7": [
+      "WELL-00001",
+      "WELL-00006",
+      "WELL-00021",
+      "WELL-00022",
+      "WELL-00023",
+      "WELL-00024"
+    ],
+    "8": [
+      "WELL-00019",
+      "WELL-00026",
+      "WELL-00027",
+      "WELL-00029",
+      "WELL-00030",
+      "WELL-00031",
+      "WELL-00032"
+    ],
+    "9": [
+      "WELL-00014",
+      "WELL-00020",
+      "WELL-00037",
+      "WELL-00040",
+      "WELL-00041",
+      "WELL-00042"
+    ]
+  },
+  "n_wells_per_class": {
+    "2": 6,
+    "3": 2,
+    "4": 7,
+    "5": 3,
+    "7": 6,
+    "8": 7,
+    "9": 6
+  },
+  "classes_per_well": {
+    "WELL-00001": [
+      3,
+      4,
+      7
+    ],
+    "WELL-00002": [
+      2,
+      4
+    ],
+    "WELL-00003": [
+      2
+    ],
+    "WELL-00004": [
+      4
+    ],
+    "WELL-00005": [
+      4
+    ],
+    "WELL-00006": [
+      7
+    ],
+    "WELL-00007": [
+      4
+    ],
+    "WELL-00010": [
+      2,
+      4
+    ],
+    "WELL-00011": [
+      2
+    ],
+    "WELL-00012": [
+      2
+    ],
+    "WELL-00013": [
+      2
+    ],
+    "WELL-00014": [
+      3,
+      4,
+      9
+    ],
+    "WELL-00015": [
+      5
+    ],
+    "WELL-00016": [
+      5
+    ],
+    "WELL-00019": [
+      8
+    ],
+    "WELL-00020": [
+      5,
+      9
+    ],
+    "WELL-00021": [
+      7
+    ],
+    "WELL-00022": [
+      7
+    ],
+    "WELL-00023": [
+      7
+    ],
+    "WELL-00024": [
+      7
+    ],
+    "WELL-00026": [
+      8
+    ],
+    "WELL-00027": [
+      8
+    ],
+    "WELL-00029": [
+      8
+    ],
+    "WELL-00030": [
+      8
+    ],
+    "WELL-00031": [
+      8
+    ],
+    "WELL-00032": [
+      8
+    ],
+    "WELL-00037": [
+      9
+    ],
+    "WELL-00040": [
+      9
+    ],
+    "WELL-00041": [
+      9
+    ],
+    "WELL-00042": [
+      9
+    ]
+  },
+  "multi_class_wells": [
+    "WELL-00001",
+    "WELL-00002",
+    "WELL-00010",
+    "WELL-00014",
+    "WELL-00020"
+  ],
+  "n_single_class_wells": 25,
+  "well_split_folds": [
+    {
+      "fold": 0,
+      "n_fit_wells": 24,
+      "n_test_wells": 1,
+      "fit_wells_per_class": {
+        "2": 2,
+        "3": 2,
+        "4": 5,
+        "5": 3,
+        "7": 6,
+        "8": 5,
+        "9": 6
+      },
+      "fit_majority_class": 4
+    },
+    {
+      "fold": 1,
+      "n_fit_wells": 17,
+      "n_test_wells": 5,
+      "fit_wells_per_class": {
+        "2": 2,
+        "3": 1,
+        "4": 5,
+        "5": 3,
+        "7": 3,
+        "8": 3,
+        "9": 4
+      },
+      "fit_majority_class": 4
+    },
+    {
+      "fold": 2,
+      "n_fit_wells": 13,
+      "n_test_wells": 8,
+      "fit_wells_per_class": {
+        "2": 5,
+        "3": 1,
+        "4": 4,
+        "5": 1,
+        "7": 1,
+        "8": 3,
+        "9": 2
+      },
+      "fit_majority_class": 4
+    },
+    {
+      "fold": 3,
+      "n_fit_wells": 14,
+      "n_test_wells": 9,
+      "fit_wells_per_class": {
+        "2": 5,
+        "3": 1,
+        "4": 3,
+        "5": 0,
+        "7": 3,
+        "8": 4,
+        "9": 2
+      },
+      "fit_majority_class": 4
+    },
+    {
+      "fold": 4,
+      "n_fit_wells": 22,
+      "n_test_wells": 7,
+      "fit_wells_per_class": {
+        "2": 4,
+        "3": 1,
+        "4": 4,
+        "5": 2,
+        "7": 5,
+        "8": 6,
+        "9": 4
+      },
+      "fit_majority_class": 4
+    }
+  ],
+  "well_split_support_window_counts": {
+    ">=2": 27400,
+    "1": 2962,
+    "0": 498
+  },
+  "well_split_unseen_windows_dropped": 498,
+  "well_split_eval_windows": 30362,
+  "well_split_no_sensor_global_majority": {
+    "n_windows": 30362,
+    "acc_window": 0.742704696660299,
+    "macro_recall": 0.14285714285714285,
+    "mean_per_well_acc": 0.2169569545648506,
+    "n_wells": 29,
+    "n_classes": 7
+  },
+  "well_split_support_majority_acc": {
+    "1": 0.0,
+    ">=2": 0.822992700729927
+  },
+  "run_split_folds": [
+    {
+      "fold": 0,
+      "fit_majority_class": 4,
+      "n_fit_runs": 224,
+      "n_test_runs": 80
+    },
+    {
+      "fold": 1,
+      "fit_majority_class": 4,
+      "n_fit_runs": 229,
+      "n_test_runs": 76
+    },
+    {
+      "fold": 2,
+      "fit_majority_class": 4,
+      "n_fit_runs": 230,
+      "n_test_runs": 75
+    },
+    {
+      "fold": 3,
+      "fit_majority_class": 4,
+      "n_fit_runs": 231,
+      "n_test_runs": 75
+    },
+    {
+      "fold": 4,
+      "fit_majority_class": 4,
+      "n_fit_runs": 226,
+      "n_test_runs": 74
+    }
+  ],
+  "run_split_test_runs_without_same_well_fit": 13,
+  "run_split_no_sensor_well_majority": {
+    "n_windows": 30860,
+    "acc_window": 0.9036292935839274,
+    "macro_recall": 0.7789945224230054,
+    "mean_per_well_acc": 0.5652556727932433,
+    "n_wells": 30,
+    "n_classes": 7
+  },
+  "run_split_no_sensor_global_majority": {
+    "n_windows": 30860,
+    "acc_window": 0.7307193778353857,
+    "macro_recall": 0.14285714285714285,
+    "mean_per_well_acc": 0.20972505607935557,
+    "n_wells": 30,
+    "n_classes": 7
+  },
+  "a20_well_acc": 0.18190501284500363,
+  "a26_well_acc": 0.15186746591133654,
+  "a26_run_acc": 0.964549578742709,
+  "holdout_files": 220,
+  "holdout_wells": [
+    "WELL-00001",
+    "WELL-00002",
+    "WELL-00003",
+    "WELL-00004",
+    "WELL-00005",
+    "WELL-00006",
+    "WELL-00007",
+    "WELL-00008",
+    "WELL-00009",
+    "WELL-00010",
+    "WELL-00011",
+    "WELL-00012",
+    "WELL-00014",
+    "WELL-00016",
+    "WELL-00020",
+    "WELL-00021",
+    "WELL-00022",
+    "WELL-00023",
+    "WELL-00024",
+    "WELL-00025",
+    "WELL-00028",
+    "WELL-00033",
+    "WELL-00034",
+    "WELL-00035",
+    "WELL-00037",
+    "WELL-00038",
+    "WELL-00041",
+    "WELL-00042"
+  ],
+  "holdout_wells_outside_dev": [
+    "WELL-00008",
+    "WELL-00009",
+    "WELL-00025",
+    "WELL-00028",
+    "WELL-00033",
+    "WELL-00034",
+    "WELL-00035",
+    "WELL-00038"
+  ],
+  "h6_feature_recheck": {
+    "forced_constant_channel_std": 0.0,
+    "forced_constant_channel_slope": 0.0,
+    "forced_constant_channel_diff_std": 0.0,
+    "shape_features_zero": true
+  }
+}

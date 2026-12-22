@@ -1272,6 +1272,38 @@ A locked HGB re-score of supported versus unsupported well-split windows is **no
 first pass. If needed, it will be a later addendum. A30 outputs start only after this addendum
 is committed. Code: `paper/w3_support_diag.py`.
 
+## Addendum A31 (2026-12-22; A30 diagnostic results)
+
+Recorded after A30 completed. Holdout parquet files unread. No sensor classifier was fitted.
+
+- Development wells per class: 2→6, 3→2, 4→7, 5→3, 7→6, 8→7, 9→6. Multi-class wells:
+  `WELL-00001`, `WELL-00002`, `WELL-00010`, `WELL-00014`, `WELL-00020`. Single-class wells: 25/30.
+- Well-split evaluation windows: 30,362, matching A20/A26. Dropped unseen-class windows: 498.
+  Support among evaluation windows: 27,400 with ≥2 fitting wells of that class; 2,962 with exactly
+  1 fitting well; 0 with zero support, because those 498 windows were already dropped.
+- Window-weighted global-majority accuracy on the well-split evaluation windows is 0.743.
+  The same predictor's mean per-well accuracy is 0.217, and its macro recall is 0.143.
+  On windows with exactly one fitting well, global majority accuracy is 0.000; on windows with
+  ≥2 fitting wells it is 0.823. The 0.743 figure is therefore a window-weighted class-4 baseline,
+  not a per-well baseline.
+- Run-split no-sensor predictors, window-weighted: well-majority 0.904; global majority 0.731.
+  Sensor run-split accuracy remains 0.965. Well identity accounts for most, but not all, of the
+  run-split score. Mean per-well accuracy of the no-sensor well-majority predictor is 0.565.
+  Thirteen test runs had no same-well fitting run in their fold.
+- A20 well accuracy 0.182 and A26 well accuracy 0.152 use the same 30,362 evaluation windows.
+  The remaining gap is consistent with the A26 pipeline differences already recorded: extra
+  column standardisation and the well-split class remap.
+- Split-file metadata: 8 holdout wells are absent from the 30 development wells
+  (`WELL-00008`, `00009`, `00025`, `00028`, `00033`, `00034`, `00035`, `00038`). The holdout
+  therefore could later test unseen wells, but it stays closed.
+- H6 recheck: after median imputation, a constant channel has window `std = slope = diff_std = 0`.
+  A28 `SHAPE_IMP` can still encode missingness. The A29 statement that well identity remains in
+  the sensor values is not established.
+
+The 3W headline is still not adopted. A well-split sensor accuracy near 0.15–0.18 is close to the
+per-well majority baseline 0.217, and far below the window-weighted majority 0.743. The next
+writing step must use window-weighted, macro, and per-well numbers together.
+
 
 
 
