@@ -1071,6 +1071,28 @@ entirely non-finite on the fitting matrix and apply the same mask at tune/test/O
 prediction. No split, target, arm, or confirmatory-criterion change. Holdout files remain absent
 from disk. 3W experiments restart only after this addendum is committed.
 
+## Addendum A24 (2026-12-22; 3W Boost A missing detected-onset classes, before any 3W Boost A metrics are written)
+
+The A23 rerun completed Guard 3, the split hierarchy, and Boost B, then aborted inside
+`run_boost_a` at DOM temperature scaling (`IndexError: index 4 is out of bounds for axis 1 with
+size 4`). `paper/results/w3/report.json` was not written. The printed Boost B completion line is
+discarded; split, Boost B, and Boost A are re-run after this addendum.
+
+Diagnosis used only development-cache onset detection and window labels (no classifier fitted, no
+accuracy computed). Every Boost A fold has fitting *runs* from all five eligible classes
+`{2, 5, 7, 8, 9}`, but detected-onset fitting *windows* can omit a class when the causal
+`robust_z` detector misses those runs. Fold 0 detected-fit remapped labels were `[0, 1, 3, 4]`
+while the tuning windows included label `4`; `HistGradientBoostingClassifier.predict_proba`
+then returned 4 columns and temperature scaling indexed column 4. Fold 2 missed 43/48 fitting
+runs; that detection rate is recorded as an experimental outcome, not retuned here.
+
+Fix (implementation only): expand every 3W HGB probability matrix onto the closed label set
+of that benchmark (`0 .. K-1` in distribution / LOFO remaining classes / Boost A eligible
+classes) with zero mass on classes absent from the fitting windows. Also write
+`report.json` after each completed 3W part so a later abort cannot erase earlier parts. No
+split, detector, target, arm, or confirmatory-criterion change. Holdout files remain absent
+from disk. 3W experiments restart only after this addendum is committed.
+
 
 
 
