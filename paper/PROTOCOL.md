@@ -893,5 +893,40 @@ Experiment 2 design (PROTOCOL section 5 + A7; development runs only, holdout nev
   separation and swap share; and errors stratified by time since onset (`0-120 s`, `120-300 s`, `300-600 s`,
   `>600 s`, per A7).
 
+## Addendum A18 (2026-12-21; Experiment 2 summary — development programme complete before holdout freeze)
+
+Experiment 2 (`paper/results/exp2/report.json`) completed cleanly across all 5 folds (854 primary runs + 3
+sensitivity arms at `m = 1` + `Normal` probe):
+- **Onset detection**:
+  - Frozen `thesis_rel1` (1 % relative threshold) triggers a false onset inside the steady-state prefix on
+    **100.0 % of runs** for every `m >= 0.5` (`m0.5, m1, m2, m1_dd`; median `|err| = 33` steps = 330 s), vs
+    0.0 % at `m = 0` (median `|err| = 10` steps).
+  - Causal `robust_z` (top-5 channel z-score, `k_persist = 2`, tuned on inner prefixes) cuts false-in-prefix
+    onsets to **1.1-2.1 %** across all noisy training levels (`m0.5`: 1.4 %, `m1`: 1.4 %, `m2`: 2.1 %,
+    `m1_dd`: 1.1 %) with median `|err| = 8` steps (80 s; p90 = 10-21 steps), and cleanly detects the
+    non-stationary `Normal` probe transient at step 57-59 (`L = 54`) vs step 1 for `thesis_rel1`. Under
+    `clean_train`, `robust_z` holds 0.0-1.6 % FA at `m <= 1` and `m1_dd`, but fails (100 % FA) at `m = 2`
+    when true noise doubles the assumed class spec.
+- **Clean-trained classifiers under noise (`clean_train / test_noisy`)**: fail catastrophically even with
+  oracle onset (`m = 1`, 1 % target: `82_W` cov 0.159 / risk **0.538**; `82_WM` cov 0.604 / risk **0.764**).
+- **Onset-memory fragility under causal detected onset (replicating TEP Phase 2)**:
+  - Under `noisy_train` (`m = 1`, 1 % target) with oracle onset, `82_W` gives `cov 0.744, risk 0.0132` (75.2 %
+    LOCA/LOCAC swap share) while `82_WM_smooth` cuts LOCA/LOCAC swaps to 6.3 % at `risk 0.0046`.
+  - Switching from oracle onset to `robust_z` (median 8-step delay) keeps `82_W` calibrated (`cov 0.641,
+    risk 0.0144`), whereas `82_WM` and `82_WM_smooth` lose half their coverage (`0.342`, `0.345`) and jump
+    to **13.7 % and 15.2 % selective risk** — errors that persist across all horizons (`120-300 s`: 13-20 %,
+    `300-600 s`: 17-21 %, `>600 s`: 14-15 %) because a shifted onset poisons the latched memory vector for
+    the rest of the run. Even at `m = 0`, prepending a prefix reveals that `thesis_rel1`'s 10-step causal
+    delay inflates `82_WM` risk from `0.0003` to `0.2947` (masked in the thesis by start-of-recording
+    degeneracy at `t = 0`).
+- **Sensitivity checks (`m = 1`)**: `inc_slbic125`, `inc_artefact7`, and `plant_only` (67 plant-measurable
+  channels) reproduce every finding (`thesis_rel1` FA 100 %, `robust_z` FA 0.2-1.6 %, median `|err| = 8` steps,
+  `clean__m1` risk 65-71 %, `noisy__m1` `robz+WM_smooth` risk 4.6-10.3 %).
+
+All development experiments (Exp 0, Exp 1, Shortcut S, Baselines, TEP Phase 1, Exp 3, TEP Phase 2, Exp 2) are
+now complete. Holdout runs (222 NPPAD, 567 TEP fault, 13 TEP setpoint) remain untouched pending a freeze
+addendum (PROTOCOL section 7).
+
+
 
 
