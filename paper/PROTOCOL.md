@@ -1021,6 +1021,26 @@ instances are included.
     half the folds (`>= 3/5` collapsed folds) while `DACP_S` and `DACP_A` achieve `0/5` collapsed folds and
     restore positive calibrated coverage.
 
+## Addendum A21 (2026-12-22; realised 3W development cache and Boost A RNG fix, before Boost A or 3W models are run)
+
+Checked after A20 checkout/cache (`~/Documents/datasets/3w_dev_cache.npz`, split sha `97225ce3fe77004b`) and
+before any Boost A or 3W model was fitted. Holdout files remain absent from disk (0/220). No evaluation
+metrics were computed.
+
+Realised development cache (A20 inclusion rule: a fault instance is kept only if the `class` column contains
+at least 12 downsampled steps labelled `k` or `100+k`):
+- fault: **380 / 415** pre-registered development instances kept;
+- OOD probes: **8 / 8**;
+- normal subset: **100 / 100**;
+- skipped: **35**, all from class 9 (`HYDRATE_IN_SERVICE_LINE`). Each skipped file is long (7,144–184,906 rows)
+  but its `class` column is constantly `0` (never `9` or `109`), so no onset/fault window can be formed from
+  the labels. They are excluded from all three 3W benchmarks. Remaining class-9 development instances: **11**.
+- fault instances with a genuine pre-onset normal prefix (`pre_len >= 18`): **79**.
+
+Boost A implementation fix (no design change): `paper/boost_a_nppad.py` previously seeded OJM jitter with
+Python's process-salted `hash(cname)`. Replaced by a stable condition index so the jitter draws are
+reproducible. Boost A and 3W runs start only after this addendum is committed.
+
 
 
 

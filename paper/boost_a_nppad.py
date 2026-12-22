@@ -37,6 +37,7 @@ from atomic.diagnostics.generator import fit_temperature, make_model, softmax_te
 OUT = ROOT / "paper/results/boost_a/nppad"
 SEED = 42
 K_JIT = 3  # extra jittered anchors per fitting run in OJM
+COND_SEED = {name: i for i, (name, _, _) in enumerate(exp2.CONDITIONS)}  # A21: stable across processes
 
 
 def extract_with_tau(
@@ -136,7 +137,7 @@ def run_fold(fold_k: int, folds, raws, cls_of, classes, channels, a_pct, is_rad)
         fit_errs = np.array([int(ta_f[i] - fit_p[i][2]) for i in range(len(fit_p)) if ta_f[i] >= 0], dtype=np.int32)
         if len(fit_errs) == 0:
             fit_errs = np.array([0], dtype=np.int32)
-        rng = np.random.default_rng(SEED + fold_k * 100 + hash(cname) % 97)
+        rng = np.random.default_rng(SEED + fold_k * 100 + COND_SEED[cname])
         ojm_X_l = [np.concatenate([Xg_f_det[el_f_det], Xst_f_det[el_f_det]], axis=1)]
         ojm_y_l = [y_f[el_f_det]]
         for j in range(K_JIT):
