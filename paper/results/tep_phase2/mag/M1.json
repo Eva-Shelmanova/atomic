@@ -1,0 +1,300 @@
+{
+ "design": "M1",
+ "classes": [
+  "IDV1",
+  "IDV2",
+  "IDV3",
+  "IDV4",
+  "IDV5",
+  "IDV6",
+  "IDV7",
+  "IDV8",
+  "IDV9",
+  "IDV10",
+  "IDV11",
+  "IDV12",
+  "IDV13",
+  "IDV14",
+  "IDV15",
+  "IDV16",
+  "IDV17",
+  "IDV18",
+  "IDV19",
+  "IDV20",
+  "IDV21",
+  "IDV22",
+  "IDV23",
+  "IDV24",
+  "IDV25",
+  "IDV26",
+  "IDV27",
+  "IDV28"
+ ],
+ "n_fit_runs": 1328,
+ "n_tune_runs": 332,
+ "n_test_runs": 560,
+ "gate_threshold": 370.98667494930396,
+ "novelty_thresholds": [
+  14.007897634506223,
+  1.6822895070913526
+ ],
+ "arms": {
+  "MSP_all_W": {
+   "shared": {
+    "0.01": {
+     "threshold": 0.8137226152059127,
+     "tune_coverage": 0.5961703958691911,
+     "tune_risk": 0.009996391194514617,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9851297898900724,
+     "tune_coverage": 0.5236445783132531,
+     "tune_risk": 0.0009860717367188463,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": 0.8137226152059127,
+     "tune_coverage": 0.6146299483648882,
+     "tune_risk": 0.009976197143657238,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9845599476438552,
+     "tune_coverage": 0.5415017211703959,
+     "tune_risk": 0.0009932853907584727,
+     "feasible": true
+    }
+   }
+  },
+  "ENERGY_all_W": {
+   "shared": {
+    "0.01": {
+     "threshold": 4.8109343026834095,
+     "tune_coverage": 0.5867039586919105,
+     "tune_risk": 0.009974330766409974,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 6.496348693612101,
+     "tune_coverage": 0.5323580034423407,
+     "tune_risk": 0.0009699321047526673,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": 4.7886442239913025,
+     "tune_coverage": 0.6052710843373494,
+     "tune_risk": 0.00998827000319909,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 6.482647830569175,
+     "tune_coverage": 0.5494621342512909,
+     "tune_risk": 0.0009788950232977015,
+     "feasible": true
+    }
+   }
+  },
+  "CONF_all_W": {
+   "shared": {
+    "0.01": {
+     "alpha": 0.0005,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "classes_never_singleton": 28
+    },
+    "0.001": {
+     "alpha": 0.0005,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "classes_never_singleton": 28
+    }
+   },
+   "own": {
+    "0.01": {
+     "alpha": 0.0005,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "classes_never_singleton": 28
+    },
+    "0.001": {
+     "alpha": 0.0005,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "classes_never_singleton": 28
+    }
+   }
+  },
+  "CONFX_all_W": {
+   "shared": {
+    "0.01": {
+     "alpha": 0.01,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "classes_never_singleton": 6
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "classes_never_singleton": 9
+    }
+   },
+   "own": {
+    "0.01": {
+     "alpha": 0.01,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "classes_never_singleton": 6
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "classes_never_singleton": 9
+    }
+   }
+  },
+  "MSP_all_WM": {
+   "shared": {
+    "0.01": {
+     "threshold": 0.926865122110664,
+     "tune_coverage": 0.49139414802065406,
+     "tune_risk": 0.009982486865148861,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9877363570487012,
+     "tune_coverage": 0.41785714285714287,
+     "tune_risk": 0.000978272062609412,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": 0.937203671596098,
+     "tune_coverage": 0.49967728055077454,
+     "tune_risk": 0.009989235737351991,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9879634955561267,
+     "tune_coverage": 0.42633390705679863,
+     "tune_risk": 0.0009588211546225272,
+     "feasible": true
+    }
+   }
+  },
+  "ENERGY_all_WM": {
+   "shared": {
+    "0.01": {
+     "threshold": 7.708304262579018,
+     "tune_coverage": 0.4415447504302926,
+     "tune_risk": 0.00998879306144326,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 10.49978917069469,
+     "tune_coverage": 0.34167383820998276,
+     "tune_risk": 0.0009445249039733015,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": 7.929553188128515,
+     "tune_coverage": 0.4454819277108434,
+     "tune_risk": 0.00999710228919154,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 10.49533275245886,
+     "tune_coverage": 0.350709982788296,
+     "tune_risk": 0.000981534875161033,
+     "feasible": true
+    }
+   }
+  },
+  "CONF_all_WM": {
+   "shared": {
+    "0.01": {
+     "alpha": 0.0005,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "classes_never_singleton": 28
+    },
+    "0.001": {
+     "alpha": 0.0005,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "classes_never_singleton": 28
+    }
+   },
+   "own": {
+    "0.01": {
+     "alpha": 0.0005,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "classes_never_singleton": 28
+    },
+    "0.001": {
+     "alpha": 0.0005,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": true,
+     "classes_never_singleton": 28
+    }
+   }
+  },
+  "CONFX_all_WM": {
+   "shared": {
+    "0.01": {
+     "alpha": 0.01,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "classes_never_singleton": 6
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "classes_never_singleton": 9
+    }
+   },
+   "own": {
+    "0.01": {
+     "alpha": 0.01,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "classes_never_singleton": 6
+    },
+    "0.001": {
+     "alpha": 0.001,
+     "tune_coverage": 0.0,
+     "tune_risk": 0.0,
+     "feasible": null,
+     "classes_never_singleton": 9
+    }
+   }
+  }
+ },
+ "seconds": 577
+}

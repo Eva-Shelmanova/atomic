@@ -1,0 +1,19 @@
+{
+ "git_commit": "8643a2940acb33aba5e12e701cece7d20f16b404",
+ "code_uncommitted": false,
+ "classes": [
+  "FLB",
+  "LLB",
+  "LOCA",
+  "LOCAC",
+  "LR",
+  "RI",
+  "RW",
+  "SGATR",
+  "SGBTR",
+  "SLBIC",
+  "SLBOC"
+ ],
+ "sensitivity": "inc_artefact7",
+ "seed": 42
+}

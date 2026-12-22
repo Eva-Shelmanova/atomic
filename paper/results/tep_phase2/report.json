@@ -1,0 +1,1360 @@
+{
+ "onset_sp": {
+  "given": {
+   "all_W|shared|0.01": {
+    "coverage": 0.5913288288288289,
+    "coverage_ci": [
+     0.5852471846846847,
+     0.5969954150579151
+    ],
+    "selective_risk": 0.009973610468754252,
+    "wrong_of_all": 0.005897683397683397
+   },
+   "all_W|shared|0.001": {
+    "coverage": 0.5203314028314028,
+    "coverage_ci": [
+     0.5142597329472329,
+     0.5261624034749034
+    ],
+    "selective_risk": 0.001075940365696053,
+    "wrong_of_all": 0.0005598455598455599
+   },
+   "all_W|own|0.01": {
+    "coverage": 0.613011583011583,
+    "coverage_ci": [
+     0.608776463963964,
+     0.6168957528957529
+    ],
+    "selective_risk": 0.00997774558585795,
+    "wrong_of_all": 0.006116473616473617
+   },
+   "all_W|own|0.001": {
+    "coverage": 0.5408655083655084,
+    "coverage_ci": [
+     0.5361130952380952,
+     0.5454346042471043
+    ],
+    "selective_risk": 0.0010648360212015397,
+    "wrong_of_all": 0.000575933075933076
+   },
+   "all_WM|shared|0.01": {
+    "coverage": 0.5131113256113257,
+    "coverage_ci": [
+     0.5049320302445303,
+     0.5213396074646075
+    ],
+    "selective_risk": 0.012246433610283743,
+    "wrong_of_all": 0.006283783783783784
+   },
+   "all_WM|shared|0.001": {
+    "coverage": 0.41694658944658947,
+    "coverage_ci": [
+     0.40808228764478766,
+     0.4259428088803089
+    ],
+    "selective_risk": 0.003634623843441086,
+    "wrong_of_all": 0.0015154440154440155
+   },
+   "all_WM|own|0.01": {
+    "coverage": 0.5328153153153153,
+    "coverage_ci": [
+     0.5248576254826255,
+     0.5405374034749035
+    ],
+    "selective_risk": 0.012663119946376488,
+    "wrong_of_all": 0.006747104247104247
+   },
+   "all_WM|own|0.001": {
+    "coverage": 0.430006435006435,
+    "coverage_ci": [
+     0.4212355212355212,
+     0.4390833333333334
+    ],
+    "selective_risk": 0.0038534636277928257,
+    "wrong_of_all": 0.001657014157014157
+   },
+   "all_WM_smooth|shared|0.01": {
+    "coverage": 0.5333976833976835,
+    "coverage_ci": [
+     0.5255916184041184,
+     0.5409814993564993
+    ],
+    "selective_risk": 0.013192182410423452,
+    "wrong_of_all": 0.007036679536679536
+   },
+   "all_WM_smooth|shared|0.001": {
+    "coverage": 0.42877091377091375,
+    "coverage_ci": [
+     0.41984153796653795,
+     0.43779633204633206
+    ],
+    "selective_risk": 0.004299800393210367,
+    "wrong_of_all": 0.0018436293436293436
+   },
+   "all_WM_smooth|own|0.01": {
+    "coverage": 0.5490604890604891,
+    "coverage_ci": [
+     0.5416627252252253,
+     0.5562039897039898
+    ],
+    "selective_risk": 0.013278796118325442,
+    "wrong_of_all": 0.007290862290862291
+   },
+   "all_WM_smooth|own|0.001": {
+    "coverage": 0.45246782496782495,
+    "coverage_ci": [
+     0.44341988416988415,
+     0.4612915862290862
+    ],
+    "selective_risk": 0.0042666059860481985,
+    "wrong_of_all": 0.0019305019305019305
+   }
+  },
+  "online": {
+   "kp1": {
+    "pre_onset_false_alarm_runs": 0.41396396396396395,
+    "post_onset_detected_runs": 0.5702702702702702,
+    "missed_runs": 0.015765765765765764,
+    "delay_hours_median": 1.0,
+    "delay_hours_iqr": [
+     0.5,
+     3.5
+    ],
+    "delay_hours_p90": 16.5,
+    "normal_100h_runs_any_trigger": 1.0,
+    "normal_100h_window_gate_rate": 0.011557788944723618,
+    "downstream": {
+     "all_W|shared|0.01": {
+      "post_coverage": 0.5847940797940798,
+      "post_coverage_ci": [
+       0.5778955115830116,
+       0.5913843307593308
+      ],
+      "post_selective_risk": 0.010085060026189245,
+      "post_wrong_of_all": 0.005897683397683397,
+      "pre_false_diag_share": 2.2904260192395786e-05
+     },
+     "all_W|shared|0.001": {
+      "post_coverage": 0.5141184041184041,
+      "post_coverage_ci": [
+       0.5071071428571429,
+       0.5208955115830115
+      ],
+      "post_selective_risk": 0.0010889428492752897,
+      "post_wrong_of_all": 0.0005598455598455599,
+      "pre_false_diag_share": 0.0
+     },
+     "all_W|own|0.01": {
+      "post_coverage": 0.613011583011583,
+      "post_coverage_ci": [
+       0.608776463963964,
+       0.6168957528957529
+      ],
+      "post_selective_risk": 0.00997774558585795,
+      "post_wrong_of_all": 0.006116473616473617,
+      "pre_false_diag_share": 2.2904260192395786e-05
+     },
+     "all_W|own|0.001": {
+      "post_coverage": 0.5408655083655084,
+      "post_coverage_ci": [
+       0.5361130952380952,
+       0.5454346042471043
+      ],
+      "post_selective_risk": 0.0010648360212015397,
+      "post_wrong_of_all": 0.000575933075933076,
+      "pre_false_diag_share": 0.0
+     },
+     "all_WM|shared|0.01": {
+      "post_coverage": 0.45614221364221363,
+      "post_coverage_ci": [
+       0.44461180823680824,
+       0.4675398166023166
+      ],
+      "post_selective_risk": 0.029322348327208345,
+      "post_wrong_of_all": 0.013375160875160875,
+      "pre_false_diag_share": 0.00013742556115437472
+     },
+     "all_WM|shared|0.001": {
+      "post_coverage": 0.3477831402831403,
+      "post_coverage_ci": [
+       0.33613240025740027,
+       0.35976850064350063
+      ],
+      "post_selective_risk": 0.009603019677864023,
+      "post_wrong_of_all": 0.0033397683397683397,
+      "pre_false_diag_share": 1.5269506794930524e-05
+     },
+     "all_WM|own|0.01": {
+      "post_coverage": 0.4788674388674389,
+      "post_coverage_ci": [
+       0.46787419562419563,
+       0.49017406692406695
+      ],
+      "post_selective_risk": 0.02910664373253064,
+      "post_wrong_of_all": 0.013938223938223937,
+      "pre_false_diag_share": 0.00015269506794930523
+     },
+     "all_WM|own|0.001": {
+      "post_coverage": 0.3636196911196911,
+      "post_coverage_ci": [
+       0.35224469111969114,
+       0.37502380952380954
+      ],
+      "post_selective_risk": 0.009680302266110979,
+      "post_wrong_of_all": 0.0035199485199485197,
+      "pre_false_diag_share": 1.5269506794930524e-05
+     },
+     "all_WM_smooth|shared|0.01": {
+      "post_coverage": 0.4477960102960103,
+      "post_coverage_ci": [
+       0.43679214929214927,
+       0.4595400579150579
+      ],
+      "post_selective_risk": 0.026657086402011854,
+      "post_wrong_of_all": 0.011936936936936936,
+      "pre_false_diag_share": 0.00020613834173156207
+     },
+     "all_WM_smooth|shared|0.001": {
+      "post_coverage": 0.34526383526383525,
+      "post_coverage_ci": [
+       0.333335666023166,
+       0.357516731016731
+      ],
+      "post_selective_risk": 0.010754091027695978,
+      "post_wrong_of_all": 0.003712998712998713,
+      "pre_false_diag_share": 5.344327378225683e-05
+     },
+     "all_WM_smooth|own|0.01": {
+      "post_coverage": 0.47436293436293436,
+      "post_coverage_ci": [
+       0.46405590411840414,
+       0.4852542631917631
+      ],
+      "post_selective_risk": 0.026242606761083077,
+      "post_wrong_of_all": 0.012448519948519948,
+      "pre_false_diag_share": 0.00020613834173156207
+     },
+     "all_WM_smooth|own|0.001": {
+      "post_coverage": 0.37506113256113255,
+      "post_coverage_ci": [
+       0.3630461711711712,
+       0.38681539575289575
+      ],
+      "post_selective_risk": 0.010886256208769055,
+      "post_wrong_of_all": 0.004083011583011583,
+      "pre_false_diag_share": 5.344327378225683e-05
+     }
+    }
+   },
+   "kp2": {
+    "pre_onset_false_alarm_runs": 0.05405405405405406,
+    "post_onset_detected_runs": 0.7738738738738739,
+    "missed_runs": 0.17207207207207206,
+    "delay_hours_median": 1.5,
+    "delay_hours_iqr": [
+     1.0,
+     2.5
+    ],
+    "delay_hours_p90": 11.0,
+    "normal_100h_runs_any_trigger": 0.25,
+    "normal_100h_window_gate_rate": 0.011557788944723618,
+    "downstream": {
+     "all_W|shared|0.01": {
+      "post_coverage": 0.5752702702702702,
+      "post_coverage_ci": [
+       0.5677732464607465,
+       0.5823656692406692
+      ],
+      "post_selective_risk": 0.009228497600590625,
+      "post_wrong_of_all": 0.005308880308880309,
+      "pre_false_diag_share": 7.634753397465262e-06
+     },
+     "all_W|shared|0.001": {
+      "post_coverage": 0.5064864864864865,
+      "post_coverage_ci": [
+       0.49887017374517373,
+       0.5138937419562419
+      ],
+      "post_selective_risk": 0.0008321898663414139,
+      "post_wrong_of_all": 0.0004214929214929215,
+      "pre_false_diag_share": 0.0
+     },
+     "all_W|own|0.01": {
+      "post_coverage": 0.6098133848133848,
+      "post_coverage_ci": [
+       0.6055982947232947,
+       0.6137197554697554
+      ],
+      "post_selective_risk": 0.009059251833482825,
+      "post_wrong_of_all": 0.005524453024453024,
+      "pre_false_diag_share": 7.634753397465262e-06
+     },
+     "all_W|own|0.001": {
+      "post_coverage": 0.5392696267696268,
+      "post_coverage_ci": [
+       0.5345614543114543,
+       0.5438211872586872
+      ],
+      "post_selective_risk": 0.0008114316398675457,
+      "post_wrong_of_all": 0.00043758043758043756,
+      "pre_false_diag_share": 0.0
+     },
+     "all_WM|shared|0.01": {
+      "post_coverage": 0.4893114543114543,
+      "post_coverage_ci": [
+       0.47964157014157016,
+       0.49939543114543117
+      ],
+      "post_selective_risk": 0.019601783295414194,
+      "post_wrong_of_all": 0.009591377091377092,
+      "pre_false_diag_share": 7.634753397465262e-06
+     },
+     "all_WM|shared|0.001": {
+      "post_coverage": 0.3936486486486486,
+      "post_coverage_ci": [
+       0.38400458494208495,
+       0.4033797458172458
+      ],
+      "post_selective_risk": 0.006931162440946169,
+      "post_wrong_of_all": 0.0027284427284427286,
+      "pre_false_diag_share": 0.0
+     },
+     "all_WM|own|0.01": {
+      "post_coverage": 0.5173584298584298,
+      "post_coverage_ci": [
+       0.5087579633204633,
+       0.5262895752895752
+      ],
+      "post_selective_risk": 0.01975807705463478,
+      "post_wrong_of_all": 0.010222007722007723,
+      "pre_false_diag_share": 7.634753397465262e-06
+     },
+     "all_WM|own|0.001": {
+      "post_coverage": 0.41324967824967823,
+      "post_coverage_ci": [
+       0.40424259974259974,
+       0.4225785070785071
+      ],
+      "post_selective_risk": 0.00711627399990657,
+      "post_wrong_of_all": 0.0029407979407979406,
+      "pre_false_diag_share": 0.0
+     },
+     "all_WM_smooth|shared|0.01": {
+      "post_coverage": 0.4959137709137709,
+      "post_coverage_ci": [
+       0.48584604247104246,
+       0.5054155405405405
+      ],
+      "post_selective_risk": 0.029306429637319147,
+      "post_wrong_of_all": 0.014533462033462034,
+      "pre_false_diag_share": 3.817376698732631e-05
+     },
+     "all_WM_smooth|shared|0.001": {
+      "post_coverage": 0.3945592020592021,
+      "post_coverage_ci": [
+       0.3842405083655084,
+       0.4046043275418275
+      ],
+      "post_selective_risk": 0.011041433918567387,
+      "post_wrong_of_all": 0.004356499356499357,
+      "pre_false_diag_share": 1.5269506794930524e-05
+     },
+     "all_WM_smooth|own|0.01": {
+      "post_coverage": 0.530550193050193,
+      "post_coverage_ci": [
+       0.5221100386100386,
+       0.5385587998713
+      ],
+      "post_selective_risk": 0.02856969586706692,
+      "post_wrong_of_all": 0.015157657657657657,
+      "pre_false_diag_share": 3.817376698732631e-05
+     },
+     "all_WM_smooth|own|0.001": {
+      "post_coverage": 0.432972972972973,
+      "post_coverage_ci": [
+       0.4238931788931789,
+       0.4421305501930502
+      ],
+      "post_selective_risk": 0.012075679210510672,
+      "post_wrong_of_all": 0.005228442728442729,
+      "pre_false_diag_share": 1.5269506794930524e-05
+     }
+    }
+   }
+  },
+  "sp": {
+   "gate": {
+    "window_rate": 0.5841987716359576,
+    "run_rate": 0.9074074074074074
+   },
+   "kp1": {
+    "all_W|shared|0.01": {
+     "window_false_diag": 0.007016564302996464,
+     "run_false_diag": 0.2666666666666667
+    },
+    "all_W|shared|0.001": {
+     "window_false_diag": 0.0005583472920156337,
+     "run_false_diag": 0.11111111111111112
+    },
+    "all_W|own|0.01": {
+     "window_false_diag": 0.1415782616787642,
+     "run_false_diag": 0.7666666666666667
+    },
+    "all_W|own|0.001": {
+     "window_false_diag": 0.017867113344500276,
+     "run_false_diag": 0.537037037037037
+    },
+    "all_WM|shared|0.01": {
+     "window_false_diag": 0.032216638749302064,
+     "run_false_diag": 0.22592592592592592
+    },
+    "all_WM|shared|0.001": {
+     "window_false_diag": 0.0030336869532849435,
+     "run_false_diag": 0.1074074074074074
+    },
+    "all_WM|own|0.01": {
+     "window_false_diag": 0.13013214219244368,
+     "run_false_diag": 0.5592592592592592
+    },
+    "all_WM|own|0.001": {
+     "window_false_diag": 0.013865624418388239,
+     "run_false_diag": 0.19629629629629627
+    },
+    "all_WM_smooth|shared|0.01": {
+     "window_false_diag": 0.007686581053415224,
+     "run_false_diag": 0.22222222222222224
+    },
+    "all_WM_smooth|shared|0.001": {
+     "window_false_diag": 0.0006141820212171971,
+     "run_false_diag": 0.11111111111111112
+    },
+    "all_WM_smooth|own|0.01": {
+     "window_false_diag": 0.07937837334822259,
+     "run_false_diag": 0.5666666666666667
+    },
+    "all_WM_smooth|own|0.001": {
+     "window_false_diag": 0.025162851293504557,
+     "run_false_diag": 0.2777777777777778
+    }
+   },
+   "kp2": {
+    "all_W|shared|0.01": {
+     "window_false_diag": 0.005862646566164154,
+     "run_false_diag": 0.12962962962962962
+    },
+    "all_W|shared|0.001": {
+     "window_false_diag": 5.583472920156337e-05,
+     "run_false_diag": 0.01111111111111111
+    },
+    "all_W|own|0.01": {
+     "window_false_diag": 0.13949376512190584,
+     "run_false_diag": 0.7074074074074075
+    },
+    "all_W|own|0.001": {
+     "window_false_diag": 0.01710403871207891,
+     "run_false_diag": 0.42592592592592593
+    },
+    "all_WM|shared|0.01": {
+     "window_false_diag": 0.031230225200074447,
+     "run_false_diag": 0.11481481481481479
+    },
+    "all_WM|shared|0.001": {
+     "window_false_diag": 0.002512562814070352,
+     "run_false_diag": 0.007407407407407407
+    },
+    "all_WM|own|0.01": {
+     "window_false_diag": 0.1283640424343942,
+     "run_false_diag": 0.45555555555555555
+    },
+    "all_WM|own|0.001": {
+     "window_false_diag": 0.012990880327563745,
+     "run_false_diag": 0.06296296296296296
+    },
+    "all_WM_smooth|shared|0.01": {
+     "window_false_diag": 0.006644332774986041,
+     "run_false_diag": 0.06666666666666668
+    },
+    "all_WM_smooth|shared|0.001": {
+     "window_false_diag": 7.44463056020845e-05,
+     "run_false_diag": 0.007407407407407407
+    },
+    "all_WM_smooth|own|0.01": {
+     "window_false_diag": 0.07734971152056579,
+     "run_false_diag": 0.39999999999999997
+    },
+    "all_WM_smooth|own|0.001": {
+     "window_false_diag": 0.02415782616787642,
+     "run_false_diag": 0.1296296296296296
+    }
+   }
+  }
+ },
+ "mag": {
+  "M1": {
+   "n_test_runs": 560,
+   "n_test_windows": 78400,
+   "no_event": 0.3320280612244898,
+   "new": 0.07447704081632653,
+   "arms": {
+    "MSP_all_W|shared|0.01": {
+     "coverage": 0.5363775510204082,
+     "coverage_ci": [
+      0.5321552933673469,
+      0.5395538903061224
+     ],
+     "selective_risk": 0.01745458004375535,
+     "wrong_of_all": 0.009362244897959183,
+     "wrong_of_all_ci": [
+      0.008724489795918368,
+      0.009974489795918367
+     ],
+     "ctrl_coverage": 0.6194005102040816,
+     "ctrl_selective_risk": 0.00621898231090793,
+     "ctrl_wrong_of_all": 0.0038520408163265304
+    },
+    "MSP_all_W|shared|0.001": {
+     "coverage": 0.4649744897959184,
+     "coverage_ci": [
+      0.46068845663265307,
+      0.46816326530612246
+     ],
+     "selective_risk": 0.0020025237285345916,
+     "wrong_of_all": 0.0009311224489795918,
+     "wrong_of_all_ci": [
+      0.0007525510204081633,
+      0.0011096938775510205
+     ],
+     "ctrl_coverage": 0.5446173469387755,
+     "ctrl_selective_risk": 0.0008197105250831421,
+     "ctrl_wrong_of_all": 0.0004464285714285714
+    },
+    "MSP_all_W|own|0.01": {
+     "coverage": 0.6101147959183674,
+     "coverage_ci": [
+      0.608264987244898,
+      0.6119770408163265
+     ],
+     "selective_risk": 0.015449585014529718,
+     "wrong_of_all": 0.009426020408163266,
+     "wrong_of_all_ci": [
+      0.008775191326530611,
+      0.01003826530612245
+     ],
+     "ctrl_coverage": 0.6249362244897959,
+     "ctrl_selective_risk": 0.006388406980304112,
+     "ctrl_wrong_of_all": 0.00399234693877551
+    },
+    "MSP_all_W|own|0.001": {
+     "coverage": 0.5360076530612244,
+     "coverage_ci": [
+      0.5340178571428571,
+      0.5379595025510204
+     ],
+     "selective_risk": 0.001856126406967613,
+     "wrong_of_all": 0.0009948979591836735,
+     "wrong_of_all_ci": [
+      0.0008035714285714286,
+      0.0011862244897959183
+     ],
+     "ctrl_coverage": 0.5513137755102041,
+     "ctrl_selective_risk": 0.0008097540661222035,
+     "ctrl_wrong_of_all": 0.0004464285714285714
+    },
+    "MSP_all_WM|shared|0.01": {
+     "coverage": 0.45619897959183675,
+     "coverage_ci": [
+      0.4439655612244898,
+      0.4677841198979592
+     ],
+     "selective_risk": 0.004809036515126097,
+     "wrong_of_all": 0.002193877551020408,
+     "wrong_of_all_ci": [
+      0.0003826530612244898,
+      0.005318877551020408
+     ],
+     "ctrl_coverage": 0.5439158163265306,
+     "ctrl_selective_risk": 0.005018408648547241,
+     "ctrl_wrong_of_all": 0.002729591836734694
+    },
+    "MSP_all_WM|shared|0.001": {
+     "coverage": 0.3638265306122449,
+     "coverage_ci": [
+      0.3511077806122449,
+      0.3771447704081633
+     ],
+     "selective_risk": 0.00038564016267003226,
+     "wrong_of_all": 0.0001403061224489796,
+     "wrong_of_all_ci": [
+      2.5510204081632654e-05,
+      0.0003316326530612245
+     ],
+     "ctrl_coverage": 0.4448852040816327,
+     "ctrl_selective_risk": 0.00017202328048395883,
+     "ctrl_wrong_of_all": 7.653061224489796e-05
+    },
+    "MSP_all_WM|own|0.01": {
+     "coverage": 0.5239923469387755,
+     "coverage_ci": [
+      0.5123211096938776,
+      0.5358804209183674
+     ],
+     "selective_risk": 0.0037243494559528736,
+     "wrong_of_all": 0.001951530612244898,
+     "wrong_of_all_ci": [
+      0.0002423469387755102,
+      0.004975127551020405
+     ],
+     "ctrl_coverage": 0.5499489795918368,
+     "ctrl_selective_risk": 0.005496799332034511,
+     "ctrl_wrong_of_all": 0.003022959183673469
+    },
+    "MSP_all_WM|own|0.001": {
+     "coverage": 0.43650510204081633,
+     "coverage_ci": [
+      0.42405484693877554,
+      0.44940146683673465
+     ],
+     "selective_risk": 0.0003214306586406405,
+     "wrong_of_all": 0.0001403061224489796,
+     "wrong_of_all_ci": [
+      2.5510204081632654e-05,
+      0.0003316326530612245
+     ],
+     "ctrl_coverage": 0.4491454081632653,
+     "ctrl_selective_risk": 0.00017039161673245676,
+     "ctrl_wrong_of_all": 7.653061224489796e-05
+    },
+    "ENERGY_all_W|shared|0.01": {
+     "coverage": 0.5290433673469388,
+     "coverage_ci": [
+      0.5247955994897959,
+      0.5321811224489796
+     ],
+     "selective_risk": 0.019769993008173205,
+     "wrong_of_all": 0.010459183673469388,
+     "wrong_of_all_ci": [
+      0.009846938775510204,
+      0.011033482142857142
+     ],
+     "ctrl_coverage": 0.6114285714285714,
+     "ctrl_selective_risk": 0.006133177570093458,
+     "ctrl_wrong_of_all": 0.00375
+    },
+    "ENERGY_all_W|shared|0.001": {
+     "coverage": 0.47433673469387755,
+     "coverage_ci": [
+      0.47007525510204085,
+      0.4775892857142857
+     ],
+     "selective_risk": 0.0027428202646014844,
+     "wrong_of_all": 0.0013010204081632653,
+     "wrong_of_all_ci": [
+      0.001096938775510204,
+      0.0015051020408163266
+     ],
+     "ctrl_coverage": 0.5433163265306122,
+     "ctrl_selective_risk": 0.000845149779322002,
+     "ctrl_wrong_of_all": 0.00045918367346938773
+    },
+    "ENERGY_all_W|own|0.01": {
+     "coverage": 0.6035586734693877,
+     "coverage_ci": [
+      0.601798150510204,
+      0.6054336734693877
+     ],
+     "selective_risk": 0.01808998499545637,
+     "wrong_of_all": 0.010918367346938776,
+     "wrong_of_all_ci": [
+      0.01028061224489796,
+      0.011517857142857142
+     ],
+     "ctrl_coverage": 0.6168877551020409,
+     "ctrl_selective_risk": 0.006202960879993383,
+     "ctrl_wrong_of_all": 0.003826530612244898
+    },
+    "ENERGY_all_W|own|0.001": {
+     "coverage": 0.5479336734693877,
+     "coverage_ci": [
+      0.5460969387755102,
+      0.5497831632653061
+     ],
+     "selective_risk": 0.0023744122165836397,
+     "wrong_of_all": 0.0013010204081632653,
+     "wrong_of_all_ci": [
+      0.001096938775510204,
+      0.0015051020408163266
+     ],
+     "ctrl_coverage": 0.5481887755102041,
+     "ctrl_selective_risk": 0.0008609055795988646,
+     "ctrl_wrong_of_all": 0.0004719387755102041
+    },
+    "ENERGY_all_WM|shared|0.01": {
+     "coverage": 0.39591836734693875,
+     "coverage_ci": [
+      0.38191326530612246,
+      0.40968176020408165
+     ],
+     "selective_risk": 0.004606958762886598,
+     "wrong_of_all": 0.0018239795918367347,
+     "wrong_of_all_ci": [
+      0.00017825255102040818,
+      0.004846938775510204
+     ],
+     "ctrl_coverage": 0.4949362244897959,
+     "ctrl_selective_risk": 0.0009277633172692833,
+     "ctrl_wrong_of_all": 0.00045918367346938773
+    },
+    "ENERGY_all_WM|shared|0.001": {
+     "coverage": 0.2910969387755102,
+     "coverage_ci": [
+      0.27770376275510206,
+      0.3046865433673469
+     ],
+     "selective_risk": 4.3817369205152925e-05,
+     "wrong_of_all": 1.2755102040816327e-05,
+     "wrong_of_all_ci": [
+      0.0,
+      3.826530612244898e-05
+     ],
+     "ctrl_coverage": 0.38581632653061226,
+     "ctrl_selective_risk": 0.00039672044432689763,
+     "ctrl_wrong_of_all": 0.0001530612244897959
+    },
+    "ENERGY_all_WM|own|0.01": {
+     "coverage": 0.46383928571428573,
+     "coverage_ci": [
+      0.450188137755102,
+      0.477171875
+     ],
+     "selective_risk": 0.003519868004949814,
+     "wrong_of_all": 0.0016326530612244899,
+     "wrong_of_all_ci": [
+      0.00012755102040816328,
+      0.0045025510204081635
+     ],
+     "ctrl_coverage": 0.49980867346938773,
+     "ctrl_selective_risk": 0.0009697588362893965,
+     "ctrl_wrong_of_all": 0.0004846938775510204
+    },
+    "ENERGY_all_WM|own|0.001": {
+     "coverage": 0.36275510204081635,
+     "coverage_ci": [
+      0.34933514030612245,
+      0.3763424744897959
+     ],
+     "selective_risk": 3.516174402250352e-05,
+     "wrong_of_all": 1.2755102040816327e-05,
+     "wrong_of_all_ci": [
+      0.0,
+      3.826530612244898e-05
+     ],
+     "ctrl_coverage": 0.39005102040816325,
+     "ctrl_selective_risk": 0.0003924133420536298,
+     "ctrl_wrong_of_all": 0.0001530612244897959
+    },
+    "CONF_all_W|shared|0.01": {
+     "coverage": 0.0,
+     "coverage_ci": [
+      0.0,
+      0.0
+     ],
+     "selective_risk": 0.0,
+     "wrong_of_all": 0.0,
+     "wrong_of_all_ci": [
+      0.0,
+      0.0
+     ],
+     "ctrl_coverage": 0.11975765306122449,
+     "ctrl_selective_risk": 0.007136010224731068,
+     "ctrl_wrong_of_all": 0.0008545918367346938
+    },
+    "CONF_all_W|shared|0.001": {
+     "coverage": 0.0,
+     "coverage_ci": [
+      0.0,
+      0.0
+     ],
+     "selective_risk": 0.0,
+     "wrong_of_all": 0.0,
+     "wrong_of_all_ci": [
+      0.0,
+      0.0
+     ],
+     "ctrl_coverage": 0.0,
+     "ctrl_selective_risk": 0.0,
+     "ctrl_wrong_of_all": 0.0
+    },
+    "CONF_all_W|own|0.01": {
+     "coverage": 0.0,
+     "coverage_ci": [
+      0.0,
+      0.0
+     ],
+     "selective_risk": 0.0,
+     "wrong_of_all": 0.0,
+     "wrong_of_all_ci": [
+      0.0,
+      0.0
+     ],
+     "ctrl_coverage": 0.12012755102040816,
+     "ctrl_selective_risk": 0.007220216606498195,
+     "ctrl_wrong_of_all": 0.0008673469387755102
+    },
+    "CONF_all_W|own|0.001": {
+     "coverage": 0.0,
+     "coverage_ci": [
+      0.0,
+      0.0
+     ],
+     "selective_risk": 0.0,
+     "wrong_of_all": 0.0,
+     "wrong_of_all_ci": [
+      0.0,
+      0.0
+     ],
+     "ctrl_coverage": 0.0,
+     "ctrl_selective_risk": 0.0,
+     "ctrl_wrong_of_all": 0.0
+    },
+    "CONF_all_WM|shared|0.01": {
+     "coverage": 0.0,
+     "coverage_ci": [
+      0.0,
+      0.0
+     ],
+     "selective_risk": 0.0,
+     "wrong_of_all": 0.0,
+     "wrong_of_all_ci": [
+      0.0,
+      0.0
+     ],
+     "ctrl_coverage": 0.21864795918367347,
+     "ctrl_selective_risk": 0.01592579628981449,
+     "ctrl_wrong_of_all": 0.0034821428571428573
+    },
+    "CONF_all_WM|shared|0.001": {
+     "coverage": 0.0,
+     "coverage_ci": [
+      0.0,
+      0.0
+     ],
+     "selective_risk": 0.0,
+     "wrong_of_all": 0.0,
+     "wrong_of_all_ci": [
+      0.0,
+      0.0
+     ],
+     "ctrl_coverage": 0.0,
+     "ctrl_selective_risk": 0.0,
+     "ctrl_wrong_of_all": 0.0
+    },
+    "CONF_all_WM|own|0.01": {
+     "coverage": 0.0,
+     "coverage_ci": [
+      0.0,
+      0.0
+     ],
+     "selective_risk": 0.0,
+     "wrong_of_all": 0.0,
+     "wrong_of_all_ci": [
+      0.0,
+      0.0
+     ],
+     "ctrl_coverage": 0.10683673469387756,
+     "ctrl_selective_risk": 0.024832855778414518,
+     "ctrl_wrong_of_all": 0.002653061224489796
+    },
+    "CONF_all_WM|own|0.001": {
+     "coverage": 0.0,
+     "coverage_ci": [
+      0.0,
+      0.0
+     ],
+     "selective_risk": 0.0,
+     "wrong_of_all": 0.0,
+     "wrong_of_all_ci": [
+      0.0,
+      0.0
+     ],
+     "ctrl_coverage": 0.0,
+     "ctrl_selective_risk": 0.0,
+     "ctrl_wrong_of_all": 0.0
+    }
+   }
+  },
+  "M2": {
+   "n_test_runs": 540,
+   "n_test_windows": 75600,
+   "no_event": 0.28066137566137567,
+   "new": 0.24808201058201057,
+   "arms": {
+    "MSP_all_W|shared|0.01": {
+     "coverage": 0.36633597883597885,
+     "coverage_ci": [
+      0.35801455026455026,
+      0.3746299603174603
+     ],
+     "selective_risk": 0.12200758259613649,
+     "wrong_of_all": 0.0446957671957672,
+     "wrong_of_all_ci": [
+      0.0430026455026455,
+      0.0466140873015873
+     ],
+     "ctrl_coverage": 0.5808465608465608,
+     "ctrl_selective_risk": 0.0057842958644561855,
+     "ctrl_wrong_of_all": 0.00335978835978836
+    },
+    "MSP_all_W|shared|0.001": {
+     "coverage": 0.24223544973544975,
+     "coverage_ci": [
+      0.23644113756613758,
+      0.24755324074074073
+     ],
+     "selective_risk": 0.13110904821711353,
+     "wrong_of_all": 0.03175925925925926,
+     "wrong_of_all_ci": [
+      0.03130952380952381,
+      0.032275132275132276
+     ],
+     "ctrl_coverage": 0.5203174603174603,
+     "ctrl_selective_risk": 0.0011948342485255236,
+     "ctrl_wrong_of_all": 0.0006216931216931217
+    },
+    "MSP_all_W|own|0.01": {
+     "coverage": 0.5594312169312169,
+     "coverage_ci": [
+      0.5563359788359789,
+      0.5623287037037037
+     ],
+     "selective_risk": 0.10086775589341025,
+     "wrong_of_all": 0.056428571428571425,
+     "wrong_of_all_ci": [
+      0.0551058201058201,
+      0.057739417989417986
+     ],
+     "ctrl_coverage": 0.6357804232804233,
+     "ctrl_selective_risk": 0.005742224071569749,
+     "ctrl_wrong_of_all": 0.003650793650793651
+    },
+    "MSP_all_W|own|0.001": {
+     "coverage": 0.3431878306878307,
+     "coverage_ci": [
+      0.3398015873015873,
+      0.34668121693121695
+     ],
+     "selective_risk": 0.09277317402196955,
+     "wrong_of_all": 0.03183862433862434,
+     "wrong_of_all_ci": [
+      0.0314021164021164,
+      0.03235449735449735
+     ],
+     "ctrl_coverage": 0.5691666666666667,
+     "ctrl_selective_risk": 0.001138766878151944,
+     "ctrl_wrong_of_all": 0.0006481481481481481
+    },
+    "MSP_all_WM|shared|0.01": {
+     "coverage": 0.2852645502645503,
+     "coverage_ci": [
+      0.27597817460317464,
+      0.29493551587301586
+     ],
+     "selective_risk": 0.04803857924510804,
+     "wrong_of_all": 0.013703703703703704,
+     "wrong_of_all_ci": [
+      0.007447089947089947,
+      0.020396825396825396
+     ],
+     "ctrl_coverage": 0.5042592592592593,
+     "ctrl_selective_risk": 0.014217512197681128,
+     "ctrl_wrong_of_all": 0.007169312169312169
+    },
+    "MSP_all_WM|shared|0.001": {
+     "coverage": 0.2338888888888889,
+     "coverage_ci": [
+      0.2250790343915344,
+      0.24271626984126982
+     ],
+     "selective_risk": 0.028616672322135505,
+     "wrong_of_all": 0.0066931216931216935,
+     "wrong_of_all_ci": [
+      0.002750661375661376,
+      0.011137896825396823
+     ],
+     "ctrl_coverage": 0.41994708994708996,
+     "ctrl_selective_risk": 0.005480660199067658,
+     "ctrl_wrong_of_all": 0.0023015873015873015
+    },
+    "MSP_all_WM|own|0.01": {
+     "coverage": 0.43747354497354496,
+     "coverage_ci": [
+      0.426837962962963,
+      0.4486253306878307
+     ],
+     "selective_risk": 0.0393069875729447,
+     "wrong_of_all": 0.017195767195767195,
+     "wrong_of_all_ci": [
+      0.010382275132275132,
+      0.024524470899470897
+     ],
+     "ctrl_coverage": 0.5545634920634921,
+     "ctrl_selective_risk": 0.01471675611210495,
+     "ctrl_wrong_of_all": 0.008161375661375661
+    },
+    "MSP_all_WM|own|0.001": {
+     "coverage": 0.34765873015873017,
+     "coverage_ci": [
+      0.33654728835978837,
+      0.35825429894179894
+     ],
+     "selective_risk": 0.020089030932541947,
+     "wrong_of_all": 0.006984126984126984,
+     "wrong_of_all_ci": [
+      0.0030287698412698413,
+      0.011468253968253968
+     ],
+     "ctrl_coverage": 0.45481481481481484,
+     "ctrl_selective_risk": 0.006340158213122383,
+     "ctrl_wrong_of_all": 0.0028835978835978836
+    },
+    "ENERGY_all_W|shared|0.01": {
+     "coverage": 0.35843915343915345,
+     "coverage_ci": [
+      0.3519292328042328,
+      0.3648941798941799
+     ],
+     "selective_risk": 0.12428961546977636,
+     "wrong_of_all": 0.04455026455026455,
+     "wrong_of_all_ci": [
+      0.0435843253968254,
+      0.04555555555555556
+     ],
+     "ctrl_coverage": 0.5729232804232804,
+     "ctrl_selective_risk": 0.00831159236257013,
+     "ctrl_wrong_of_all": 0.004761904761904762
+    },
+    "ENERGY_all_W|shared|0.001": {
+     "coverage": 0.2589814814814815,
+     "coverage_ci": [
+      0.252989417989418,
+      0.2645109126984127
+     ],
+     "selective_risk": 0.11318249144491548,
+     "wrong_of_all": 0.029312169312169314,
+     "wrong_of_all_ci": [
+      0.028835978835978836,
+      0.029841269841269842
+     ],
+     "ctrl_coverage": 0.5037301587301587,
+     "ctrl_selective_risk": 0.0011028832519300457,
+     "ctrl_wrong_of_all": 0.0005555555555555556
+    },
+    "ENERGY_all_W|own|0.01": {
+     "coverage": 0.5337301587301587,
+     "coverage_ci": [
+      0.5310707671957672,
+      0.5361378968253968
+     ],
+     "selective_risk": 0.09214374225526642,
+     "wrong_of_all": 0.04917989417989418,
+     "wrong_of_all_ci": [
+      0.04794973544973545,
+      0.05045039682539682
+     ],
+     "ctrl_coverage": 0.6260978835978837,
+     "ctrl_selective_risk": 0.007922591004162002,
+     "ctrl_wrong_of_all": 0.00496031746031746
+    },
+    "ENERGY_all_W|own|0.001": {
+     "coverage": 0.37374338624338627,
+     "coverage_ci": [
+      0.3696421957671958,
+      0.3779100529100529
+     ],
+     "selective_risk": 0.07941957175721111,
+     "wrong_of_all": 0.029682539682539682,
+     "wrong_of_all_ci": [
+      0.029232804232804232,
+      0.0301984126984127
+     ],
+     "ctrl_coverage": 0.549510582010582,
+     "ctrl_selective_risk": 0.0010110006499289893,
+     "ctrl_wrong_of_all": 0.0005555555555555556
+    },
+    "ENERGY_all_WM|shared|0.01": {
+     "coverage": 0.2995238095238095,
+     "coverage_ci": [
+      0.28971924603174604,
+      0.3103455687830688
+     ],
+     "selective_risk": 0.06156156156156156,
+     "wrong_of_all": 0.01843915343915344,
+     "wrong_of_all_ci": [
+      0.011242724867724867,
+      0.026005621693121688
+     ],
+     "ctrl_coverage": 0.47335978835978837,
+     "ctrl_selective_risk": 0.014307270999832337,
+     "ctrl_wrong_of_all": 0.006772486772486773
+    },
+    "ENERGY_all_WM|shared|0.001": {
+     "coverage": 0.22013227513227512,
+     "coverage_ci": [
+      0.2123938492063492,
+      0.22781779100529098
+     ],
+     "selective_risk": 0.012137964186996756,
+     "wrong_of_all": 0.0026719576719576718,
+     "wrong_of_all_ci": [
+      0.00034391534391534393,
+      0.006323082010582009
+     ],
+     "ctrl_coverage": 0.37013227513227515,
+     "ctrl_selective_risk": 0.006289757701379458,
+     "ctrl_wrong_of_all": 0.002328042328042328
+    },
+    "ENERGY_all_WM|own|0.01": {
+     "coverage": 0.4691931216931217,
+     "coverage_ci": [
+      0.45770965608465614,
+      0.4818667328042328
+     ],
+     "selective_risk": 0.05302923514984072,
+     "wrong_of_all": 0.024880952380952382,
+     "wrong_of_all_ci": [
+      0.016679563492063492,
+      0.03361210317460317
+     ],
+     "ctrl_coverage": 0.5184391534391535,
+     "ctrl_selective_risk": 0.01482369750472011,
+     "ctrl_wrong_of_all": 0.0076851851851851855
+    },
+    "ENERGY_all_WM|own|0.001": {
+     "coverage": 0.3387169312169312,
+     "coverage_ci": [
+      0.3298396164021164,
+      0.34754232804232804
+     ],
+     "selective_risk": 0.011051665560198383,
+     "wrong_of_all": 0.0037433862433862435,
+     "wrong_of_all_ci": [
+      0.0009126984126984128,
+      0.007672288359788358
+     ],
+     "ctrl_coverage": 0.4000132275132275,
+     "ctrl_selective_risk": 0.007274891703316689,
+     "ctrl_wrong_of_all": 0.00291005291005291
+    },
+    "CONF_all_W|shared|0.01": {
+     "coverage": 0.0,
+     "coverage_ci": [
+      0.0,
+      0.0
+     ],
+     "selective_risk": 0.0,
+     "wrong_of_all": 0.0,
+     "wrong_of_all_ci": [
+      0.0,
+      0.0
+     ],
+     "ctrl_coverage": 0.11198412698412698,
+     "ctrl_selective_risk": 0.0074415308291991495,
+     "ctrl_wrong_of_all": 0.0008333333333333334
+    },
+    "CONF_all_W|shared|0.001": {
+     "coverage": 0.0,
+     "coverage_ci": [
+      0.0,
+      0.0
+     ],
+     "selective_risk": 0.0,
+     "wrong_of_all": 0.0,
+     "wrong_of_all_ci": [
+      0.0,
+      0.0
+     ],
+     "ctrl_coverage": 0.0,
+     "ctrl_selective_risk": 0.0,
+     "ctrl_wrong_of_all": 0.0
+    },
+    "CONF_all_W|own|0.01": {
+     "coverage": 0.0,
+     "coverage_ci": [
+      0.0,
+      0.0
+     ],
+     "selective_risk": 0.0,
+     "wrong_of_all": 0.0,
+     "wrong_of_all_ci": [
+      0.0,
+      0.0
+     ],
+     "ctrl_coverage": 0.12347883597883598,
+     "ctrl_selective_risk": 0.00856989823245849,
+     "ctrl_wrong_of_all": 0.0010582010582010583
+    },
+    "CONF_all_W|own|0.001": {
+     "coverage": 0.0,
+     "coverage_ci": [
+      0.0,
+      0.0
+     ],
+     "selective_risk": 0.0,
+     "wrong_of_all": 0.0,
+     "wrong_of_all_ci": [
+      0.0,
+      0.0
+     ],
+     "ctrl_coverage": 0.0,
+     "ctrl_selective_risk": 0.0,
+     "ctrl_wrong_of_all": 0.0
+    },
+    "CONF_all_WM|shared|0.01": {
+     "coverage": 0.0,
+     "coverage_ci": [
+      0.0,
+      0.0
+     ],
+     "selective_risk": 0.0,
+     "wrong_of_all": 0.0,
+     "wrong_of_all_ci": [
+      0.0,
+      0.0
+     ],
+     "ctrl_coverage": 0.1906216931216931,
+     "ctrl_selective_risk": 0.002220525987093193,
+     "ctrl_wrong_of_all": 0.0004232804232804233
+    },
+    "CONF_all_WM|shared|0.001": {
+     "coverage": 0.0,
+     "coverage_ci": [
+      0.0,
+      0.0
+     ],
+     "selective_risk": 0.0,
+     "wrong_of_all": 0.0,
+     "wrong_of_all_ci": [
+      0.0,
+      0.0
+     ],
+     "ctrl_coverage": 0.0,
+     "ctrl_selective_risk": 0.0,
+     "ctrl_wrong_of_all": 0.0
+    },
+    "CONF_all_WM|own|0.01": {
+     "coverage": 0.0,
+     "coverage_ci": [
+      0.0,
+      0.0
+     ],
+     "selective_risk": 0.0,
+     "wrong_of_all": 0.0,
+     "wrong_of_all_ci": [
+      0.0,
+      0.0
+     ],
+     "ctrl_coverage": 0.10612433862433862,
+     "ctrl_selective_risk": 0.001869624828617724,
+     "ctrl_wrong_of_all": 0.0001984126984126984
+    },
+    "CONF_all_WM|own|0.001": {
+     "coverage": 0.0,
+     "coverage_ci": [
+      0.0,
+      0.0
+     ],
+     "selective_risk": 0.0,
+     "wrong_of_all": 0.0,
+     "wrong_of_all_ci": [
+      0.0,
+      0.0
+     ],
+     "ctrl_coverage": 0.0,
+     "ctrl_selective_risk": 0.0,
+     "ctrl_wrong_of_all": 0.0
+    }
+   }
+  }
+ },
+ "cnn": {
+  "CNN_all_W": {
+   "acc_given_gate": 0.9513376879667812,
+   "acc_given_elig": 0.950162946869445,
+   "shared|0.01": {
+    "coverage": 0.5924517374517374,
+    "coverage_ci": [
+     0.5862709137709138,
+     0.5984473133848134
+    ],
+    "selective_risk": 0.010041600139029185,
+    "wrong_of_all": 0.005949163449163449
+   },
+   "shared|0.001": {
+    "coverage": 0.5164993564993565,
+    "coverage_ci": [
+     0.5099190797940798,
+     0.523040620978121
+    ],
+    "selective_risk": 0.0009655636399880395,
+    "wrong_of_all": 0.0004987129987129987
+   },
+   "own|0.01": {
+    "coverage": 0.6140862290862291,
+    "coverage_ci": [
+     0.6097221685971685,
+     0.6183695302445302
+    ],
+    "selective_risk": 0.01016462500916912,
+    "wrong_of_all": 0.006241956241956242
+   },
+   "own|0.001": {
+    "coverage": 0.5176994851994852,
+    "coverage_ci": [
+     0.5114983108108109,
+     0.5240098938223938
+    ],
+    "selective_risk": 0.0009881852816328053,
+    "wrong_of_all": 0.0005115830115830116
+   }
+  },
+  "CNN_all_WM": {
+   "acc_given_gate": 0.8981789859469894,
+   "acc_given_elig": 0.8950523405095793,
+   "shared|0.01": {
+    "coverage": 0.49712355212355214,
+    "coverage_ci": [
+     0.4893980855855856,
+     0.5047569980694981
+    ],
+    "selective_risk": 0.012070728644842271,
+    "wrong_of_all": 0.0060006435006435006
+   },
+   "shared|0.001": {
+    "coverage": 0.41876447876447875,
+    "coverage_ci": [
+     0.4099096685971686,
+     0.4278962355212355
+    ],
+    "selective_risk": 0.0012523818304751367,
+    "wrong_of_all": 0.0005244530244530245
+   },
+   "own|0.01": {
+    "coverage": 0.519494851994852,
+    "coverage_ci": [
+     0.5126993243243243,
+     0.5264101512226512
+    ],
+    "selective_risk": 0.011879176756947584,
+    "wrong_of_all": 0.0061711711711711715
+   },
+   "own|0.001": {
+    "coverage": 0.437972972972973,
+    "coverage_ci": [
+     0.4293886743886744,
+     0.4469377413127413
+    ],
+    "selective_risk": 0.0013223431921364657,
+    "wrong_of_all": 0.0005791505791505791
+   }
+  }
+ }
+}

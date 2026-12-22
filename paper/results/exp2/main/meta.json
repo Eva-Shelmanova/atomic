@@ -1,0 +1,34 @@
+{
+ "git_commit": "8643a2940acb33aba5e12e701cece7d20f16b404",
+ "code_uncommitted": false,
+ "classes": [
+  "FLB",
+  "LLB",
+  "LOCA",
+  "LOCAC",
+  "LR",
+  "RI",
+  "RW",
+  "SGATR",
+  "SGBTR",
+  "SLBIC",
+  "SLBOC"
+ ],
+ "conditions": [
+  "m0",
+  "m0.5",
+  "m1",
+  "m2",
+  "m1_dd"
+ ],
+ "seed": 42,
+ "artefact7": [
+  "WECS",
+  "HTR",
+  "RHMT",
+  "RHFL",
+  "RH",
+  "WCHG",
+  "RBLK"
+ ]
+}

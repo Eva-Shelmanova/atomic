@@ -1,0 +1,123 @@
+{
+ "fold": 0,
+ "classes": [
+  "IDV1",
+  "IDV2",
+  "IDV3",
+  "IDV4",
+  "IDV5",
+  "IDV6",
+  "IDV7",
+  "IDV8",
+  "IDV9",
+  "IDV10",
+  "IDV11",
+  "IDV12",
+  "IDV13",
+  "IDV14",
+  "IDV15",
+  "IDV16",
+  "IDV17",
+  "IDV18",
+  "IDV19",
+  "IDV20",
+  "IDV21",
+  "IDV22",
+  "IDV23",
+  "IDV24",
+  "IDV25",
+  "IDV26",
+  "IDV27",
+  "IDV28"
+ ],
+ "cnn": {
+  "width": 64,
+  "hidden": 128,
+  "dropout": 0.2,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch": 256,
+  "max_epochs": 60,
+  "patience": 8,
+  "threads": 4
+ },
+ "arms": {
+  "CNN_all_W": {
+   "shared": {
+    "0.01": {
+     "threshold": 0.784226648671209,
+     "tune_coverage": 0.5932432432432433,
+     "tune_risk": 0.009979390389413168,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9869152259528396,
+     "tune_coverage": 0.5313706563706564,
+     "tune_risk": 0.0009990917347865577,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": 0.7805122999848468,
+     "tune_coverage": 0.6127574002574002,
+     "tune_risk": 0.00997663367376408,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9877610181179021,
+     "tune_coverage": 0.5483590733590734,
+     "tune_risk": 0.0009974769700170159,
+     "feasible": true
+    }
+   }
+  },
+  "CNN_all_WM": {
+   "shared": {
+    "0.01": {
+     "threshold": 0.9373128586798747,
+     "tune_coverage": 0.43986486486486487,
+     "tune_risk": 0.009984639016897081,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9898037092568056,
+     "tune_coverage": 0.3727638352638353,
+     "tune_risk": 0.0009926200854516421,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": 0.9358774913652755,
+     "tune_coverage": 0.4592342342342342,
+     "tune_risk": 0.00998388565823583,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9915525363417125,
+     "tune_coverage": 0.382979407979408,
+     "tune_risk": 0.000966142989162396,
+     "feasible": true
+    }
+   }
+  }
+ },
+ "training": {
+  "CNN_all_W": {
+   "best_epoch": 9,
+   "epochs_run": 18,
+   "tune_ce": 0.6530047059059143,
+   "temperature": 1.073604385916853,
+   "seconds": 450
+  },
+  "CNN_all_WM": {
+   "best_epoch": 0,
+   "epochs_run": 9,
+   "tune_ce": 1.147153615951538,
+   "temperature": 1.1444000364469138,
+   "seconds": 216
+  }
+ },
+ "seconds": 913
+}

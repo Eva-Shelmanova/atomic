@@ -1,0 +1,749 @@
+{
+ "families": {
+  "primary coolant leak": [
+   "LOCA",
+   "LOCAC",
+   "LLB"
+  ],
+  "steam generator tube rupture": [
+   "SGATR",
+   "SGBTR"
+  ],
+  "secondary-side pipe break": [
+   "SLBIC",
+   "SLBOC",
+   "FLB"
+  ],
+  "control rods": [
+   "RI",
+   "RW"
+  ],
+  "load rejection": [
+   "LR"
+  ]
+ },
+ "pooled": {
+  "GBM_6_W": {
+   "in_family": 0.3982453950535832,
+   "in_family_ci": [
+    0.38324810765377804,
+    0.41212073958862055
+   ],
+   "out_of_family": 0.00766748096503272,
+   "out_of_family_ci": [
+    0.006515071230388732,
+    0.009051066905548728
+   ]
+  },
+  "GBM_6_WM": {
+   "in_family": 0.39278900162265296,
+   "in_family_ci": [
+    0.3761655530256994,
+    0.40926228998808917
+   ],
+   "out_of_family": 0.1338777839196876,
+   "out_of_family_ci": [
+    0.11967488104529718,
+    0.14777320142054762
+   ]
+  },
+  "GBM_82_W": {
+   "in_family": 0.4068044435726895,
+   "in_family_ci": [
+    0.3915584050508187,
+    0.4218213443321599
+   ],
+   "out_of_family": 0.0007667480965032721,
+   "out_of_family_ci": [
+    0.0,
+    0.0022585509358161054
+   ]
+  },
+  "GBM_82_WM": {
+   "in_family": 0.43824111552932365,
+   "in_family_ci": [
+    0.4256533234893898,
+    0.45114871366614256
+   ],
+   "out_of_family": 0.08033023662202884,
+   "out_of_family_ci": [
+    0.06657415019897782,
+    0.09441323953089881
+   ]
+  },
+  "GV_6_W": {
+   "in_family": 0.3366202457160179,
+   "in_family_ci": [
+    0.32174380609324893,
+    0.3523550881264708
+   ],
+   "out_of_family": 0.010573991191312566,
+   "out_of_family_ci": [
+    0.00689055217378106,
+    0.01540779687401974
+   ]
+  },
+  "GV_6_WM": {
+   "in_family": 0.507926035555714,
+   "in_family_ci": [
+    0.49079587780561257,
+    0.523310327108868
+   ],
+   "out_of_family": 0.024535939088104707,
+   "out_of_family_ci": [
+    0.017083983378863344,
+    0.03277766279027398
+   ]
+  },
+  "GV_82_W": {
+   "in_family": 0.3313778284980653,
+   "in_family_ci": [
+    0.3159020747845832,
+    0.34592897927058014
+   ],
+   "out_of_family": 0.010823630106453166,
+   "out_of_family_ci": [
+    0.006947501204841128,
+    0.01578918078076576
+   ]
+  },
+  "GV_82_WM": {
+   "in_family": 0.33178794957293917,
+   "in_family_ci": [
+    0.3178651538767122,
+    0.3448904326667708
+   ],
+   "out_of_family": 0.17927640377311388,
+   "out_of_family_ci": [
+    0.17015542025105052,
+    0.18846920246014698
+   ]
+  },
+  "T": {
+   "in_family": 0.36556052852124604,
+   "in_family_ci": [
+    0.3497187886541867,
+    0.38044335919715727
+   ],
+   "out_of_family": 0.12642427916763252,
+   "out_of_family_ci": [
+    0.12101920992451294,
+    0.1328713581398275
+   ]
+  }
+ },
+ "per_scenario": {
+  "GBM_6_W": {
+   "FLB": {
+    "diagnosed": 0.28035714285714286,
+    "in_family": 0.2757142857142857,
+    "out_of_family": 0.004642857142857143,
+    "has_sibling": true
+   },
+   "LLB": {
+    "diagnosed": 0.0014939562678256146,
+    "in_family": 0.0,
+    "out_of_family": 0.0014939562678256146,
+    "has_sibling": true
+   },
+   "LOCA": {
+    "diagnosed": 0.9097494126859828,
+    "in_family": 0.9036805011746281,
+    "out_of_family": 0.006068911511354738,
+    "has_sibling": true
+   },
+   "LOCAC": {
+    "diagnosed": 0.7719478737997256,
+    "in_family": 0.7695473251028807,
+    "out_of_family": 0.0024005486968449933,
+    "has_sibling": true
+   },
+   "LR": {
+    "diagnosed": 0.0,
+    "in_family": 0.0,
+    "out_of_family": 0.0,
+    "has_sibling": false
+   },
+   "RI": {
+    "diagnosed": 0.0408483896307934,
+    "in_family": 0.0408483896307934,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "RW": {
+    "diagnosed": 0.8633671742808798,
+    "in_family": 0.8164128595600677,
+    "out_of_family": 0.046954314720812185,
+    "has_sibling": true
+   },
+   "SGATR": {
+    "diagnosed": 0.8070058381984988,
+    "in_family": 0.8070058381984988,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "SGBTR": {
+    "diagnosed": 0.7760749888409463,
+    "in_family": 0.7757774140752864,
+    "out_of_family": 0.00029757476565987203,
+    "has_sibling": true
+   },
+   "SLBIC": {
+    "diagnosed": 0.1382134630151011,
+    "in_family": 0.09521371896595854,
+    "out_of_family": 0.042999744049142564,
+    "has_sibling": true
+   },
+   "SLBOC": {
+    "diagnosed": 0.012824623276691247,
+    "in_family": 0.0,
+    "out_of_family": 0.012824623276691247,
+    "has_sibling": true
+   }
+  },
+  "GBM_6_WM": {
+   "FLB": {
+    "diagnosed": 0.42,
+    "in_family": 0.08714285714285715,
+    "out_of_family": 0.33285714285714285,
+    "has_sibling": true
+   },
+   "LLB": {
+    "diagnosed": 0.0531033546108923,
+    "in_family": 0.0,
+    "out_of_family": 0.0531033546108923,
+    "has_sibling": true
+   },
+   "LOCA": {
+    "diagnosed": 0.9142521534847299,
+    "in_family": 0.5043069694596711,
+    "out_of_family": 0.40994518402505875,
+    "has_sibling": true
+   },
+   "LOCAC": {
+    "diagnosed": 0.649519890260631,
+    "in_family": 0.006687242798353909,
+    "out_of_family": 0.6428326474622771,
+    "has_sibling": true
+   },
+   "LR": {
+    "diagnosed": 0.0360760371860691,
+    "in_family": 0.0,
+    "out_of_family": 0.0360760371860691,
+    "has_sibling": false
+   },
+   "RI": {
+    "diagnosed": 0.06284367635506677,
+    "in_family": 0.06284367635506677,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "RW": {
+    "diagnosed": 0.8109137055837563,
+    "in_family": 0.8109137055837563,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "SGATR": {
+    "diagnosed": 0.8070058381984988,
+    "in_family": 0.8070058381984988,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "SGBTR": {
+    "diagnosed": 0.7705698556762387,
+    "in_family": 0.7702722809105788,
+    "out_of_family": 0.00029757476565987203,
+    "has_sibling": true
+   },
+   "SLBIC": {
+    "diagnosed": 0.25031993857179424,
+    "in_family": 0.25031993857179424,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "SLBOC": {
+    "diagnosed": 0.9905418403334402,
+    "in_family": 0.977717217056749,
+    "out_of_family": 0.012824623276691247,
+    "has_sibling": true
+   }
+  },
+  "GBM_82_W": {
+   "FLB": {
+    "diagnosed": 0.21857142857142858,
+    "in_family": 0.21857142857142858,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "LLB": {
+    "diagnosed": 0.0,
+    "in_family": 0.0,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "LOCA": {
+    "diagnosed": 0.9428347689898199,
+    "in_family": 0.9344166014095536,
+    "out_of_family": 0.008418167580266249,
+    "has_sibling": true
+   },
+   "LOCAC": {
+    "diagnosed": 0.7962962962962963,
+    "in_family": 0.7962962962962963,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "LR": {
+    "diagnosed": 0.0,
+    "in_family": 0.0,
+    "out_of_family": 0.0,
+    "has_sibling": false
+   },
+   "RI": {
+    "diagnosed": 0.010997643362136685,
+    "in_family": 0.010997643362136685,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "RW": {
+    "diagnosed": 0.8024534686971235,
+    "in_family": 0.8024534686971235,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "SGATR": {
+    "diagnosed": 0.8068390325271059,
+    "in_family": 0.8068390325271059,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "SGBTR": {
+    "diagnosed": 0.7725040916530278,
+    "in_family": 0.7725040916530278,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "SLBIC": {
+    "diagnosed": 0.21269516252879447,
+    "in_family": 0.21269516252879447,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "SLBOC": {
+    "diagnosed": 0.0,
+    "in_family": 0.0,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   }
+  },
+  "GBM_82_WM": {
+   "FLB": {
+    "diagnosed": 0.2075,
+    "in_family": 0.1457142857142857,
+    "out_of_family": 0.061785714285714284,
+    "has_sibling": true
+   },
+   "LLB": {
+    "diagnosed": 0.08338992258590248,
+    "in_family": 0.0,
+    "out_of_family": 0.08338992258590248,
+    "has_sibling": true
+   },
+   "LOCA": {
+    "diagnosed": 0.9428347689898199,
+    "in_family": 0.9236491777603759,
+    "out_of_family": 0.01918559122944401,
+    "has_sibling": true
+   },
+   "LOCAC": {
+    "diagnosed": 0.5620713305898491,
+    "in_family": 0.0,
+    "out_of_family": 0.5620713305898491,
+    "has_sibling": true
+   },
+   "LR": {
+    "diagnosed": 0.0360760371860691,
+    "in_family": 0.0,
+    "out_of_family": 0.0360760371860691,
+    "has_sibling": false
+   },
+   "RI": {
+    "diagnosed": 0.06284367635506677,
+    "in_family": 0.06284367635506677,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "RW": {
+    "diagnosed": 0.8963620981387479,
+    "in_family": 0.8963620981387479,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "SGATR": {
+    "diagnosed": 0.8070058381984988,
+    "in_family": 0.8070058381984988,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "SGBTR": {
+    "diagnosed": 0.7768189257550959,
+    "in_family": 0.7766701383722661,
+    "out_of_family": 0.00014878738282993602,
+    "has_sibling": true
+   },
+   "SLBIC": {
+    "diagnosed": 0.26004607115433837,
+    "in_family": 0.2393140517020732,
+    "out_of_family": 0.020732019452265164,
+    "has_sibling": true
+   },
+   "SLBOC": {
+    "diagnosed": 0.9905418403334402,
+    "in_family": 0.9905418403334402,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   }
+  },
+  "GV_6_W": {
+   "FLB": {
+    "diagnosed": 0.16785714285714284,
+    "in_family": 0.1367857142857143,
+    "out_of_family": 0.031071428571428573,
+    "has_sibling": true
+   },
+   "LLB": {
+    "diagnosed": 0.03571913622164878,
+    "in_family": 0.0,
+    "out_of_family": 0.03571913622164878,
+    "has_sibling": true
+   },
+   "LOCA": {
+    "diagnosed": 0.6716914643696162,
+    "in_family": 0.6687548942834769,
+    "out_of_family": 0.0029365700861393894,
+    "has_sibling": true
+   },
+   "LOCAC": {
+    "diagnosed": 0.6080246913580247,
+    "in_family": 0.5991083676268861,
+    "out_of_family": 0.008916323731138546,
+    "has_sibling": true
+   },
+   "LR": {
+    "diagnosed": 0.0040238656861384765,
+    "in_family": 0.0,
+    "out_of_family": 0.0040238656861384765,
+    "has_sibling": false
+   },
+   "RI": {
+    "diagnosed": 0.061272584446190104,
+    "in_family": 0.04713275726630008,
+    "out_of_family": 0.014139827179890024,
+    "has_sibling": true
+   },
+   "RW": {
+    "diagnosed": 0.3096446700507614,
+    "in_family": 0.2986463620981388,
+    "out_of_family": 0.010998307952622674,
+    "has_sibling": true
+   },
+   "SGATR": {
+    "diagnosed": 0.8033361134278566,
+    "in_family": 0.8033361134278566,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "SGBTR": {
+    "diagnosed": 0.7606011010266329,
+    "in_family": 0.7606011010266329,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "SLBIC": {
+    "diagnosed": 0.23445098541080112,
+    "in_family": 0.21269516252879447,
+    "out_of_family": 0.021755822882006656,
+    "has_sibling": true
+   },
+   "SLBOC": {
+    "diagnosed": 0.0,
+    "in_family": 0.0,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   }
+  },
+  "GV_6_WM": {
+   "FLB": {
+    "diagnosed": 0.3317857142857143,
+    "in_family": 0.24642857142857144,
+    "out_of_family": 0.08535714285714285,
+    "has_sibling": true
+   },
+   "LLB": {
+    "diagnosed": 0.0635610484856716,
+    "in_family": 0.0,
+    "out_of_family": 0.0635610484856716,
+    "has_sibling": true
+   },
+   "LOCA": {
+    "diagnosed": 0.9028974158183242,
+    "in_family": 0.8690289741581833,
+    "out_of_family": 0.033868441660140955,
+    "has_sibling": true
+   },
+   "LOCAC": {
+    "diagnosed": 0.7626886145404664,
+    "in_family": 0.7090192043895748,
+    "out_of_family": 0.05366941015089163,
+    "has_sibling": true
+   },
+   "LR": {
+    "diagnosed": 0.006521437491327876,
+    "in_family": 0.0,
+    "out_of_family": 0.006521437491327876,
+    "has_sibling": false
+   },
+   "RI": {
+    "diagnosed": 0.06284367635506677,
+    "in_family": 0.0624509033778476,
+    "out_of_family": 0.00039277297721916735,
+    "has_sibling": true
+   },
+   "RW": {
+    "diagnosed": 0.8963620981387479,
+    "in_family": 0.8963620981387479,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "SGATR": {
+    "diagnosed": 0.8041701417848207,
+    "in_family": 0.8040033361134279,
+    "out_of_family": 0.00016680567139282736,
+    "has_sibling": true
+   },
+   "SGBTR": {
+    "diagnosed": 0.7614938253236125,
+    "in_family": 0.7498884094628776,
+    "out_of_family": 0.01160541586073501,
+    "has_sibling": true
+   },
+   "SLBIC": {
+    "diagnosed": 0.2661888917327873,
+    "in_family": 0.25185564371640645,
+    "out_of_family": 0.014333248016380855,
+    "has_sibling": true
+   },
+   "SLBOC": {
+    "diagnosed": 0.977717217056749,
+    "in_family": 0.977717217056749,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   }
+  },
+  "GV_82_W": {
+   "FLB": {
+    "diagnosed": 0.26107142857142857,
+    "in_family": 0.26071428571428573,
+    "out_of_family": 0.00035714285714285714,
+    "has_sibling": true
+   },
+   "LLB": {
+    "diagnosed": 0.0,
+    "in_family": 0.0,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "LOCA": {
+    "diagnosed": 0.6219655442443226,
+    "in_family": 0.6149177760375881,
+    "out_of_family": 0.007047768206734534,
+    "has_sibling": true
+   },
+   "LOCAC": {
+    "diagnosed": 0.4933127572016461,
+    "in_family": 0.48919753086419754,
+    "out_of_family": 0.00411522633744856,
+    "has_sibling": true
+   },
+   "LR": {
+    "diagnosed": 0.02192313028999584,
+    "in_family": 0.0,
+    "out_of_family": 0.02192313028999584,
+    "has_sibling": false
+   },
+   "RI": {
+    "diagnosed": 0.05734485467399843,
+    "in_family": 0.01767478397486253,
+    "out_of_family": 0.0396700706991359,
+    "has_sibling": true
+   },
+   "RW": {
+    "diagnosed": 0.8426395939086294,
+    "in_family": 0.8303722504230119,
+    "out_of_family": 0.012267343485617596,
+    "has_sibling": true
+   },
+   "SGATR": {
+    "diagnosed": 0.7479566305254378,
+    "in_family": 0.7277731442869058,
+    "out_of_family": 0.02018348623853211,
+    "has_sibling": true
+   },
+   "SGBTR": {
+    "diagnosed": 0.7180479095372713,
+    "in_family": 0.69766403808957,
+    "out_of_family": 0.020383871447701235,
+    "has_sibling": true
+   },
+   "SLBIC": {
+    "diagnosed": 0.18428461735346813,
+    "in_family": 0.18428461735346813,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "SLBOC": {
+    "diagnosed": 0.012824623276691247,
+    "in_family": 0.012824623276691247,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   }
+  },
+  "GV_82_WM": {
+   "FLB": {
+    "diagnosed": 0.4117857142857143,
+    "in_family": 0.3485714285714286,
+    "out_of_family": 0.06321428571428571,
+    "has_sibling": true
+   },
+   "LLB": {
+    "diagnosed": 0.005704196658970528,
+    "in_family": 0.0,
+    "out_of_family": 0.005704196658970528,
+    "has_sibling": true
+   },
+   "LOCA": {
+    "diagnosed": 0.898981989036805,
+    "in_family": 0.8590446358653093,
+    "out_of_family": 0.039937353171495694,
+    "has_sibling": true
+   },
+   "LOCAC": {
+    "diagnosed": 0.5872770919067215,
+    "in_family": 0.046296296296296294,
+    "out_of_family": 0.5409807956104252,
+    "has_sibling": true
+   },
+   "LR": {
+    "diagnosed": 0.03593728319689191,
+    "in_family": 0.0,
+    "out_of_family": 0.03593728319689191,
+    "has_sibling": false
+   },
+   "RI": {
+    "diagnosed": 0.04870384917517675,
+    "in_family": 0.04870384917517675,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "RW": {
+    "diagnosed": 0.8963620981387479,
+    "in_family": 0.8963620981387479,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "SGATR": {
+    "diagnosed": 0.7886572143452878,
+    "in_family": 0.7711426188490409,
+    "out_of_family": 0.01751459549624687,
+    "has_sibling": true
+   },
+   "SGBTR": {
+    "diagnosed": 0.7741407528641571,
+    "in_family": 0.772206516887368,
+    "out_of_family": 0.0019342359767891683,
+    "has_sibling": true
+   },
+   "SLBIC": {
+    "diagnosed": 0.2347069362682365,
+    "in_family": 0.2347069362682365,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "SLBOC": {
+    "diagnosed": 0.977717217056749,
+    "in_family": 0.0,
+    "out_of_family": 0.977717217056749,
+    "has_sibling": true
+   }
+  },
+  "T": {
+   "FLB": {
+    "diagnosed": 0.5053571428571428,
+    "in_family": 0.4685714285714286,
+    "out_of_family": 0.03678571428571428,
+    "has_sibling": true
+   },
+   "LLB": {
+    "diagnosed": 0.03911449137579791,
+    "in_family": 0.0,
+    "out_of_family": 0.03911449137579791,
+    "has_sibling": true
+   },
+   "LOCA": {
+    "diagnosed": 0.9095536413469069,
+    "in_family": 0.8884103367267032,
+    "out_of_family": 0.021143304620203602,
+    "has_sibling": true
+   },
+   "LOCAC": {
+    "diagnosed": 0.335562414266118,
+    "in_family": 0.2800068587105624,
+    "out_of_family": 0.05555555555555555,
+    "has_sibling": true
+   },
+   "LR": {
+    "diagnosed": 0.004301373664492854,
+    "in_family": 0.0,
+    "out_of_family": 0.004301373664492854,
+    "has_sibling": false
+   },
+   "RI": {
+    "diagnosed": 0.060487038491751764,
+    "in_family": 0.05970149253731343,
+    "out_of_family": 0.0007855459544383347,
+    "has_sibling": true
+   },
+   "RW": {
+    "diagnosed": 0.8456006768189509,
+    "in_family": 0.8396785109983079,
+    "out_of_family": 0.005922165820642978,
+    "has_sibling": true
+   },
+   "SGATR": {
+    "diagnosed": 0.8045037531276064,
+    "in_family": 0.8045037531276064,
+    "out_of_family": 0.0,
+    "has_sibling": true
+   },
+   "SGBTR": {
+    "diagnosed": 0.7747359023954768,
+    "in_family": 0.7745871150126469,
+    "out_of_family": 0.00014878738282993602,
+    "has_sibling": true
+   },
+   "SLBIC": {
+    "diagnosed": 0.24878423342718198,
+    "in_family": 0.2180701305349373,
+    "out_of_family": 0.030714102892244688,
+    "has_sibling": true
+   },
+   "SLBOC": {
+    "diagnosed": 0.977717217056749,
+    "in_family": 0.0,
+    "out_of_family": 0.977717217056749,
+    "has_sibling": true
+   }
+  }
+ }
+}

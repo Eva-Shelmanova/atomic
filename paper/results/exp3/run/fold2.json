@@ -1,0 +1,247 @@
+{
+ "protocol": "run",
+ "fold": 2,
+ "classes": [
+  "FLB",
+  "LLB",
+  "LOCA",
+  "LOCAC",
+  "LR",
+  "RI",
+  "RW",
+  "SGATR",
+  "SGBTR",
+  "SLBIC",
+  "SLBOC"
+ ],
+ "n_channels": 81,
+ "n_windows": {
+  "fit": 33626,
+  "tune": 11277,
+  "test": 11178
+ },
+ "shared_fit_test_runs": 0,
+ "arms": {
+  "GBM_82_W": {
+   "all": {
+    "0.01": {
+     "threshold": 0.9092633764548136,
+     "tune_coverage": 0.8004788507581804,
+     "tune_risk": 0.009970089730807577,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9700654309932286,
+     "tune_coverage": 0.7023144453312051,
+     "tune_risk": 0.0008838383838383839,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": 0.9093463334603428,
+     "tune_coverage": 0.7977298927019597,
+     "tune_risk": 0.009893285904846599,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9700654309932286,
+     "tune_coverage": 0.7019597410658863,
+     "tune_risk": 0.0008842849924204143,
+     "feasible": true
+    }
+   }
+  },
+  "CNN_82_W": {
+   "all": {
+    "0.01": {
+     "threshold": 0.8644991060044622,
+     "tune_coverage": 0.7055067837190743,
+     "tune_risk": 0.00992961287078934,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9991600658756209,
+     "tune_coverage": 0.43557683781147466,
+     "tune_risk": 0.0008143322475570033,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": 0.8644991060044622,
+     "tune_coverage": 0.7034672341934912,
+     "tune_risk": 0.009958401613513173,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9991600658756209,
+     "tune_coverage": 0.43353728828589166,
+     "tune_risk": 0.0008181632235631009,
+     "feasible": true
+    }
+   }
+  },
+  "GRU_82_W": {
+   "all": {
+    "0.01": {
+     "threshold": 0.8011056760883404,
+     "tune_coverage": 0.7667819455528952,
+     "tune_risk": 0.009945645888747542,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.964786704963702,
+     "tune_coverage": 0.6825396825396826,
+     "tune_risk": 0.0009094452384045733,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": 0.8011056760883404,
+     "tune_coverage": 0.7645650438946529,
+     "tune_risk": 0.009974483878450475,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.964786704963702,
+     "tune_coverage": 0.6805001330140995,
+     "tune_risk": 0.0009121709669012249,
+     "feasible": true
+    }
+   }
+  },
+  "GBM_82_WM": {
+   "all": {
+    "0.01": {
+     "threshold": 0.9999999999999996,
+     "tune_coverage": 1.0,
+     "tune_risk": 0.0,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9999999999999996,
+     "tune_coverage": 1.0,
+     "tune_risk": 0.0,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": 0.9999999999999996,
+     "tune_coverage": 0.9973397180101091,
+     "tune_risk": 0.0,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9999999999999996,
+     "tune_coverage": 0.9973397180101091,
+     "tune_risk": 0.0,
+     "feasible": true
+    }
+   }
+  },
+  "CNN_82_WM": {
+   "all": {
+    "0.01": {
+     "threshold": 0.8690822642177035,
+     "tune_coverage": 0.8077502881972156,
+     "tune_risk": 0.009990119661872873,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9990179796057229,
+     "tune_coverage": 0.4980934645739115,
+     "tune_risk": 0.0008901548869503294,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": 0.87006415619416,
+     "tune_coverage": 0.8045579498093465,
+     "tune_risk": 0.009919541496748594,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9990179796057229,
+     "tune_coverage": 0.49605391504832846,
+     "tune_risk": 0.000893814801573114,
+     "feasible": true
+    }
+   }
+  },
+  "GRU_82_WM": {
+   "all": {
+    "0.01": {
+     "threshold": 0.8950042620202799,
+     "tune_coverage": 0.9061807218231799,
+     "tune_risk": 0.009981407182698894,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9372467126952759,
+     "tune_coverage": 0.8555466879489226,
+     "tune_risk": 0.0009328358208955224,
+     "feasible": true
+    }
+   },
+   "own": {
+    "0.01": {
+     "threshold": 0.8953316188000638,
+     "tune_coverage": 0.9039638201649375,
+     "tune_risk": 0.009907788895428683,
+     "feasible": true
+    },
+    "0.001": {
+     "threshold": 0.9372467126952759,
+     "tune_coverage": 0.8535071384233396,
+     "tune_risk": 0.0009350649350649351,
+     "feasible": true
+    }
+   }
+  }
+ },
+ "training": {
+  "GBM_82_W": {
+   "temperature": 3.1191284029237436,
+   "n_iter": 136,
+   "seconds": 83
+  },
+  "CNN_82_W": {
+   "best_epoch": 9,
+   "epochs_run": 18,
+   "tune_ce": 0.252840131521225,
+   "temperature": 1.2092737987481486,
+   "seconds": 103
+  },
+  "GRU_82_W": {
+   "best_epoch": 18,
+   "epochs_run": 27,
+   "tune_ce": 0.21314352750778198,
+   "temperature": 0.9981849179131573,
+   "seconds": 114
+  },
+  "GBM_82_WM": {
+   "temperature": 0.08435027329485374,
+   "n_iter": 88,
+   "seconds": 76
+  },
+  "CNN_82_WM": {
+   "best_epoch": 11,
+   "epochs_run": 20,
+   "tune_ce": 0.1763220578432083,
+   "temperature": 1.2572507997539946,
+   "seconds": 114
+  },
+  "GRU_82_WM": {
+   "best_epoch": 17,
+   "epochs_run": 26,
+   "tune_ce": 0.12736694514751434,
+   "temperature": 1.1787655858670125,
+   "seconds": 81
+  }
+ },
+ "seconds": 572
+}

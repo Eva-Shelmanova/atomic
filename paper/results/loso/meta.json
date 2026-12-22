@@ -1,0 +1,9 @@
+{
+ "data": "a2",
+ "role": "sensitivity analysis (PROTOCOL addendum A5, item 3); primary LOSO is paper/results/loso_a5",
+ "git_commit": "9c3a723",
+ "code_note": "written by hand after the run (A5 item 7): the run was started at commit 9c3a723; paper/exp0.py and paper/exp0_loso.py are identical at 9c3a723 and 2f9a219, and the run's process loaded them before f03335a",
+ "folds_sha256": "44c01f69f8f05046e1861686413ccdd75a40726e2d0ef7657b7fba118937f80a",
+ "seed": 42,
+ "excluded_runs": ["7763026eb508"]
+}

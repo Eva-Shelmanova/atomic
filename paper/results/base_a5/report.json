@@ -1,0 +1,7744 @@
+{
+ "n_test_windows": 56081,
+ "n_test_runs": 873,
+ "B": 2000,
+ "reference": "MSP_82_WM (= GBM_82_WM)",
+ "indist": {
+  "MSP_6_W|shared|0.01": {
+   "coverage": 0.7085465665733492,
+   "coverage_ci": [
+    0.6957379143643568,
+    0.7213344841497887
+   ],
+   "selective_risk": 0.015351318703442722,
+   "selective_risk_ci": [
+    0.008009358454206732,
+    0.024285285075472094
+   ],
+   "wrong_of_all": 0.01087712415969758,
+   "wrong_of_all_ci": [
+    0.005677640354761028,
+    0.017187338855874243
+   ],
+   "runs_with_wrong": 29,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.2697705105115815,
+   "coverage_minus_ref_ci": [
+    -0.28229662716144627,
+    -0.2575726163523996
+   ]
+  },
+  "MSP_6_W|shared|0.001": {
+   "coverage": 0.535118845954958,
+   "coverage_ci": [
+    0.5210251392799558,
+    0.550323641768997
+   ],
+   "selective_risk": 0.006697767410863045,
+   "selective_risk_ci": [
+    0.0009551222978143988,
+    0.014280838565399268
+   ],
+   "wrong_of_all": 0.00358410156737576,
+   "wrong_of_all_ci": [
+    0.0005043358442133208,
+    0.007683019643421604
+   ],
+   "runs_with_wrong": 13,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.4425206397888769,
+   "coverage_minus_ref_ci": [
+    -0.4577299594827068,
+    -0.42724209520154544
+   ]
+  },
+  "MSP_6_W|own|0.01": {
+   "coverage": 0.7168916388794779,
+   "coverage_ci": [
+    0.7049722612942351,
+    0.7290788356197362
+   ],
+   "selective_risk": 0.016117799223957816,
+   "selective_risk_ci": [
+    0.008810413420638106,
+    0.02480869937385572
+   ],
+   "wrong_of_all": 0.011554715500793495,
+   "wrong_of_all_ci": [
+    0.006278828635730362,
+    0.017958909885748903
+   ],
+   "runs_with_wrong": 31,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.05447991761071061,
+   "coverage_minus_ref": -0.26142543820545283,
+   "coverage_minus_ref_ci": [
+    -0.27474966750172175,
+    -0.24817977527093435
+   ]
+  },
+  "MSP_6_W|own|0.001": {
+   "coverage": 0.5378113799682602,
+   "coverage_ci": [
+    0.5234374478785057,
+    0.5527411986640222
+   ],
+   "selective_risk": 0.007459964855276681,
+   "selective_risk_ci": [
+    0.0016170437852406731,
+    0.015087559615745726
+   ],
+   "wrong_of_all": 0.004012053993331074,
+   "wrong_of_all_ci": [
+    0.0008700147621430341,
+    0.008106181174324307
+   ],
+   "runs_with_wrong": 14,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.03192584963954686,
+   "coverage_minus_ref": -0.43982810577557463,
+   "coverage_minus_ref_ci": [
+    -0.45503510374983425,
+    -0.4242933429888624
+   ]
+  },
+  "MSP_6_WM|shared|0.01": {
+   "coverage": 0.9724862252812896,
+   "coverage_ci": [
+    0.9630940324479483,
+    0.9805526698791518
+   ],
+   "selective_risk": 0.011844952143459606,
+   "selective_risk_ci": [
+    0.004188928489647358,
+    0.020525833961093937
+   ],
+   "wrong_of_all": 0.011519052798630552,
+   "wrong_of_all_ci": [
+    0.0040722644263478415,
+    0.019902216688959983
+   ],
+   "runs_with_wrong": 30,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.005830851803641179,
+   "coverage_minus_ref_ci": [
+    -0.01209028625884934,
+    -0.0005720319853908608
+   ]
+  },
+  "MSP_6_WM|shared|0.001": {
+   "coverage": 0.9146948164262406,
+   "coverage_ci": [
+    0.8979350957902582,
+    0.929544115600815
+   ],
+   "selective_risk": 0.004249761194611771,
+   "selective_risk_ci": [
+    0.0004635876390505427,
+    0.009500329475249307
+   ],
+   "wrong_of_all": 0.0038872345357607745,
+   "wrong_of_all_ci": [
+    0.0004287086209768258,
+    0.008693904785531078
+   ],
+   "runs_with_wrong": 11,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.06294466931759424,
+   "coverage_minus_ref_ci": [
+    -0.07831432712301223,
+    -0.04937089128861495
+   ]
+  },
+  "MSP_6_WM|own|0.01": {
+   "coverage": 0.9898896239368057,
+   "coverage_ci": [
+    0.9827061734461251,
+    0.9958224191765374
+   ],
+   "selective_risk": 0.012051014158590626,
+   "selective_risk_ci": [
+    0.004539615472813543,
+    0.020440711971637604
+   ],
+   "wrong_of_all": 0.011929173873504395,
+   "wrong_of_all_ci": [
+    0.004476631307944321,
+    0.020169436359296307
+   ],
+   "runs_with_wrong": 31,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.14644696189495365,
+   "coverage_minus_ref": 0.01157254685187492,
+   "coverage_minus_ref_ci": [
+    0.0036323316157734708,
+    0.019580232087488283
+   ]
+  },
+  "MSP_6_WM|own|0.001": {
+   "coverage": 0.9310996594211943,
+   "coverage_ci": [
+    0.9149856499587181,
+    0.9453562985424442
+   ],
+   "selective_risk": 0.004174885573663749,
+   "selective_risk_ci": [
+    0.0004538389189851027,
+    0.009332232334065025
+   ],
+   "wrong_of_all": 0.0038872345357607745,
+   "wrong_of_all_ci": [
+    0.0004287086209768258,
+    0.008693904785531078
+   ],
+   "runs_with_wrong": 11,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.10844490216271885,
+   "coverage_minus_ref": -0.04653982632264053,
+   "coverage_minus_ref_ci": [
+    -0.06337835829346837,
+    -0.031190931537120808
+   ]
+  },
+  "MSP_82_W|shared|0.01": {
+   "coverage": 0.7977568160339509,
+   "coverage_ci": [
+    0.7887442188848983,
+    0.8062201174675578
+   ],
+   "selective_risk": 0.010728894253336016,
+   "selective_risk_ci": [
+    0.006525851603625593,
+    0.015788511790429616
+   ],
+   "wrong_of_all": 0.008559048519106292,
+   "wrong_of_all_ci": [
+    0.005209560083115335,
+    0.012568943874875737
+   ],
+   "runs_with_wrong": 35,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.1805602610509799,
+   "coverage_minus_ref_ci": [
+    -0.1870748094428655,
+    -0.1735250052763469
+   ]
+  },
+  "MSP_82_W|shared|0.001": {
+   "coverage": 0.7329755175549652,
+   "coverage_ci": [
+    0.7219219370833513,
+    0.744758685126851
+   ],
+   "selective_risk": 0.0016299323699703206,
+   "selective_risk_ci": [
+    0.0002634828005737244,
+    0.0033222170233092535
+   ],
+   "wrong_of_all": 0.0011947005224585867,
+   "wrong_of_all_ci": [
+    0.00019456218434937876,
+    0.0024570568349730824
+   ],
+   "runs_with_wrong": 7,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.2446639681888697,
+   "coverage_minus_ref_ci": [
+    -0.25437962713550216,
+    -0.2343005176999243
+   ]
+  },
+  "MSP_82_W|own|0.01": {
+   "coverage": 0.8062445391487313,
+   "coverage_ci": [
+    0.7993988278594275,
+    0.8128858058008144
+   ],
+   "selective_risk": 0.009510118323565188,
+   "selective_risk_ci": [
+    0.0056535145424799725,
+    0.01415917911128292
+   ],
+   "wrong_of_all": 0.00766748096503272,
+   "wrong_of_all_ci": [
+    0.004570505988351434,
+    0.011413990301230562
+   ],
+   "runs_with_wrong": 36,
+   "probe_runs_diagnosed": 3,
+   "probe_runs": 21,
+   "probe_window_share": 0.0368692070030896,
+   "coverage_minus_ref": -0.17207253793619948,
+   "coverage_minus_ref_ci": [
+    -0.1798981900110049,
+    -0.16358085222276858
+   ]
+  },
+  "MSP_82_W|own|0.001": {
+   "coverage": 0.7401437206897167,
+   "coverage_ci": [
+    0.7298890071850257,
+    0.7511144491482653
+   ],
+   "selective_risk": 0.002023706273489448,
+   "selective_risk_ci": [
+    0.0005725574864843773,
+    0.003857601284839875
+   ],
+   "wrong_of_all": 0.0014978334908436013,
+   "wrong_of_all_ci": [
+    0.00042640399010499815,
+    0.002861615893795449
+   ],
+   "runs_with_wrong": 9,
+   "probe_runs_diagnosed": 2,
+   "probe_runs": 21,
+   "probe_window_share": 0.029351184346035016,
+   "coverage_minus_ref": -0.23749576505411818,
+   "coverage_minus_ref_ci": [
+    -0.24805750080325553,
+    -0.22630152552775756
+   ]
+  },
+  "MSP_82_WM|shared|0.01": {
+   "coverage": 0.9783170770849308,
+   "coverage_ci": [
+    0.9712916406226072,
+    0.9843387015079412
+   ],
+   "selective_risk": 0.0016586166043926001,
+   "selective_risk_ci": [
+    0.0,
+    0.0049365590899872296
+   ],
+   "wrong_of_all": 0.0016226529484139013,
+   "wrong_of_all_ci": [
+    0.0,
+    0.004819274238384711
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": 0.0,
+   "coverage_minus_ref_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "MSP_82_WM|shared|0.001": {
+   "coverage": 0.9776394857438349,
+   "coverage_ci": [
+    0.9705251799985143,
+    0.9836414122019911
+   ],
+   "selective_risk": 0.0016597661736005983,
+   "selective_risk_ci": [
+    0.0,
+    0.004936620506131104
+   ],
+   "wrong_of_all": 0.0016226529484139013,
+   "wrong_of_all_ci": [
+    0.0,
+    0.004819274238384711
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": 0.0,
+   "coverage_minus_ref_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "MSP_82_WM|own|0.01": {
+   "coverage": 0.9971113211248016,
+   "coverage_ci": [
+    0.9947352953918476,
+    0.9989350925716663
+   ],
+   "selective_risk": 0.001627353851106064,
+   "selective_risk_ci": [
+    0.0,
+    0.004841836757115649
+   ],
+   "wrong_of_all": 0.0016226529484139013,
+   "wrong_of_all_ci": [
+    0.0,
+    0.004819274238384711
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.1365602471678682,
+   "coverage_minus_ref": 0.018794244039870844,
+   "coverage_minus_ref_ci": [
+    0.01330137101620516,
+    0.02524358824145906
+   ]
+  },
+  "MSP_82_WM|own|0.001": {
+   "coverage": 0.9964158984326242,
+   "coverage_ci": [
+    0.9936350784604326,
+    0.9986274544325838
+   ],
+   "selective_risk": 0.0016284896206156048,
+   "selective_risk_ci": [
+    0.0,
+    0.004842180774748924
+   ],
+   "wrong_of_all": 0.0016226529484139013,
+   "wrong_of_all_ci": [
+    0.0,
+    0.004819274238384711
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.12286302780638517,
+   "coverage_minus_ref": 0.01877641268878938,
+   "coverage_minus_ref_ci": [
+    0.01327484415033412,
+    0.0252433781942427
+   ]
+  },
+  "ENERGY_6_W|shared|0.01": {
+   "coverage": 0.7105971719477184,
+   "coverage_ci": [
+    0.6981970404482456,
+    0.7232700884881668
+   ],
+   "selective_risk": 0.014579307922009486,
+   "selective_risk_ci": [
+    0.007846121090490385,
+    0.02279718200955679
+   ],
+   "wrong_of_all": 0.010360014978334909,
+   "wrong_of_all_ci": [
+    0.005517058830118891,
+    0.01623338732969935
+   ],
+   "runs_with_wrong": 48,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.26771990513721233,
+   "coverage_minus_ref_ci": [
+    -0.279845010738604,
+    -0.25550271432000293
+   ]
+  },
+  "ENERGY_6_W|shared|0.001": {
+   "coverage": 0.41794903799860916,
+   "coverage_ci": [
+    0.3935458788964384,
+    0.44134554825478783
+   ],
+   "selective_risk": 0.001237254149067793,
+   "selective_risk_ci": [
+    0.00024953813863048014,
+    0.0027146572014482154
+   ],
+   "wrong_of_all": 0.0005171091813626718,
+   "wrong_of_all_ci": [
+    0.00010677861811643975,
+    0.001118280364303834
+   ],
+   "runs_with_wrong": 8,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.5596904477452257,
+   "coverage_minus_ref_ci": [
+    -0.5845378485198274,
+    -0.5360541857151597
+   ]
+  },
+  "ENERGY_6_W|own|0.01": {
+   "coverage": 0.7166776626665002,
+   "coverage_ci": [
+    0.7049467549552111,
+    0.7286476260357125
+   ],
+   "selective_risk": 0.015152269108280254,
+   "selective_risk_ci": [
+    0.008173748399382138,
+    0.023598739970985598
+   ],
+   "wrong_of_all": 0.01085929280861611,
+   "wrong_of_all_ci": [
+    0.005837405758309377,
+    0.017083203200768612
+   ],
+   "runs_with_wrong": 48,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.06632337796086508,
+   "coverage_minus_ref": -0.2616394144184305,
+   "coverage_minus_ref_ci": [
+    -0.27477953569973995,
+    -0.24885368061410393
+   ]
+  },
+  "ENERGY_6_W|own|0.001": {
+   "coverage": 0.4206772347140743,
+   "coverage_ci": [
+    0.3961635455733402,
+    0.443699967205453
+   ],
+   "selective_risk": 0.002458460495083079,
+   "selective_risk_ci": [
+    0.0005157876056617012,
+    0.005143854709077879
+   ],
+   "wrong_of_all": 0.0010342183627253436,
+   "wrong_of_all_ci": [
+    0.0002152289349346868,
+    0.002175265412405409
+   ],
+   "runs_with_wrong": 10,
+   "probe_runs_diagnosed": 3,
+   "probe_runs": 21,
+   "probe_window_share": 0.03676622039134912,
+   "coverage_minus_ref": -0.5569622510297605,
+   "coverage_minus_ref_ci": [
+    -0.5820493739600968,
+    -0.5328729235673192
+   ]
+  },
+  "ENERGY_6_WM|shared|0.01": {
+   "coverage": 0.9700789928852909,
+   "coverage_ci": [
+    0.9600185434634443,
+    0.9787144987888791
+   ],
+   "selective_risk": 0.010624414094810948,
+   "selective_risk_ci": [
+    0.0038629039299502314,
+    0.01859045551914447
+   ],
+   "wrong_of_all": 0.010306520925090493,
+   "wrong_of_all_ci": [
+    0.0037705432949536864,
+    0.0180504036389854
+   ],
+   "runs_with_wrong": 28,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.008238084199639895,
+   "coverage_minus_ref_ci": [
+    -0.01534963237108028,
+    -0.001964365231799177
+   ]
+  },
+  "ENERGY_6_WM|shared|0.001": {
+   "coverage": 0.9150336120967886,
+   "coverage_ci": [
+    0.8972307436876553,
+    0.930933549522093
+   ],
+   "selective_risk": 0.00530049107490841,
+   "selective_risk_ci": [
+    0.00045083550064724595,
+    0.011112326699489578
+   ],
+   "wrong_of_all": 0.004850127494160233,
+   "wrong_of_all_ci": [
+    0.00041295709885570757,
+    0.010180178456582225
+   ],
+   "runs_with_wrong": 9,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.06260587364704628,
+   "coverage_minus_ref_ci": [
+    -0.0792903383797123,
+    -0.04791056748733358
+   ]
+  },
+  "ENERGY_6_WM|own|0.01": {
+   "coverage": 0.9875358855940515,
+   "coverage_ci": [
+    0.9796070859921214,
+    0.9941937609570531
+   ],
+   "selective_risk": 0.01085190133978549,
+   "selective_risk_ci": [
+    0.0040390252028292386,
+    0.01868330591388733
+   ],
+   "wrong_of_all": 0.010716641999964338,
+   "wrong_of_all_ci": [
+    0.0039885029439787785,
+    0.01846058963588197
+   ],
+   "runs_with_wrong": 29,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.15386199794026775,
+   "coverage_minus_ref": 0.009218808509120713,
+   "coverage_minus_ref_ci": [
+    0.0008743183464593934,
+    0.017745248604782275
+   ]
+  },
+  "ENERGY_6_WM|own|0.001": {
+   "coverage": 0.9315811059003941,
+   "coverage_ci": [
+    0.9144399106114594,
+    0.9463608183481734
+   ],
+   "selective_risk": 0.005206339483959881,
+   "selective_risk_ci": [
+    0.0004432455027327159,
+    0.010876013366610126
+   ],
+   "wrong_of_all": 0.004850127494160233,
+   "wrong_of_all_ci": [
+    0.00041295709885570757,
+    0.010180178456582225
+   ],
+   "runs_with_wrong": 9,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.13110195674562308,
+   "coverage_minus_ref": -0.046058379843440744,
+   "coverage_minus_ref_ci": [
+    -0.06324689172294981,
+    -0.030173362865887166
+   ]
+  },
+  "ENERGY_82_W|shared|0.01": {
+   "coverage": 0.8034093543267773,
+   "coverage_ci": [
+    0.7941375826158714,
+    0.8122038363877924
+   ],
+   "selective_risk": 0.015957919034090908,
+   "selective_risk_ci": [
+    0.009523182741739035,
+    0.022877395944371055
+   ],
+   "wrong_of_all": 0.012820741427577968,
+   "wrong_of_all_ci": [
+    0.007623916704332898,
+    0.018467368264382274
+   ],
+   "runs_with_wrong": 34,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.17490772275815347,
+   "coverage_minus_ref_ci": [
+    -0.18234677967202848,
+    -0.16723781738520432
+   ]
+  },
+  "ENERGY_82_W|shared|0.001": {
+   "coverage": 0.5759348085804461,
+   "coverage_ci": [
+    0.5503557194041302,
+    0.601362170301435
+   ],
+   "selective_risk": 0.0018266819406173565,
+   "selective_risk_ci": [
+    0.00031575490027904225,
+    0.0037508615122724765
+   ],
+   "wrong_of_all": 0.001052049713806815,
+   "wrong_of_all_ci": [
+    0.0001792644784088788,
+    0.0021386896242039486
+   ],
+   "runs_with_wrong": 7,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.40170467716338876,
+   "coverage_minus_ref_ci": [
+    -0.426894657610696,
+    -0.37646304716419066
+   ]
+  },
+  "ENERGY_82_W|own|0.01": {
+   "coverage": 0.8097394839606997,
+   "coverage_ci": [
+    0.8029229212762108,
+    0.8161480868328244
+   ],
+   "selective_risk": 0.01237585607011517,
+   "selective_risk_ci": [
+    0.007330523151310656,
+    0.01811707663831182
+   ],
+   "wrong_of_all": 0.010021219307786952,
+   "wrong_of_all_ci": [
+    0.005925114772051665,
+    0.014696814100935972
+   ],
+   "runs_with_wrong": 34,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.04603501544799176,
+   "coverage_minus_ref": -0.16857759312423104,
+   "coverage_minus_ref_ci": [
+    -0.17708359422283892,
+    -0.15951653903474525
+   ]
+  },
+  "ENERGY_82_W|own|0.001": {
+   "coverage": 0.548510190617143,
+   "coverage_ci": [
+    0.5221079152783491,
+    0.5753401014024551
+   ],
+   "selective_risk": 0.0024381522057150286,
+   "selective_risk_ci": [
+    0.0005055126915201986,
+    0.004801428965216769
+   ],
+   "wrong_of_all": 0.0013373513311103582,
+   "wrong_of_all_ci": [
+    0.0002704902079017437,
+    0.002608079818587364
+   ],
+   "runs_with_wrong": 7,
+   "probe_runs_diagnosed": 2,
+   "probe_runs": 21,
+   "probe_window_share": 0.020803295571575696,
+   "coverage_minus_ref": -0.42912929512669185,
+   "coverage_minus_ref_ci": [
+    -0.45689323328790554,
+    -0.40093667764399255
+   ]
+  },
+  "ENERGY_82_WM|shared|0.01": {
+   "coverage": 0.9762129776573171,
+   "coverage_ci": [
+    0.9684645812786474,
+    0.9833194093566922
+   ],
+   "selective_risk": 0.0007854311651780006,
+   "selective_risk_ci": [
+    0.0,
+    0.0023013021777508087
+   ],
+   "wrong_of_all": 0.0007667480965032721,
+   "wrong_of_all_ci": [
+    0.0,
+    0.002247110885361725
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.0021040994276136926,
+   "coverage_minus_ref_ci": [
+    -0.0071293525715676095,
+    0.0017578759297765254
+   ]
+  },
+  "ENERGY_82_WM|shared|0.001": {
+   "coverage": 0.9755353863162212,
+   "coverage_ci": [
+    0.9676067267687406,
+    0.9826789314933195
+   ],
+   "selective_risk": 0.0007859767131550568,
+   "selective_risk_ci": [
+    0.0,
+    0.0023028891393489094
+   ],
+   "wrong_of_all": 0.0007667480965032721,
+   "wrong_of_all_ci": [
+    0.0,
+    0.002247110885361725
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.0021040994276136926,
+   "coverage_minus_ref_ci": [
+    -0.0071293525715676095,
+    0.0017578759297765254
+   ]
+  },
+  "ENERGY_82_WM|own|0.01": {
+   "coverage": 0.9950250530482695,
+   "coverage_ci": [
+    0.9901147180658891,
+    0.9986714760250053
+   ],
+   "selective_risk": 0.0008243432135048923,
+   "selective_risk_ci": [
+    0.0,
+    0.002421777722136097
+   ],
+   "wrong_of_all": 0.0008202421497476864,
+   "wrong_of_all_ci": [
+    0.0,
+    0.0024076343138458947
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.14675592173017507,
+   "coverage_minus_ref": 0.016707975963338728,
+   "coverage_minus_ref_ci": [
+    0.009407441710854813,
+    0.024859483377484164
+   ]
+  },
+  "ENERGY_82_WM|own|0.001": {
+   "coverage": 0.9943474617071736,
+   "coverage_ci": [
+    0.9891594431157424,
+    0.9983176842235288
+   ],
+   "selective_risk": 0.0008249049566028261,
+   "selective_risk_ci": [
+    0.0,
+    0.0024231817727640107
+   ],
+   "wrong_of_all": 0.0008202421497476864,
+   "wrong_of_all_ci": [
+    0.0,
+    0.0024076343138458947
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.13810504634397527,
+   "coverage_minus_ref": 0.016707975963338728,
+   "coverage_minus_ref_ci": [
+    0.009407441710854813,
+    0.024859483377484164
+   ]
+  },
+  "MAHA_6_W|shared|0.01": {
+   "coverage": 0.16049999108432447,
+   "coverage_ci": [
+    0.14617934306418395,
+    0.1762881704237523
+   ],
+   "selective_risk": 0.03210754360626597,
+   "selective_risk_ci": [
+    0.0030530706400946636,
+    0.0685993942080465
+   ],
+   "wrong_of_all": 0.005153260462545247,
+   "wrong_of_all_ci": [
+    0.00046450470985673846,
+    0.011217082875320077
+   ],
+   "runs_with_wrong": 6,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.8178170860006063,
+   "coverage_minus_ref_ci": [
+    -0.832952970509284,
+    -0.8014488133280103
+   ]
+  },
+  "MAHA_6_W|shared|0.001": {
+   "coverage": 0.14147393948039444,
+   "coverage_ci": [
+    0.1290139084545635,
+    0.1550626987996346
+   ],
+   "selective_risk": 0.023569447945550794,
+   "selective_risk_ci": [
+    0.0,
+    0.05771378990332721
+   ],
+   "wrong_of_all": 0.00333446265223516,
+   "wrong_of_all_ci": [
+    0.0,
+    0.008232874152527839
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.8361655462634404,
+   "coverage_minus_ref_ci": [
+    -0.8501638639899359,
+    -0.8219508678105617
+   ]
+  },
+  "MAHA_6_W|own|0.01": {
+   "coverage": 0.16049999108432447,
+   "coverage_ci": [
+    0.14617934306418395,
+    0.1762881704237523
+   ],
+   "selective_risk": 0.03210754360626597,
+   "selective_risk_ci": [
+    0.0030530706400946636,
+    0.0685993942080465
+   ],
+   "wrong_of_all": 0.005153260462545247,
+   "wrong_of_all_ci": [
+    0.00046450470985673846,
+    0.011217082875320077
+   ],
+   "runs_with_wrong": 6,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.8178170860006063,
+   "coverage_minus_ref_ci": [
+    -0.832952970509284,
+    -0.8014488133280103
+   ]
+  },
+  "MAHA_6_W|own|0.001": {
+   "coverage": 0.14147393948039444,
+   "coverage_ci": [
+    0.1290139084545635,
+    0.1550626987996346
+   ],
+   "selective_risk": 0.023569447945550794,
+   "selective_risk_ci": [
+    0.0,
+    0.05771378990332721
+   ],
+   "wrong_of_all": 0.00333446265223516,
+   "wrong_of_all_ci": [
+    0.0,
+    0.008232874152527839
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.8361655462634404,
+   "coverage_minus_ref_ci": [
+    -0.8501638639899359,
+    -0.8219508678105617
+   ]
+  },
+  "MAHA_6_WM|shared|0.01": {
+   "coverage": 0.1584137230077923,
+   "coverage_ci": [
+    0.1445746873493546,
+    0.17333749476253824
+   ],
+   "selective_risk": 0.03084196307969383,
+   "selective_risk_ci": [
+    0.001150844045119804,
+    0.0677157243688763
+   ],
+   "wrong_of_all": 0.004885790196323176,
+   "wrong_of_all_ci": [
+    0.0001784470732686305,
+    0.011049734314473309
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.8199033540771384,
+   "coverage_minus_ref_ci": [
+    -0.8347449186013826,
+    -0.8037063687487631
+   ]
+  },
+  "MAHA_6_WM|shared|0.001": {
+   "coverage": 0.14070719138389115,
+   "coverage_ci": [
+    0.12872963297177728,
+    0.15370194023081993
+   ],
+   "selective_risk": 0.022810797110632365,
+   "selective_risk_ci": [
+    0.0,
+    0.05709290305653939
+   ],
+   "wrong_of_all": 0.0032096431946648596,
+   "wrong_of_all_ci": [
+    0.0,
+    0.008054399272004601
+   ],
+   "runs_with_wrong": 2,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.8369322943599438,
+   "coverage_minus_ref_ci": [
+    -0.8503554399074041,
+    -0.8230177255394018
+   ]
+  },
+  "MAHA_6_WM|own|0.01": {
+   "coverage": 0.1584137230077923,
+   "coverage_ci": [
+    0.1445746873493546,
+    0.17333749476253824
+   ],
+   "selective_risk": 0.03084196307969383,
+   "selective_risk_ci": [
+    0.001150844045119804,
+    0.0677157243688763
+   ],
+   "wrong_of_all": 0.004885790196323176,
+   "wrong_of_all_ci": [
+    0.0001784470732686305,
+    0.011049734314473309
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.8199033540771384,
+   "coverage_minus_ref_ci": [
+    -0.8347449186013826,
+    -0.8037063687487631
+   ]
+  },
+  "MAHA_6_WM|own|0.001": {
+   "coverage": 0.14070719138389115,
+   "coverage_ci": [
+    0.12872963297177728,
+    0.15370194023081993
+   ],
+   "selective_risk": 0.022810797110632365,
+   "selective_risk_ci": [
+    0.0,
+    0.05709290305653939
+   ],
+   "wrong_of_all": 0.0032096431946648596,
+   "wrong_of_all_ci": [
+    0.0,
+    0.008054399272004601
+   ],
+   "runs_with_wrong": 2,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.8369322943599438,
+   "coverage_minus_ref_ci": [
+    -0.8503554399074041,
+    -0.8230177255394018
+   ]
+  },
+  "MAHA_82_W|shared|0.01": {
+   "coverage": 0.3492983363349441,
+   "coverage_ci": [
+    0.3292604717531263,
+    0.3704184375097205
+   ],
+   "selective_risk": 0.010005615396395936,
+   "selective_risk_ci": [
+    0.006060395549870191,
+    0.014518988337774852
+   ],
+   "wrong_of_all": 0.003494944811968403,
+   "wrong_of_all_ci": [
+    0.002108334521202648,
+    0.005081671648210069
+   ],
+   "runs_with_wrong": 30,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.6290187407499866,
+   "coverage_minus_ref_ci": [
+    -0.6493486143037761,
+    -0.6085936971977396
+   ]
+  },
+  "MAHA_82_W|shared|0.001": {
+   "coverage": 0.30650309373941265,
+   "coverage_ci": [
+    0.28553698648050174,
+    0.32865806802159453
+   ],
+   "selective_risk": 0.0007562976322066438,
+   "selective_risk_ci": [
+    0.00022029711452124933,
+    0.0014563650338884696
+   ],
+   "wrong_of_all": 0.00023180756405912875,
+   "wrong_of_all_ci": [
+    7.072170426816926e-05,
+    0.00044696736157273713
+   ],
+   "runs_with_wrong": 7,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.6711363920044222,
+   "coverage_minus_ref_ci": [
+    -0.6926742417074755,
+    -0.6496731214673229
+   ]
+  },
+  "MAHA_82_W|own|0.01": {
+   "coverage": 0.3492983363349441,
+   "coverage_ci": [
+    0.3292604717531263,
+    0.3704184375097205
+   ],
+   "selective_risk": 0.010005615396395936,
+   "selective_risk_ci": [
+    0.006060395549870191,
+    0.014518988337774852
+   ],
+   "wrong_of_all": 0.003494944811968403,
+   "wrong_of_all_ci": [
+    0.002108334521202648,
+    0.005081671648210069
+   ],
+   "runs_with_wrong": 30,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.6290187407499866,
+   "coverage_minus_ref_ci": [
+    -0.6493486143037761,
+    -0.6085936971977396
+   ]
+  },
+  "MAHA_82_W|own|0.001": {
+   "coverage": 0.30650309373941265,
+   "coverage_ci": [
+    0.28553698648050174,
+    0.32865806802159453
+   ],
+   "selective_risk": 0.0007562976322066438,
+   "selective_risk_ci": [
+    0.00022029711452124933,
+    0.0014563650338884696
+   ],
+   "wrong_of_all": 0.00023180756405912875,
+   "wrong_of_all_ci": [
+    7.072170426816926e-05,
+    0.00044696736157273713
+   ],
+   "runs_with_wrong": 7,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.6711363920044222,
+   "coverage_minus_ref_ci": [
+    -0.6926742417074755,
+    -0.6496731214673229
+   ]
+  },
+  "MAHA_82_WM|shared|0.01": {
+   "coverage": 0.9505714948021612,
+   "coverage_ci": [
+    0.9410033171873093,
+    0.9599402021786804
+   ],
+   "selective_risk": 0.002476129734191225,
+   "selective_risk_ci": [
+    1.857508967883531e-05,
+    0.006553923105465325
+   ],
+   "wrong_of_all": 0.0023537383427542306,
+   "wrong_of_all_ci": [
+    1.771488297549578e-05,
+    0.006256674321948091
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.027745582282769576,
+   "coverage_minus_ref_ci": [
+    -0.035015370470720786,
+    -0.0208534385764279
+   ]
+  },
+  "MAHA_82_WM|shared|0.001": {
+   "coverage": 0.8171216633084288,
+   "coverage_ci": [
+    0.7917623360736207,
+    0.8438314781228997
+   ],
+   "selective_risk": 0.002880523731587561,
+   "selective_risk_ci": [
+    2.1034225725644077e-05,
+    0.007606331144030871
+   ],
+   "wrong_of_all": 0.0023537383427542306,
+   "wrong_of_all_ci": [
+    1.771488297549578e-05,
+    0.006256674321948091
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.16051782243540602,
+   "coverage_minus_ref_ci": [
+    -0.18563636928681498,
+    -0.1347726538230698
+   ]
+  },
+  "MAHA_82_WM|own|0.01": {
+   "coverage": 0.966601879424404,
+   "coverage_ci": [
+    0.9587464495311706,
+    0.9738575080558273
+   ],
+   "selective_risk": 0.0024904073199527744,
+   "selective_risk_ci": [
+    1.8303793065239884e-05,
+    0.006554821587304788
+   ],
+   "wrong_of_all": 0.002407232395998645,
+   "wrong_of_all_ci": [
+    1.771488297549578e-05,
+    0.006347921627675302
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 1,
+   "probe_runs": 21,
+   "probe_window_share": 0.00020597322348094748,
+   "coverage_minus_ref": -0.011715197660526755,
+   "coverage_minus_ref_ci": [
+    -0.020950783269316077,
+    -0.00250874362247382
+   ]
+  },
+  "MAHA_82_WM|own|0.001": {
+   "coverage": 0.8299245733849254,
+   "coverage_ci": [
+    0.8045449126052726,
+    0.8561547141981658
+   ],
+   "selective_risk": 0.0029005435833530284,
+   "selective_risk_ci": [
+    2.0768356511997978e-05,
+    0.007597774758771871
+   ],
+   "wrong_of_all": 0.002407232395998645,
+   "wrong_of_all_ci": [
+    1.771488297549578e-05,
+    0.006347921627675302
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 1,
+   "probe_runs": 21,
+   "probe_window_share": 0.00020597322348094748,
+   "coverage_minus_ref": -0.14771491235890943,
+   "coverage_minus_ref_ci": [
+    -0.17310830348059608,
+    -0.1219906480925678
+   ]
+  },
+  "KNN_6_W|shared|0.01": {
+   "coverage": 0.11417414097466165,
+   "coverage_ci": [
+    0.10782443234801116,
+    0.12137352404216628
+   ],
+   "selective_risk": 0.013431204123067312,
+   "selective_risk_ci": [
+    0.0003161868305881473,
+    0.037217955937891636
+   ],
+   "wrong_of_all": 0.0015334961930065442,
+   "wrong_of_all_ci": [
+    3.5483028659621116e-05,
+    0.004305749007743184
+   ],
+   "runs_with_wrong": 5,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.8641429361102692,
+   "coverage_minus_ref_ci": [
+    -0.8728136690168452,
+    -0.8546528997793851
+   ]
+  },
+  "KNN_6_W|shared|0.001": {
+   "coverage": 0.10707726324423601,
+   "coverage_ci": [
+    0.1032205824065905,
+    0.11161625910922475
+   ],
+   "selective_risk": 0.010824313072439634,
+   "selective_risk_ci": [
+    0.0,
+    0.031847371541439316
+   ],
+   "wrong_of_all": 0.0011590378202956438,
+   "wrong_of_all_ci": [
+    0.0,
+    0.003435863466186739
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.8705622224995988,
+   "coverage_minus_ref_ci": [
+    -0.8779139624073249,
+    -0.8624281746928062
+   ]
+  },
+  "KNN_6_W|own|0.01": {
+   "coverage": 0.11417414097466165,
+   "coverage_ci": [
+    0.10782443234801116,
+    0.12137352404216628
+   ],
+   "selective_risk": 0.013431204123067312,
+   "selective_risk_ci": [
+    0.0003161868305881473,
+    0.037217955937891636
+   ],
+   "wrong_of_all": 0.0015334961930065442,
+   "wrong_of_all_ci": [
+    3.5483028659621116e-05,
+    0.004305749007743184
+   ],
+   "runs_with_wrong": 5,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.8641429361102692,
+   "coverage_minus_ref_ci": [
+    -0.8728136690168452,
+    -0.8546528997793851
+   ]
+  },
+  "KNN_6_W|own|0.001": {
+   "coverage": 0.10707726324423601,
+   "coverage_ci": [
+    0.1032205824065905,
+    0.11161625910922475
+   ],
+   "selective_risk": 0.010824313072439634,
+   "selective_risk_ci": [
+    0.0,
+    0.031847371541439316
+   ],
+   "wrong_of_all": 0.0011590378202956438,
+   "wrong_of_all_ci": [
+    0.0,
+    0.003435863466186739
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.8705622224995988,
+   "coverage_minus_ref_ci": [
+    -0.8779139624073249,
+    -0.8624281746928062
+   ]
+  },
+  "KNN_6_WM|shared|0.01": {
+   "coverage": 0.10837895187318343,
+   "coverage_ci": [
+    0.10449752548870143,
+    0.11312494684256441
+   ],
+   "selective_risk": 0.022211253701875617,
+   "selective_risk_ci": [
+    0.00016558075466677893,
+    0.05348764255299717
+   ],
+   "wrong_of_all": 0.002407232395998645,
+   "wrong_of_all_ci": [
+    1.7761350502183346e-05,
+    0.005973958450793439
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.8699381252117473,
+   "coverage_minus_ref_ci": [
+    -0.877096746897475,
+    -0.8620163677826844
+   ]
+  },
+  "KNN_6_WM|shared|0.001": {
+   "coverage": 0.10823630106453166,
+   "coverage_ci": [
+    0.10442784097244659,
+    0.11287663000005262
+   ],
+   "selective_risk": 0.02158154859967051,
+   "selective_risk_ci": [
+    0.00016569117866238828,
+    0.052027720704885885
+   ],
+   "wrong_of_all": 0.002335906991672759,
+   "wrong_of_all_ci": [
+    1.7761350502183346e-05,
+    0.00579613543575238
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.8694031846793032,
+   "coverage_minus_ref_ci": [
+    -0.8766258560775856,
+    -0.8611108385953647
+   ]
+  },
+  "KNN_6_WM|own|0.01": {
+   "coverage": 0.10837895187318343,
+   "coverage_ci": [
+    0.10449752548870143,
+    0.11312494684256441
+   ],
+   "selective_risk": 0.022211253701875617,
+   "selective_risk_ci": [
+    0.00016558075466677893,
+    0.05348764255299717
+   ],
+   "wrong_of_all": 0.002407232395998645,
+   "wrong_of_all_ci": [
+    1.7761350502183346e-05,
+    0.005973958450793439
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.8699381252117473,
+   "coverage_minus_ref_ci": [
+    -0.877096746897475,
+    -0.8620163677826844
+   ]
+  },
+  "KNN_6_WM|own|0.001": {
+   "coverage": 0.10823630106453166,
+   "coverage_ci": [
+    0.10442784097244659,
+    0.11287663000005262
+   ],
+   "selective_risk": 0.02158154859967051,
+   "selective_risk_ci": [
+    0.00016569117866238828,
+    0.052027720704885885
+   ],
+   "wrong_of_all": 0.002335906991672759,
+   "wrong_of_all_ci": [
+    1.7761350502183346e-05,
+    0.00579613543575238
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.8694031846793032,
+   "coverage_minus_ref_ci": [
+    -0.8766258560775856,
+    -0.8611108385953647
+   ]
+  },
+  "KNN_82_W|shared|0.01": {
+   "coverage": 0.3407214564647563,
+   "coverage_ci": [
+    0.3204029390156673,
+    0.3625659406918832
+   ],
+   "selective_risk": 0.00936780406112623,
+   "selective_risk_ci": [
+    0.003849989980217614,
+    0.015499481776502998
+   ],
+   "wrong_of_all": 0.003191811843583388,
+   "wrong_of_all_ci": [
+    0.001308554414009111,
+    0.005292381743752275
+   ],
+   "runs_with_wrong": 18,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.6375956206201745,
+   "coverage_minus_ref_ci": [
+    -0.6587627044083658,
+    -0.6163233047811153
+   ]
+  },
+  "KNN_82_W|shared|0.001": {
+   "coverage": 0.2655088176031098,
+   "coverage_ci": [
+    0.24598194652178765,
+    0.2852558089356748
+   ],
+   "selective_risk": 0.0021490933512424448,
+   "selective_risk_ci": [
+    7.018200194400515e-05,
+    0.006037672978164567
+   ],
+   "wrong_of_all": 0.0005706032346070862,
+   "wrong_of_all_ci": [
+    1.793039332800494e-05,
+    0.0015761819570263434
+   ],
+   "runs_with_wrong": 5,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.7121306681407251,
+   "coverage_minus_ref_ci": [
+    -0.7324089650528869,
+    -0.6916492672503178
+   ]
+  },
+  "KNN_82_W|own|0.01": {
+   "coverage": 0.3412207342950375,
+   "coverage_ci": [
+    0.3206528654881573,
+    0.3631280575004749
+   ],
+   "selective_risk": 0.009615384615384616,
+   "selective_risk_ci": [
+    0.004077062858988306,
+    0.015950276645646144
+   ],
+   "wrong_of_all": 0.0032809685989907455,
+   "wrong_of_all_ci": [
+    0.0013660362172500027,
+    0.005447099121944731
+   ],
+   "runs_with_wrong": 19,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.6370963427898932,
+   "coverage_minus_ref_ci": [
+    -0.6585109036383864,
+    -0.6153623663456355
+   ]
+  },
+  "KNN_82_W|own|0.001": {
+   "coverage": 0.2664360478593463,
+   "coverage_ci": [
+    0.2465917727094182,
+    0.28634782970849226
+   ],
+   "selective_risk": 0.0022754651318431266,
+   "selective_risk_ci": [
+    0.0001381272745738431,
+    0.0062752459948952465
+   ],
+   "wrong_of_all": 0.0006062659367700291,
+   "wrong_of_all_ci": [
+    3.586856916652532e-05,
+    0.0016289602369742324
+   ],
+   "runs_with_wrong": 6,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.7112034378844885,
+   "coverage_minus_ref_ci": [
+    -0.7317623454840363,
+    -0.6902314964095692
+   ]
+  },
+  "KNN_82_WM|shared|0.01": {
+   "coverage": 0.9114851732315757,
+   "coverage_ci": [
+    0.8975442621934357,
+    0.9248990157952172
+   ],
+   "selective_risk": 0.0025823111684958036,
+   "selective_risk_ci": [
+    1.9303301776611385e-05,
+    0.006838618925612878
+   ],
+   "wrong_of_all": 0.0023537383427542306,
+   "wrong_of_all_ci": [
+    1.771488297549578e-05,
+    0.006256674321948091
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.06683190385335502,
+   "coverage_minus_ref_ci": [
+    -0.07936839452473562,
+    -0.054517530477328734
+   ]
+  },
+  "KNN_82_WM|shared|0.001": {
+   "coverage": 0.8108271963766694,
+   "coverage_ci": [
+    0.7844917637768158,
+    0.8380897855727639
+   ],
+   "selective_risk": 0.002902885292047854,
+   "selective_risk_ci": [
+    2.1220727260189005e-05,
+    0.00766009400934735
+   ],
+   "wrong_of_all": 0.0023537383427542306,
+   "wrong_of_all_ci": [
+    1.771488297549578e-05,
+    0.006256674321948091
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.1668122893671654,
+   "coverage_minus_ref_ci": [
+    -0.19290126928855061,
+    -0.1396029896728184
+   ]
+  },
+  "KNN_82_WM|own|0.01": {
+   "coverage": 0.9276403773113889,
+   "coverage_ci": [
+    0.914607510470472,
+    0.9403980423429971
+   ],
+   "selective_risk": 0.002595006055014128,
+   "selective_risk_ci": [
+    1.897971000673734e-05,
+    0.006820240722982166
+   ],
+   "wrong_of_all": 0.002407232395998645,
+   "wrong_of_all_ci": [
+    1.771488297549578e-05,
+    0.006347921627675302
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 3,
+   "probe_runs": 21,
+   "probe_window_share": 0.040679711637487126,
+   "coverage_minus_ref": -0.05067669977354183,
+   "coverage_minus_ref_ci": [
+    -0.06494005770734394,
+    -0.03664728657712026
+   ]
+  },
+  "KNN_82_WM|own|0.001": {
+   "coverage": 0.8237370945596548,
+   "coverage_ci": [
+    0.7969500104128753,
+    0.8508392919758191
+   ],
+   "selective_risk": 0.0029223309377435277,
+   "selective_risk_ci": [
+    2.0924345094399944e-05,
+    0.007653198812070381
+   ],
+   "wrong_of_all": 0.002407232395998645,
+   "wrong_of_all_ci": [
+    1.771488297549578e-05,
+    0.006347921627675302
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 3,
+   "probe_runs": 21,
+   "probe_window_share": 0.040679711637487126,
+   "coverage_minus_ref": -0.15390239118418003,
+   "coverage_minus_ref_ci": [
+    -0.18079133261201755,
+    -0.12631248127881511
+   ]
+  },
+  "ENSMI_6_W|shared|0.01": {
+   "coverage": 0.5619550293325726,
+   "coverage_ci": [
+    0.5489490944802935,
+    0.57568607196085
+   ],
+   "selective_risk": 0.01285102332222751,
+   "selective_risk_ci": [
+    0.008398058241693939,
+    0.01872618835748247
+   ],
+   "wrong_of_all": 0.007221697187995935,
+   "wrong_of_all_ci": [
+    0.004714426266237864,
+    0.010471573182597308
+   ],
+   "runs_with_wrong": 87,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.4163620477523582,
+   "coverage_minus_ref_ci": [
+    -0.4300369984717039,
+    -0.4021855535644082
+   ]
+  },
+  "ENSMI_6_W|shared|0.001": {
+   "coverage": 0.40427239171912055,
+   "coverage_ci": [
+    0.3873257790714421,
+    0.4214117603778186
+   ],
+   "selective_risk": 0.0011467889908256881,
+   "selective_risk_ci": [
+    0.0005216337740868072,
+    0.0018979928515455427
+   ],
+   "wrong_of_all": 0.0004636151281182575,
+   "wrong_of_all_ci": [
+    0.00021296769233474668,
+    0.0007657254294552906
+   ],
+   "runs_with_wrong": 14,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.5733670940247143,
+   "coverage_minus_ref_ci": [
+    -0.5914280081031608,
+    -0.5557026754517408
+   ]
+  },
+  "ENSMI_6_W|own|0.01": {
+   "coverage": 0.5658600952194148,
+   "coverage_ci": [
+    0.5526013563967839,
+    0.5796408428333893
+   ],
+   "selective_risk": 0.013108968298985316,
+   "selective_risk_ci": [
+    0.008636424988131013,
+    0.01895903754727758
+   ],
+   "wrong_of_all": 0.00741784204989212,
+   "wrong_of_all_ci": [
+    0.00489159217320028,
+    0.010647088234143561
+   ],
+   "runs_with_wrong": 88,
+   "probe_runs_diagnosed": 3,
+   "probe_runs": 21,
+   "probe_window_share": 0.025334706488156538,
+   "coverage_minus_ref": -0.41245698186551594,
+   "coverage_minus_ref_ci": [
+    -0.42642069253990833,
+    -0.3980343963370407
+   ]
+  },
+  "ENSMI_6_W|own|0.001": {
+   "coverage": 0.404932151709135,
+   "coverage_ci": [
+    0.3879167141429648,
+    0.4220739889724393
+   ],
+   "selective_risk": 0.0012329913250253204,
+   "selective_risk_ci": [
+    0.0005581465998890391,
+    0.0020568127595258843
+   ],
+   "wrong_of_all": 0.0004992778302812004,
+   "wrong_of_all_ci": [
+    0.000230286787109337,
+    0.0008271126279414445
+   ],
+   "runs_with_wrong": 15,
+   "probe_runs_diagnosed": 2,
+   "probe_runs": 21,
+   "probe_window_share": 0.01658084449021627,
+   "coverage_minus_ref": -0.5727073340346999,
+   "coverage_minus_ref_ci": [
+    -0.5907589772968114,
+    -0.5548786987240055
+   ]
+  },
+  "ENSMI_6_WM|shared|0.01": {
+   "coverage": 0.967243808063337,
+   "coverage_ci": [
+    0.9569428404327983,
+    0.9765119100378433
+   ],
+   "selective_risk": 0.011724799056116805,
+   "selective_risk_ci": [
+    0.004694311943301538,
+    0.019554915439258424
+   ],
+   "wrong_of_all": 0.011340739287815838,
+   "wrong_of_all_ci": [
+    0.0045504123643089174,
+    0.01889003291800196
+   ],
+   "runs_with_wrong": 23,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.011073269021593779,
+   "coverage_minus_ref_ci": [
+    -0.01918972763319001,
+    -0.0037801686616082226
+   ]
+  },
+  "ENSMI_6_WM|shared|0.001": {
+   "coverage": 0.9070986608655338,
+   "coverage_ci": [
+    0.8900795046171984,
+    0.9231448802716247
+   ],
+   "selective_risk": 0.006034872520689587,
+   "selective_risk_ci": [
+    0.0009534580019262798,
+    0.01207933530985353
+   ],
+   "wrong_of_all": 0.005474224782011733,
+   "wrong_of_all_ci": [
+    0.000867547145724158,
+    0.010946965451445774
+   ],
+   "runs_with_wrong": 12,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.07054082487830104,
+   "coverage_minus_ref_ci": [
+    -0.08610820298573432,
+    -0.05590695548088695
+   ]
+  },
+  "ENSMI_6_WM|own|0.01": {
+   "coverage": 0.9860558834542893,
+   "coverage_ci": [
+    0.9779310221199623,
+    0.9932942223724739
+   ],
+   "selective_risk": 0.011700030741966402,
+   "selective_risk_ci": [
+    0.004748815756390696,
+    0.019425996043421833
+   ],
+   "wrong_of_all": 0.011536884149712023,
+   "wrong_of_all_ci": [
+    0.004693820654280323,
+    0.019138639653385407
+   ],
+   "runs_with_wrong": 24,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.17106076210092688,
+   "coverage_minus_ref": 0.007738806369358531,
+   "coverage_minus_ref_ci": [
+    -0.0021714263296683215,
+    0.017404440208991515
+   ]
+  },
+  "ENSMI_6_WM|own|0.001": {
+   "coverage": 0.9274442324494927,
+   "coverage_ci": [
+    0.9105315574018271,
+    0.9429934937190316
+   ],
+   "selective_risk": 0.005729447050680612,
+   "selective_risk_ci": [
+    0.0007773103834108061,
+    0.01161693312465613
+   ],
+   "wrong_of_all": 0.00531374262227849,
+   "wrong_of_all_ci": [
+    0.000719330741414748,
+    0.010753272912189141
+   ],
+   "runs_with_wrong": 11,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.09855818743563337,
+   "coverage_minus_ref": -0.05019525329434216,
+   "coverage_minus_ref_ci": [
+    -0.06760249163864286,
+    -0.033935010377866594
+   ]
+  },
+  "ENSMI_82_W|shared|0.01": {
+   "coverage": 0.7708493072520105,
+   "coverage_ci": [
+    0.7600074728507824,
+    0.7808275246098488
+   ],
+   "selective_risk": 0.010640758732361786,
+   "selective_risk_ci": [
+    0.006550782008050705,
+    0.015112103301541108
+   ],
+   "wrong_of_all": 0.008202421497476863,
+   "wrong_of_all_ci": [
+    0.005061587742732187,
+    0.011656188905223483
+   ],
+   "runs_with_wrong": 59,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.20746776983292026,
+   "coverage_minus_ref_ci": [
+    -0.21633650648355593,
+    -0.1989920994135725
+   ]
+  },
+  "ENSMI_82_W|shared|0.001": {
+   "coverage": 0.5261496763609779,
+   "coverage_ci": [
+    0.5042562815345636,
+    0.5493128246960598
+   ],
+   "selective_risk": 0.0013556105330938422,
+   "selective_risk_ci": [
+    0.0003991568138070321,
+    0.0030318426173792786
+   ],
+   "wrong_of_all": 0.0007132540432588577,
+   "wrong_of_all_ci": [
+    0.0002130835687522471,
+    0.0016001442686674136
+   ],
+   "runs_with_wrong": 14,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.451489809382857,
+   "coverage_minus_ref_ci": [
+    -0.4736694084846129,
+    -0.4286163332475031
+   ]
+  },
+  "ENSMI_82_W|own|0.01": {
+   "coverage": 0.7759847363634743,
+   "coverage_ci": [
+    0.7662644572379801,
+    0.7849260181051849
+   ],
+   "selective_risk": 0.010271611746863366,
+   "selective_risk_ci": [
+    0.00644843243133115,
+    0.01459613800160583
+   ],
+   "wrong_of_all": 0.007970613933417735,
+   "wrong_of_all_ci": [
+    0.004993697796585024,
+    0.01130388536867472
+   ],
+   "runs_with_wrong": 57,
+   "probe_runs_diagnosed": 2,
+   "probe_runs": 21,
+   "probe_window_share": 0.025952626158599383,
+   "coverage_minus_ref": -0.20233234072145645,
+   "coverage_minus_ref_ci": [
+    -0.21244952904472394,
+    -0.1920544014509965
+   ]
+  },
+  "ENSMI_82_W|own|0.001": {
+   "coverage": 0.5157361673293985,
+   "coverage_ci": [
+    0.49324259153688477,
+    0.5392471811856019
+   ],
+   "selective_risk": 0.001694153441897452,
+   "selective_risk_ci": [
+    0.0005143891950779683,
+    0.003473212429938737
+   ],
+   "wrong_of_all": 0.0008737362029921007,
+   "wrong_of_all_ci": [
+    0.000266885524356515,
+    0.001804598616861614
+   ],
+   "runs_with_wrong": 14,
+   "probe_runs_diagnosed": 2,
+   "probe_runs": 21,
+   "probe_window_share": 0.014727085478887745,
+   "coverage_minus_ref": -0.4619033184144363,
+   "coverage_minus_ref_ci": [
+    -0.4844646881057766,
+    -0.4384100692100814
+   ]
+  },
+  "ENSMI_82_WM|shared|0.01": {
+   "coverage": 0.9756958684759545,
+   "coverage_ci": [
+    0.9679492191878832,
+    0.9825737043755643
+   ],
+   "selective_risk": 0.002375817829599035,
+   "selective_risk_ci": [
+    0.0,
+    0.006353664366839902
+   ],
+   "wrong_of_all": 0.0023180756405912877,
+   "wrong_of_all_ci": [
+    0.0,
+    0.006202379200328316
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.0026212086089763,
+   "coverage_minus_ref_ci": [
+    -0.006905598359598667,
+    0.0011358499510563194
+   ]
+  },
+  "ENSMI_82_WM|shared|0.001": {
+   "coverage": 0.9739127333678073,
+   "coverage_ci": [
+    0.9654397345644908,
+    0.9814751923609569
+   ],
+   "selective_risk": 0.0023801677102786626,
+   "selective_risk_ci": [
+    0.0,
+    0.006368146375934822
+   ],
+   "wrong_of_all": 0.0023180756405912877,
+   "wrong_of_all_ci": [
+    0.0,
+    0.006202379200328316
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.003726752376027598,
+   "coverage_minus_ref_ci": [
+    -0.008966938776672751,
+    0.0004675717553581376
+   ]
+  },
+  "ENSMI_82_WM|own|0.01": {
+   "coverage": 0.9944366184625809,
+   "coverage_ci": [
+    0.9898868681783725,
+    0.997967111773706
+   ],
+   "selective_risk": 0.002384837454499812,
+   "selective_risk_ci": [
+    0.0,
+    0.006336614957214835
+   ],
+   "wrong_of_all": 0.002371569693835702,
+   "wrong_of_all_ci": [
+    0.0,
+    0.006308002795081445
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.15427394438722966,
+   "coverage_minus_ref": 0.01611954137765015,
+   "coverage_minus_ref_ci": [
+    0.009186720905462612,
+    0.02328358776475063
+   ]
+  },
+  "ENSMI_82_WM|own|0.001": {
+   "coverage": 0.9926178206522708,
+   "coverage_ci": [
+    0.9868301485682122,
+    0.9975343845147067
+   ],
+   "selective_risk": 0.0023892072502559865,
+   "selective_risk_ci": [
+    0.0,
+    0.0063550326723494765
+   ],
+   "wrong_of_all": 0.002371569693835702,
+   "wrong_of_all_ci": [
+    0.0,
+    0.006308002795081445
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.13872296601441814,
+   "coverage_minus_ref": 0.01497833490843592,
+   "coverage_minus_ref_ci": [
+    0.007243126516257007,
+    0.02278490609934501
+   ]
+  },
+  "ENSMSP_6_W|shared|0.01": {
+   "coverage": 0.7048376455484032,
+   "coverage_ci": [
+    0.6913160918470622,
+    0.7179628121804782
+   ],
+   "selective_risk": 0.013888888888888888,
+   "selective_risk_ci": [
+    0.00712400027452331,
+    0.022631236086324773
+   ],
+   "wrong_of_all": 0.009789411743727822,
+   "wrong_of_all_ci": [
+    0.005012472728368167,
+    0.015954610101069945
+   ],
+   "runs_with_wrong": 26,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.27347943153652754,
+   "coverage_minus_ref_ci": [
+    -0.28614856213576045,
+    -0.2603778485823819
+   ]
+  },
+  "ENSMSP_6_W|shared|0.001": {
+   "coverage": 0.5405217453326439,
+   "coverage_ci": [
+    0.5258111333805463,
+    0.5557426865426499
+   ],
+   "selective_risk": 0.004387556493913502,
+   "selective_risk_ci": [
+    0.0005536080240007,
+    0.010156210890634258
+   ],
+   "wrong_of_all": 0.002371569693835702,
+   "wrong_of_all_ci": [
+    0.0003034514076871133,
+    0.005484428187380661
+   ],
+   "runs_with_wrong": 11,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.437117740411191,
+   "coverage_minus_ref_ci": [
+    -0.4520323095319248,
+    -0.4219469633061263
+   ]
+  },
+  "ENSMSP_6_W|own|0.01": {
+   "coverage": 0.7133610313653466,
+   "coverage_ci": [
+    0.7008722935776909,
+    0.7258750205793908
+   ],
+   "selective_risk": 0.01449782532620107,
+   "selective_risk_ci": [
+    0.007632572283199488,
+    0.023014693037639044
+   ],
+   "wrong_of_all": 0.010342183627253436,
+   "wrong_of_all_ci": [
+    0.005423006889499786,
+    0.01643673639121216
+   ],
+   "runs_with_wrong": 28,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.04984552008238929,
+   "coverage_minus_ref": -0.2649560457195842,
+   "coverage_minus_ref_ci": [
+    -0.2784234786463018,
+    -0.25128001412351597
+   ]
+  },
+  "ENSMSP_6_W|own|0.001": {
+   "coverage": 0.5431964479948646,
+   "coverage_ci": [
+    0.5285863268975637,
+    0.5583890519056847
+   ],
+   "selective_risk": 0.004956832879230542,
+   "selective_risk_ci": [
+    0.0008059895425761835,
+    0.01097094807918775
+   ],
+   "wrong_of_all": 0.002692534013302188,
+   "wrong_of_all_ci": [
+    0.00043011977253540974,
+    0.005941204099454639
+   ],
+   "runs_with_wrong": 12,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.03079299691040165,
+   "coverage_minus_ref": -0.4344430377489703,
+   "coverage_minus_ref_ci": [
+    -0.449366406598285,
+    -0.41908387814212394
+   ]
+  },
+  "ENSMSP_6_WM|shared|0.01": {
+   "coverage": 0.9755353863162212,
+   "coverage_ci": [
+    0.9673774810225192,
+    0.9825602558235143
+   ],
+   "selective_risk": 0.011862764810177484,
+   "selective_risk_ci": [
+    0.004479889170843222,
+    0.019706540169014
+   ],
+   "wrong_of_all": 0.011572546851874966,
+   "wrong_of_all_ci": [
+    0.004373994880940983,
+    0.01923333955598391
+   ],
+   "runs_with_wrong": 23,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.0027816907687095993,
+   "coverage_minus_ref_ci": [
+    -0.007581450929537881,
+    0.00112600626482703
+   ]
+  },
+  "ENSMSP_6_WM|shared|0.001": {
+   "coverage": 0.9320803837306753,
+   "coverage_ci": [
+    0.9167566648224933,
+    0.9458861068879207
+   ],
+   "selective_risk": 0.008130547903275175,
+   "selective_risk_ci": [
+    0.0018547474079904256,
+    0.015348434746301083
+   ],
+   "wrong_of_all": 0.007578324209625363,
+   "wrong_of_all_ci": [
+    0.0017390185719183121,
+    0.01423719829725123
+   ],
+   "runs_with_wrong": 14,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.0455591020131596,
+   "coverage_minus_ref_ci": [
+    -0.05937069231278533,
+    -0.03394588515750842
+   ]
+  },
+  "ENSMSP_6_WM|own|0.01": {
+   "coverage": 0.9945436065690697,
+   "coverage_ci": [
+    0.9897956822158449,
+    0.9981543590678869
+   ],
+   "selective_risk": 0.011994621246077992,
+   "selective_risk_ci": [
+    0.004749636262186682,
+    0.019845286770448927
+   ],
+   "wrong_of_all": 0.011929173873504395,
+   "wrong_of_all_ci": [
+    0.004722512483136854,
+    0.019735431463701138
+   ],
+   "runs_with_wrong": 24,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.1568486096807415,
+   "coverage_minus_ref": 0.01622652948413894,
+   "coverage_minus_ref_ci": [
+    0.009089480802402483,
+    0.023677095947657392
+   ]
+  },
+  "ENSMSP_6_WM|own|0.001": {
+   "coverage": 0.9485387207788735,
+   "coverage_ci": [
+    0.9339486336375725,
+    0.9613421187983326
+   ],
+   "selective_risk": 0.007989472694802144,
+   "selective_risk_ci": [
+    0.0018217203312591254,
+    0.015122257258774714
+   ],
+   "wrong_of_all": 0.007578324209625363,
+   "wrong_of_all_ci": [
+    0.0017390185719183121,
+    0.01423719829725123
+   ],
+   "runs_with_wrong": 14,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.111740473738414,
+   "coverage_minus_ref": -0.02910076496496139,
+   "coverage_minus_ref_ci": [
+    -0.04396664395167804,
+    -0.015592353456709972
+   ]
+  },
+  "ENSMSP_82_W|shared|0.01": {
+   "coverage": 0.7981669371088247,
+   "coverage_ci": [
+    0.7886365876630238,
+    0.8074971178668615
+   ],
+   "selective_risk": 0.011795719583575354,
+   "selective_risk_ci": [
+    0.0067354133131879365,
+    0.01774858284341881
+   ],
+   "wrong_of_all": 0.009414953371016922,
+   "wrong_of_all_ci": [
+    0.005369049474837608,
+    0.014133124120334758
+   ],
+   "runs_with_wrong": 33,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.18015013997610607,
+   "coverage_minus_ref_ci": [
+    -0.18731393185676173,
+    -0.17224420384485545
+   ]
+  },
+  "ENSMSP_82_W|shared|0.001": {
+   "coverage": 0.73557889481286,
+   "coverage_ci": [
+    0.7249156832205864,
+    0.7472079224713712
+   ],
+   "selective_risk": 0.0019150586638223602,
+   "selective_risk_ci": [
+    0.00036297203348218993,
+    0.004045581563406945
+   ],
+   "wrong_of_all": 0.001408676735436244,
+   "wrong_of_all_ci": [
+    0.00026753503138125215,
+    0.0029721818933102257
+   ],
+   "runs_with_wrong": 6,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.24206059093097487,
+   "coverage_minus_ref_ci": [
+    -0.2516313573229711,
+    -0.23194257335377239
+   ]
+  },
+  "ENSMSP_82_W|own|0.01": {
+   "coverage": 0.8062088764465684,
+   "coverage_ci": [
+    0.7990489948403611,
+    0.8136501783141159
+   ],
+   "selective_risk": 0.009952889655630019,
+   "selective_risk_ci": [
+    0.005539739274336631,
+    0.015272602646482161
+   ],
+   "wrong_of_all": 0.008024107986662149,
+   "wrong_of_all_ci": [
+    0.004463862390900948,
+    0.01230735022861038
+   ],
+   "runs_with_wrong": 29,
+   "probe_runs_diagnosed": 2,
+   "probe_runs": 21,
+   "probe_window_share": 0.03666323377960865,
+   "coverage_minus_ref": -0.1721082006383624,
+   "coverage_minus_ref_ci": [
+    -0.18005435465732816,
+    -0.16304355115238572
+   ]
+  },
+  "ENSMSP_82_W|own|0.001": {
+   "coverage": 0.7428184233519374,
+   "coverage_ci": [
+    0.7328598354558393,
+    0.7536608465163775
+   ],
+   "selective_risk": 0.0022804743386624416,
+   "selective_risk_ci": [
+    0.0005922347544522161,
+    0.004483107910533837
+   ],
+   "wrong_of_all": 0.001693978352739787,
+   "wrong_of_all_ci": [
+    0.0004417766167817123,
+    0.0033304255066843105
+   ],
+   "runs_with_wrong": 7,
+   "probe_runs_diagnosed": 2,
+   "probe_runs": 21,
+   "probe_window_share": 0.02945417095777549,
+   "coverage_minus_ref": -0.23482106239189748,
+   "coverage_minus_ref_ci": [
+    -0.24542107260463564,
+    -0.22376049529811992
+   ]
+  },
+  "ENSMSP_82_WM|shared|0.01": {
+   "coverage": 0.9785667160000713,
+   "coverage_ci": [
+    0.9718601353660469,
+    0.9843589472141183
+   ],
+   "selective_risk": 0.002368847828859855,
+   "selective_risk_ci": [
+    0.0,
+    0.006326205794973655
+   ],
+   "wrong_of_all": 0.0023180756405912877,
+   "wrong_of_all_ci": [
+    0.0,
+    0.006202379200328316
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": 0.0002496389151405154,
+   "coverage_minus_ref_ci": [
+    -0.0016229452356085832,
+    0.0024254215364367697
+   ]
+  },
+  "ENSMSP_82_WM|shared|0.001": {
+   "coverage": 0.9766765927854354,
+   "coverage_ci": [
+    0.9694371643884926,
+    0.9832358146343577
+   ],
+   "selective_risk": 0.0023734321654829936,
+   "selective_risk_ci": [
+    0.0,
+    0.006344813342660459
+   ],
+   "wrong_of_all": 0.0023180756405912877,
+   "wrong_of_all_ci": [
+    0.0,
+    0.006202379200328316
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.0009628929583994639,
+   "coverage_minus_ref_ci": [
+    -0.0042213844642207425,
+    0.001630659490899638
+   ]
+  },
+  "ENSMSP_82_WM|own|0.01": {
+   "coverage": 0.9974322854442681,
+   "coverage_ci": [
+    0.9955298030356309,
+    0.9989383090412295
+   ],
+   "selective_risk": 0.0023776748842447753,
+   "selective_risk_ci": [
+    0.0,
+    0.006321285663914904
+   ],
+   "wrong_of_all": 0.002371569693835702,
+   "wrong_of_all_ci": [
+    0.0,
+    0.006308002795081445
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.16199794026776518,
+   "coverage_minus_ref": 0.019115208359337332,
+   "coverage_minus_ref_ci": [
+    0.013369689700929083,
+    0.0256913482356161
+   ]
+  },
+  "ENSMSP_82_WM|own|0.001": {
+   "coverage": 0.9955243308785506,
+   "coverage_ci": [
+    0.9920251001363083,
+    0.9982770417642559
+   ],
+   "selective_risk": 0.0023822317750313454,
+   "selective_risk_ci": [
+    0.0,
+    0.00633238546193544
+   ],
+   "wrong_of_all": 0.002371569693835702,
+   "wrong_of_all_ci": [
+    0.0,
+    0.006308002795081445
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.14675592173017507,
+   "coverage_minus_ref": 0.017884845134715777,
+   "coverage_minus_ref_ci": [
+    0.01158156674873804,
+    0.02482071002094968
+   ]
+  },
+  "CONF_6_W|shared|0.01": {
+   "coverage": 0.5756316756120611,
+   "coverage_ci": [
+    0.5508586855314248,
+    0.601207994307049
+   ],
+   "selective_risk": 0.013567932594015241,
+   "selective_risk_ci": [
+    0.006803796976780402,
+    0.022565001486793013
+   ],
+   "wrong_of_all": 0.007810131773684492,
+   "wrong_of_all_ci": [
+    0.0039005836052810167,
+    0.012956495562959951
+   ],
+   "runs_with_wrong": 55,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.4026854014728697,
+   "coverage_minus_ref_ci": [
+    -0.42775783924761374,
+    -0.37857201419738434
+   ]
+  },
+  "CONF_6_W|shared|0.001": {
+   "coverage": 0.08437795331752287,
+   "coverage_ci": [
+    0.06706484285981501,
+    0.10326715228937208
+   ],
+   "selective_risk": 0.01415891800507185,
+   "selective_risk_ci": [
+    0.00020793911893072917,
+    0.04459592748491248
+   ],
+   "wrong_of_all": 0.0011947005224585867,
+   "wrong_of_all_ci": [
+    1.7804405423395035e-05,
+    0.0034778746299166156
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.893261532426312,
+   "coverage_minus_ref_ci": [
+    -0.9111906281303885,
+    -0.8736077506949601
+   ]
+  },
+  "CONF_6_W|own|0.01": {
+   "coverage": 0.5883275975820688,
+   "coverage_ci": [
+    0.5636297069445353,
+    0.613317005710911
+   ],
+   "selective_risk": 0.014820876523004182,
+   "selective_risk_ci": [
+    0.007851981283124079,
+    0.024108047152158994
+   ],
+   "wrong_of_all": 0.008719530678839536,
+   "wrong_of_all_ci": [
+    0.0046069340377752725,
+    0.01407483139770277
+   ],
+   "runs_with_wrong": 59,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.05890834191555098,
+   "coverage_minus_ref": -0.389989479502862,
+   "coverage_minus_ref_ci": [
+    -0.41537053926434186,
+    -0.36559302381097164
+   ]
+  },
+  "CONF_6_W|own|0.001": {
+   "coverage": 0.09901749255541092,
+   "coverage_ci": [
+    0.08133619430220866,
+    0.11796249230569424
+   ],
+   "selective_risk": 0.012965964343598054,
+   "selective_risk_ci": [
+    0.0005757575790442756,
+    0.039041211417999606
+   ],
+   "wrong_of_all": 0.0012838572778659438,
+   "wrong_of_all_ci": [
+    5.364612671446453e-05,
+    0.003601445114472648
+   ],
+   "runs_with_wrong": 6,
+   "probe_runs_diagnosed": 3,
+   "probe_runs": 21,
+   "probe_window_share": 0.003192584963954686,
+   "coverage_minus_ref": -0.8786219931884239,
+   "coverage_minus_ref_ci": [
+    -0.8971344980155009,
+    -0.8582894087894498
+   ]
+  },
+  "CONF_6_WM|shared|0.01": {
+   "coverage": 0.9575792157771794,
+   "coverage_ci": [
+    0.9473822418129665,
+    0.9670313969064499
+   ],
+   "selective_risk": 0.010092733976388216,
+   "selective_risk_ci": [
+    0.003540510029545949,
+    0.0175094310620568
+   ],
+   "wrong_of_all": 0.009664592286157523,
+   "wrong_of_all_ci": [
+    0.003381251079399227,
+    0.016737645546976626
+   ],
+   "runs_with_wrong": 24,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.02073786130775135,
+   "coverage_minus_ref_ci": [
+    -0.028682153706239406,
+    -0.013438963188171484
+   ]
+  },
+  "CONF_6_WM|shared|0.001": {
+   "coverage": 0.7346694959077049,
+   "coverage_ci": [
+    0.7053493413277724,
+    0.7628331072587184
+   ],
+   "selective_risk": 0.008883279532050193,
+   "selective_risk_ci": [
+    0.002294605677794167,
+    0.017429242750704465
+   ],
+   "wrong_of_all": 0.006526274495818548,
+   "wrong_of_all_ci": [
+    0.00168984764018643,
+    0.012870729229709329
+   ],
+   "runs_with_wrong": 16,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.24296998983612994,
+   "coverage_minus_ref_ci": [
+    -0.27139637957702883,
+    -0.21533348890799603
+   ]
+  },
+  "CONF_6_WM|own|0.01": {
+   "coverage": 0.9771580392646351,
+   "coverage_ci": [
+    0.9693951727977923,
+    0.9843704380046967
+   ],
+   "selective_risk": 0.011496350364963503,
+   "selective_risk_ci": [
+    0.0043638756581264,
+    0.01933369372915287
+   ],
+   "wrong_of_all": 0.011233751181327009,
+   "wrong_of_all_ci": [
+    0.004261181477440506,
+    0.01889732555519556
+   ],
+   "runs_with_wrong": 25,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.11359423274974254,
+   "coverage_minus_ref": -0.0011590378202956941,
+   "coverage_minus_ref_ci": [
+    -0.010362866314940006,
+    0.0075778437640456105
+   ]
+  },
+  "CONF_6_WM|own|0.001": {
+   "coverage": 0.7762700379807778,
+   "coverage_ci": [
+    0.7472515371108585,
+    0.8045108089855835
+   ],
+   "selective_risk": 0.008568015803739606,
+   "selective_risk_ci": [
+    0.0022462141348287123,
+    0.016712089228627037
+   ],
+   "wrong_of_all": 0.006651093953388848,
+   "wrong_of_all_ci": [
+    0.0017740516181139932,
+    0.01299650961260514
+   ],
+   "runs_with_wrong": 17,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.09165808444902163,
+   "coverage_minus_ref": -0.2013694477630571,
+   "coverage_minus_ref_ci": [
+    -0.2308814460051518,
+    -0.17261693906093106
+   ]
+  },
+  "CONF_82_W|shared|0.01": {
+   "coverage": 0.7669264100140868,
+   "coverage_ci": [
+    0.756658845912768,
+    0.7777561841266043
+   ],
+   "selective_risk": 0.006510113926993723,
+   "selective_risk_ci": [
+    0.003709573980410404,
+    0.010008831074520838
+   ],
+   "wrong_of_all": 0.0049927783028120044,
+   "wrong_of_all_ci": [
+    0.002850255612599343,
+    0.007653647957339463
+   ],
+   "runs_with_wrong": 62,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.21139066707084397,
+   "coverage_minus_ref_ci": [
+    -0.22078057595698272,
+    -0.20170175322482045
+   ]
+  },
+  "CONF_82_W|shared|0.001": {
+   "coverage": 0.31472334658797096,
+   "coverage_ci": [
+    0.28498446655956416,
+    0.34566833380681333
+   ],
+   "selective_risk": 0.004589235127478754,
+   "selective_risk_ci": [
+    0.0012378480936062982,
+    0.008920626193966856
+   ],
+   "wrong_of_all": 0.001444339437599187,
+   "wrong_of_all_ci": [
+    0.00039156796761887907,
+    0.0028014842583565305
+   ],
+   "runs_with_wrong": 8,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.6629161391558639,
+   "coverage_minus_ref_ci": [
+    -0.6934454381045847,
+    -0.6321599002117639
+   ]
+  },
+  "CONF_82_W|own|0.01": {
+   "coverage": 0.7706709937411957,
+   "coverage_ci": [
+    0.7612354258598538,
+    0.780478207026124
+   ],
+   "selective_risk": 0.0062008329477093935,
+   "selective_risk_ci": [
+    0.0032643706368870305,
+    0.009851244502430833
+   ],
+   "wrong_of_all": 0.004778802089834347,
+   "wrong_of_all_ci": [
+    0.002519300754713053,
+    0.00754867942254806
+   ],
+   "runs_with_wrong": 45,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.05077239958805355,
+   "coverage_minus_ref": -0.20764608334373502,
+   "coverage_minus_ref_ci": [
+    -0.21853692350672058,
+    -0.19641891541553622
+   ]
+  },
+  "CONF_82_W|own|0.001": {
+   "coverage": 0.45075872398851663,
+   "coverage_ci": [
+    0.4203223379967013,
+    0.4812038331342725
+   ],
+   "selective_risk": 0.0036393844693223625,
+   "selective_risk_ci": [
+    0.001086439250781192,
+    0.00681435806916075
+   ],
+   "wrong_of_all": 0.0016404842994953727,
+   "wrong_of_all_ci": [
+    0.0004958111086251675,
+    0.0030881846450452033
+   ],
+   "runs_with_wrong": 13,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.02760041194644696,
+   "coverage_minus_ref": -0.5268807617553182,
+   "coverage_minus_ref_ci": [
+    -0.5575213627913801,
+    -0.49689512268699476
+   ]
+  },
+  "CONF_82_WM|shared|0.01": {
+   "coverage": 0.9662274210516931,
+   "coverage_ci": [
+    0.9561649808545386,
+    0.9753763794043806
+   ],
+   "selective_risk": 0.0006828206027275915,
+   "selective_risk_ci": [
+    0.0,
+    0.002067353829861324
+   ],
+   "wrong_of_all": 0.0006597599900144434,
+   "wrong_of_all_ci": [
+    0.0,
+    0.001991823654389785
+   ],
+   "runs_with_wrong": 1,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.012089656033237639,
+   "coverage_minus_ref_ci": [
+    -0.01948426089904038,
+    -0.005535641960044396
+   ]
+  },
+  "CONF_82_WM|shared|0.001": {
+   "coverage": 0.9662274210516931,
+   "coverage_ci": [
+    0.9561649808545386,
+    0.9753763794043806
+   ],
+   "selective_risk": 0.0006828206027275915,
+   "selective_risk_ci": [
+    0.0,
+    0.002067353829861324
+   ],
+   "wrong_of_all": 0.0006597599900144434,
+   "wrong_of_all_ci": [
+    0.0,
+    0.001991823654389785
+   ],
+   "runs_with_wrong": 1,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.011412064692141732,
+   "coverage_minus_ref_ci": [
+    -0.01897124395627197,
+    -0.004640533682414138
+   ]
+  },
+  "CONF_82_WM|own|0.01": {
+   "coverage": 0.9849681710383196,
+   "coverage_ci": [
+    0.9770777878687308,
+    0.992272418443867
+   ],
+   "selective_risk": 0.0006698287410840364,
+   "selective_risk_ci": [
+    0.0,
+    0.002022527495104635
+   ],
+   "wrong_of_all": 0.0006597599900144434,
+   "wrong_of_all_ci": [
+    0.0,
+    0.001991823654389785
+   ],
+   "runs_with_wrong": 1,
+   "probe_runs_diagnosed": 3,
+   "probe_runs": 21,
+   "probe_window_share": 0.0368692070030896,
+   "coverage_minus_ref": 0.006651093953388809,
+   "coverage_minus_ref_ci": [
+    -0.0028934981659686247,
+    0.015437152307156709
+   ]
+  },
+  "CONF_82_WM|own|0.001": {
+   "coverage": 0.9849681710383196,
+   "coverage_ci": [
+    0.9770777878687308,
+    0.992272418443867
+   ],
+   "selective_risk": 0.0006698287410840364,
+   "selective_risk_ci": [
+    0.0,
+    0.002022527495104635
+   ],
+   "wrong_of_all": 0.0006597599900144434,
+   "wrong_of_all_ci": [
+    0.0,
+    0.001991823654389785
+   ],
+   "runs_with_wrong": 1,
+   "probe_runs_diagnosed": 3,
+   "probe_runs": 21,
+   "probe_window_share": 0.0368692070030896,
+   "coverage_minus_ref": 0.007328685294484716,
+   "coverage_minus_ref_ci": [
+    -0.002267935481859895,
+    0.016175412395385544
+   ]
+  },
+  "CONFX_6_W|shared|0.01": {
+   "coverage": 0.5203544872594996,
+   "coverage_ci": [
+    0.4957954146109034,
+    0.5452787478807851
+   ],
+   "selective_risk": 0.010897128366801453,
+   "selective_risk_ci": [
+    0.0042928289762174925,
+    0.020212245981812954
+   ],
+   "wrong_of_all": 0.005670369643907919,
+   "wrong_of_all_ci": [
+    0.002232499603122508,
+    0.010597039194460419
+   ],
+   "runs_with_wrong": 48,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.45796258982543114,
+   "coverage_minus_ref_ci": [
+    -0.48188185519611637,
+    -0.4329234840469085
+   ]
+  },
+  "CONFX_6_W|shared|0.001": {
+   "coverage": 0.0,
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "selective_risk": 0.0,
+   "selective_risk_ci": [
+    0.0,
+    0.0
+   ],
+   "wrong_of_all": 0.0,
+   "wrong_of_all_ci": [
+    0.0,
+    0.0
+   ],
+   "runs_with_wrong": 0,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.9776394857438349,
+   "coverage_minus_ref_ci": [
+    -0.9836414122019911,
+    -0.9705251799985143
+   ]
+  },
+  "CONFX_6_W|own|0.01": {
+   "coverage": 0.5240634082844458,
+   "coverage_ci": [
+    0.4996646157099099,
+    0.5491041970139041
+   ],
+   "selective_risk": 0.011942837699897924,
+   "selective_risk_ci": [
+    0.005215786470202964,
+    0.021001224049943312
+   ],
+   "wrong_of_all": 0.006258804229596476,
+   "wrong_of_all_ci": [
+    0.0027143020102719222,
+    0.011014343139680392
+   ],
+   "runs_with_wrong": 50,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.04974253347064882,
+   "coverage_minus_ref": -0.454253668800485,
+   "coverage_minus_ref_ci": [
+    -0.4787042770319044,
+    -0.4289005412069945
+   ]
+  },
+  "CONFX_6_W|own|0.001": {
+   "coverage": 0.0,
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "selective_risk": 0.0,
+   "selective_risk_ci": [
+    0.0,
+    0.0
+   ],
+   "wrong_of_all": 0.0,
+   "wrong_of_all_ci": [
+    0.0,
+    0.0
+   ],
+   "runs_with_wrong": 0,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.9776394857438349,
+   "coverage_minus_ref_ci": [
+    -0.9836414122019911,
+    -0.9705251799985143
+   ]
+  },
+  "CONFX_6_WM|shared|0.01": {
+   "coverage": 0.9486100461831993,
+   "coverage_ci": [
+    0.9375692372596784,
+    0.9598612462254313
+   ],
+   "selective_risk": 0.01026335081486494,
+   "selective_risk_ci": [
+    0.00342168998806799,
+    0.01782192596862182
+   ],
+   "wrong_of_all": 0.009735917690483408,
+   "wrong_of_all_ci": [
+    0.0032310552898584194,
+    0.016913093394507073
+   ],
+   "runs_with_wrong": 27,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.029707030901731435,
+   "coverage_minus_ref_ci": [
+    -0.039489497480878974,
+    -0.020616659456927932
+   ]
+  },
+  "CONFX_6_WM|shared|0.001": {
+   "coverage": 0.0,
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "selective_risk": 0.0,
+   "selective_risk_ci": [
+    0.0,
+    0.0
+   ],
+   "wrong_of_all": 0.0,
+   "wrong_of_all_ci": [
+    0.0,
+    0.0
+   ],
+   "runs_with_wrong": 0,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.9776394857438349,
+   "coverage_minus_ref_ci": [
+    -0.9836414122019911,
+    -0.9705251799985143
+   ]
+  },
+  "CONFX_6_WM|own|0.01": {
+   "coverage": 0.9686168220966103,
+   "coverage_ci": [
+    0.9590704897835137,
+    0.9777352358871709
+   ],
+   "selective_risk": 0.011818633677583255,
+   "selective_risk_ci": [
+    0.004456131625045515,
+    0.01989174926075693
+   ],
+   "wrong_of_all": 0.011447727394304667,
+   "wrong_of_all_ci": [
+    0.004313803605531515,
+    0.019256577675398005
+   ],
+   "runs_with_wrong": 28,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.0850669412976313,
+   "coverage_minus_ref": -0.0097002549883205,
+   "coverage_minus_ref_ci": [
+    -0.02053384063360851,
+    0.0009651205281225167
+   ]
+  },
+  "CONFX_6_WM|own|0.001": {
+   "coverage": 0.0,
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "selective_risk": 0.0,
+   "selective_risk_ci": [
+    0.0,
+    0.0
+   ],
+   "wrong_of_all": 0.0,
+   "wrong_of_all_ci": [
+    0.0,
+    0.0
+   ],
+   "runs_with_wrong": 0,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.9776394857438349,
+   "coverage_minus_ref_ci": [
+    -0.9836414122019911,
+    -0.9705251799985143
+   ]
+  },
+  "CONFX_82_W|shared|0.01": {
+   "coverage": 0.7653037570656729,
+   "coverage_ci": [
+    0.7552478114693454,
+    0.7756560598986592
+   ],
+   "selective_risk": 0.006593816258533516,
+   "selective_risk_ci": [
+    0.003529589929161818,
+    0.010139465442470878
+   ],
+   "wrong_of_all": 0.005046272356056419,
+   "wrong_of_all_ci": [
+    0.0026934674311510642,
+    0.007742516505715144
+   ],
+   "runs_with_wrong": 59,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.21301332001925788,
+   "coverage_minus_ref_ci": [
+    -0.22215150671682202,
+    -0.2035515375223859
+   ]
+  },
+  "CONFX_82_W|shared|0.001": {
+   "coverage": 0.0,
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "selective_risk": 0.0,
+   "selective_risk_ci": [
+    0.0,
+    0.0
+   ],
+   "wrong_of_all": 0.0,
+   "wrong_of_all_ci": [
+    0.0,
+    0.0
+   ],
+   "runs_with_wrong": 0,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.9776394857438349,
+   "coverage_minus_ref_ci": [
+    -0.9836414122019911,
+    -0.9705251799985143
+   ]
+  },
+  "CONFX_82_W|own|0.01": {
+   "coverage": 0.7690305094417004,
+   "coverage_ci": [
+    0.7596196585879059,
+    0.7789019367545443
+   ],
+   "selective_risk": 0.006329994435169728,
+   "selective_risk_ci": [
+    0.0031418751409877195,
+    0.010013675450413257
+   ],
+   "wrong_of_all": 0.004867958845241704,
+   "wrong_of_all_ci": [
+    0.0024157549076046724,
+    0.007695257184897513
+   ],
+   "runs_with_wrong": 45,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.05180226570545829,
+   "coverage_minus_ref": -0.2092865676432304,
+   "coverage_minus_ref_ci": [
+    -0.22003111716822124,
+    -0.19830045262689855
+   ]
+  },
+  "CONFX_82_W|own|0.001": {
+   "coverage": 0.0,
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "selective_risk": 0.0,
+   "selective_risk_ci": [
+    0.0,
+    0.0
+   ],
+   "wrong_of_all": 0.0,
+   "wrong_of_all_ci": [
+    0.0,
+    0.0
+   ],
+   "runs_with_wrong": 0,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.9776394857438349,
+   "coverage_minus_ref_ci": [
+    -0.9836414122019911,
+    -0.9705251799985143
+   ]
+  },
+  "CONFX_82_WM|shared|0.01": {
+   "coverage": 0.9605213887056222,
+   "coverage_ci": [
+    0.9503806418226145,
+    0.9702015293893805
+   ],
+   "selective_risk": 0.0006868769376427126,
+   "selective_risk_ci": [
+    0.0,
+    0.002079240609324947
+   ],
+   "wrong_of_all": 0.0006597599900144434,
+   "wrong_of_all_ci": [
+    0.0,
+    0.001991823654389785
+   ],
+   "runs_with_wrong": 1,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.01779568837930856,
+   "coverage_minus_ref_ci": [
+    -0.026106882500055963,
+    -0.01051837637023642
+   ]
+  },
+  "CONFX_82_WM|shared|0.001": {
+   "coverage": 0.0,
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "selective_risk": 0.0,
+   "selective_risk_ci": [
+    0.0,
+    0.0
+   ],
+   "wrong_of_all": 0.0,
+   "wrong_of_all_ci": [
+    0.0,
+    0.0
+   ],
+   "runs_with_wrong": 0,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.9776394857438349,
+   "coverage_minus_ref_ci": [
+    -0.9836414122019911,
+    -0.9705251799985143
+   ]
+  },
+  "CONFX_82_WM|own|0.01": {
+   "coverage": 0.9786023787022343,
+   "coverage_ci": [
+    0.9699823064625616,
+    0.9865238079733962
+   ],
+   "selective_risk": 0.0006741859659991618,
+   "selective_risk_ci": [
+    0.0,
+    0.0020360658807556282
+   ],
+   "wrong_of_all": 0.0006597599900144434,
+   "wrong_of_all_ci": [
+    0.0,
+    0.001991823654389785
+   ],
+   "runs_with_wrong": 1,
+   "probe_runs_diagnosed": 3,
+   "probe_runs": 21,
+   "probe_window_share": 0.03583934088568486,
+   "coverage_minus_ref": 0.0002853016173035572,
+   "coverage_minus_ref_ci": [
+    -0.009721252835397654,
+    0.00959463437202074
+   ]
+  },
+  "CONFX_82_WM|own|0.001": {
+   "coverage": 0.0,
+   "coverage_ci": [
+    0.0,
+    0.0
+   ],
+   "selective_risk": 0.0,
+   "selective_risk_ci": [
+    0.0,
+    0.0
+   ],
+   "wrong_of_all": 0.0,
+   "wrong_of_all_ci": [
+    0.0,
+    0.0
+   ],
+   "runs_with_wrong": 0,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.9776394857438349,
+   "coverage_minus_ref_ci": [
+    -0.9836414122019911,
+    -0.9705251799985143
+   ]
+  },
+  "CNN_6_W|shared|0.01": {
+   "coverage": 0.28883222481767445,
+   "coverage_ci": [
+    0.2740665514290582,
+    0.3030316772393122
+   ],
+   "selective_risk": 0.009198666502037288,
+   "selective_risk_ci": [
+    0.0035182218783342163,
+    0.016744547595042233
+   ],
+   "wrong_of_all": 0.002656871311139245,
+   "wrong_of_all_ci": [
+    0.0010141436171431026,
+    0.004873309979890485
+   ],
+   "runs_with_wrong": 32,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.6894848522672563,
+   "coverage_minus_ref_ci": [
+    -0.7044058093701488,
+    -0.6744964596012486
+   ]
+  },
+  "CNN_6_W|shared|0.001": {
+   "coverage": 0.22096610260159413,
+   "coverage_ci": [
+    0.2132172965060744,
+    0.2288251232817189
+   ],
+   "selective_risk": 0.0023402194964493223,
+   "selective_risk_ci": [
+    7.984351168206024e-05,
+    0.005580667942581
+   ],
+   "wrong_of_all": 0.0005171091813626718,
+   "wrong_of_all_ci": [
+    1.7781507951769037e-05,
+    0.0012225245019195613
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.7566733831422408,
+   "coverage_minus_ref_ci": [
+    -0.7662484892373067,
+    -0.7474198392318846
+   ]
+  },
+  "CNN_6_W|own|0.01": {
+   "coverage": 0.2917922290971987,
+   "coverage_ci": [
+    0.27728800771981776,
+    0.3060739849010721
+   ],
+   "selective_risk": 0.011060865314104131,
+   "selective_risk_ci": [
+    0.0037069753736533348,
+    0.020309209190860857
+   ],
+   "wrong_of_all": 0.003227474545746331,
+   "wrong_of_all_ci": [
+    0.0010538419806224242,
+    0.005934003293065232
+   ],
+   "runs_with_wrong": 29,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.046343975283213185,
+   "coverage_minus_ref": -0.6865248479877321,
+   "coverage_minus_ref_ci": [
+    -0.7015030878048387,
+    -0.6712161893634355
+   ]
+  },
+  "CNN_6_W|own|0.001": {
+   "coverage": 0.22307020202920774,
+   "coverage_ci": [
+    0.2149583772223713,
+    0.2309929007728536
+   ],
+   "selective_risk": 0.004876099120703437,
+   "selective_risk_ci": [
+    7.920023699690421e-05,
+    0.012058479195899635
+   ],
+   "wrong_of_all": 0.001087712415969758,
+   "wrong_of_all_ci": [
+    1.7781507951769037e-05,
+    0.0026971374667127367
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.03202883625128733,
+   "coverage_minus_ref": -0.7545692837146272,
+   "coverage_minus_ref_ci": [
+    -0.7642636437436751,
+    -0.7452336399019974
+   ]
+  },
+  "CNN_6_WM|shared|0.01": {
+   "coverage": 0.35696581729997684,
+   "coverage_ci": [
+    0.34266910960911745,
+    0.3716233488859944
+   ],
+   "selective_risk": 0.01628452969678805,
+   "selective_risk_ci": [
+    0.006971058717155557,
+    0.027138683535330724
+   ],
+   "wrong_of_all": 0.005813020452559691,
+   "wrong_of_all_ci": [
+    0.0024687708089362174,
+    0.009751340260146617
+   ],
+   "runs_with_wrong": 14,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.621351259784954,
+   "coverage_minus_ref_ci": [
+    -0.6357581242011835,
+    -0.6061567936335743
+   ]
+  },
+  "CNN_6_WM|shared|0.001": {
+   "coverage": 0.2764216044649703,
+   "coverage_ci": [
+    0.2676131723317733,
+    0.2854088055802417
+   ],
+   "selective_risk": 0.008773061540446395,
+   "selective_risk_ci": [
+    0.0027216677750423195,
+    0.016057631651409474
+   ],
+   "wrong_of_all": 0.0024250637470801164,
+   "wrong_of_all_ci": [
+    0.0007532114948691202,
+    0.00443526119154072
+   ],
+   "runs_with_wrong": 9,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.7012178812788645,
+   "coverage_minus_ref_ci": [
+    -0.7111626911344228,
+    -0.6911874860029942
+   ]
+  },
+  "CNN_6_WM|own|0.01": {
+   "coverage": 0.34205880779586667,
+   "coverage_ci": [
+    0.33001146153645167,
+    0.35523167159952296
+   ],
+   "selective_risk": 0.019704947088568004,
+   "selective_risk_ci": [
+    0.008885914682849246,
+    0.032517103821556606
+   ],
+   "wrong_of_all": 0.0067402507087962055,
+   "wrong_of_all_ci": [
+    0.0029513736487947694,
+    0.011217902422645948
+   ],
+   "runs_with_wrong": 14,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.11369721936148301,
+   "coverage_minus_ref": -0.6362582692890641,
+   "coverage_minus_ref_ci": [
+    -0.6494682899143562,
+    -0.6214589610884482
+   ]
+  },
+  "CNN_6_WM|own|0.001": {
+   "coverage": 0.26996665537347764,
+   "coverage_ci": [
+    0.26071943145286225,
+    0.2794854104427025
+   ],
+   "selective_risk": 0.011558784676354029,
+   "selective_risk_ci": [
+    0.003437407573658534,
+    0.021148258758623736
+   ],
+   "wrong_of_all": 0.0031204864392575023,
+   "wrong_of_all_ci": [
+    0.0009374519164606457,
+    0.005737333271183842
+   ],
+   "runs_with_wrong": 8,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.07476828012358393,
+   "coverage_minus_ref": -0.7076728303703572,
+   "coverage_minus_ref_ci": [
+    -0.7186020391024004,
+    -0.6962043950219224
+   ]
+  },
+  "CNN_82_W|shared|0.01": {
+   "coverage": 0.6735614557515023,
+   "coverage_ci": [
+    0.6548494781592854,
+    0.6928493825459375
+   ],
+   "selective_risk": 0.01209826865039445,
+   "selective_risk_ci": [
+    0.0059495539755543645,
+    0.01978589552780086
+   ],
+   "wrong_of_all": 0.00814892744423245,
+   "wrong_of_all_ci": [
+    0.004057002419505642,
+    0.01326680614775365
+   ],
+   "runs_with_wrong": 22,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.3047556213334285,
+   "coverage_minus_ref_ci": [
+    -0.3237482779400964,
+    -0.2853041033897664
+   ]
+  },
+  "CNN_82_W|shared|0.001": {
+   "coverage": 0.47014140261407605,
+   "coverage_ci": [
+    0.4512623157617023,
+    0.4885225032000428
+   ],
+   "selective_risk": 0.002237730410377001,
+   "selective_risk_ci": [
+    3.761169544830787e-05,
+    0.005352310490475427
+   ],
+   "wrong_of_all": 0.001052049713806815,
+   "wrong_of_all_ci": [
+    1.781212007321496e-05,
+    0.0025222381765606385
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.5074980831297589,
+   "coverage_minus_ref_ci": [
+    -0.5271652638235488,
+    -0.4886951919062457
+   ]
+  },
+  "CNN_82_W|own|0.01": {
+   "coverage": 0.6816925518446533,
+   "coverage_ci": [
+    0.6632561025028366,
+    0.7008016172309949
+   ],
+   "selective_risk": 0.012503269683494639,
+   "selective_risk_ci": [
+    0.006280090436917465,
+    0.02016559658577597
+   ],
+   "wrong_of_all": 0.00852338581694335,
+   "wrong_of_all_ci": [
+    0.004246181656103087,
+    0.013752514200587075
+   ],
+   "runs_with_wrong": 25,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.1494335736354274,
+   "coverage_minus_ref": -0.2966245252402775,
+   "coverage_minus_ref_ci": [
+    -0.31691084952420884,
+    -0.2766297246285755
+   ]
+  },
+  "CNN_82_W|own|0.001": {
+   "coverage": 0.4728695993295412,
+   "coverage_ci": [
+    0.45384453526892493,
+    0.4914595979101732
+   ],
+   "selective_risk": 0.002337946378068555,
+   "selective_risk_ci": [
+    0.00011357381013115168,
+    0.005525332313963428
+   ],
+   "wrong_of_all": 0.0011055437670512295,
+   "wrong_of_all_ci": [
+    5.359983176699506e-05,
+    0.00261645151643966
+   ],
+   "runs_with_wrong": 5,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.1258496395468589,
+   "coverage_minus_ref": -0.5047698864142937,
+   "coverage_minus_ref_ci": [
+    -0.5256751826183005,
+    -0.4848591073964161
+   ]
+  },
+  "CNN_82_WM|shared|0.01": {
+   "coverage": 0.8339901214315009,
+   "coverage_ci": [
+    0.8162536704217871,
+    0.8530105602249528
+   ],
+   "selective_risk": 0.012935365931880867,
+   "selective_risk_ci": [
+    0.006025826828463846,
+    0.020631741799442323
+   ],
+   "wrong_of_all": 0.010787967404290224,
+   "wrong_of_all_ci": [
+    0.005011276160989377,
+    0.017165105249458593
+   ],
+   "runs_with_wrong": 20,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.1443269556534299,
+   "coverage_minus_ref_ci": [
+    -0.16234823497496387,
+    -0.12618256574136474
+   ]
+  },
+  "CNN_82_WM|shared|0.001": {
+   "coverage": 0.5872933792193434,
+   "coverage_ci": [
+    0.5666221665965616,
+    0.6083656810483066
+   ],
+   "selective_risk": 0.0023985912071897014,
+   "selective_risk_ci": [
+    0.0001212055439204629,
+    0.005758613400972307
+   ],
+   "wrong_of_all": 0.001408676735436244,
+   "wrong_of_all_ci": [
+    7.135893312984773e-05,
+    0.0033813671065840256
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.3903461065244914,
+   "coverage_minus_ref_ci": [
+    -0.4111467132622409,
+    -0.3698600011922615
+   ]
+  },
+  "CNN_82_WM|own|0.01": {
+   "coverage": 0.8459727893582497,
+   "coverage_ci": [
+    0.8279188637258,
+    0.8642126454323613
+   ],
+   "selective_risk": 0.013068313555213625,
+   "selective_risk_ci": [
+    0.006162389566074919,
+    0.020981180535221428
+   ],
+   "wrong_of_all": 0.011055437670512295,
+   "wrong_of_all_ci": [
+    0.0052728671168981766,
+    0.01781566056560649
+   ],
+   "runs_with_wrong": 21,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.16982492276004119,
+   "coverage_minus_ref": -0.13234428772668105,
+   "coverage_minus_ref_ci": [
+    -0.15295472932854107,
+    -0.11243394566556579
+   ]
+  },
+  "CNN_82_WM|own|0.001": {
+   "coverage": 0.5901463953923789,
+   "coverage_ci": [
+    0.570125492554944,
+    0.6102575496773797
+   ],
+   "selective_risk": 0.0024474256707759244,
+   "selective_risk_ci": [
+    0.00012067958815854536,
+    0.005643977108893944
+   ],
+   "wrong_of_all": 0.001444339437599187,
+   "wrong_of_all_ci": [
+    7.135893312984773e-05,
+    0.0033077534200295754
+   ],
+   "runs_with_wrong": 4,
+   "probe_runs_diagnosed": 4,
+   "probe_runs": 21,
+   "probe_window_share": 0.15190525231719876,
+   "coverage_minus_ref": -0.38749309035145596,
+   "coverage_minus_ref_ci": [
+    -0.4096197429930945,
+    -0.3655111253139787
+   ]
+  },
+  "GBM_6_W|shared|0.01": {
+   "coverage": 0.7085465665733492,
+   "coverage_ci": [
+    0.6957379143643568,
+    0.7213344841497887
+   ],
+   "selective_risk": 0.015351318703442722,
+   "selective_risk_ci": [
+    0.008009358454206732,
+    0.024285285075472094
+   ],
+   "wrong_of_all": 0.01087712415969758,
+   "wrong_of_all_ci": [
+    0.005677640354761028,
+    0.017187338855874243
+   ],
+   "runs_with_wrong": 29,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.2697705105115815,
+   "coverage_minus_ref_ci": [
+    -0.28229662716144627,
+    -0.2575726163523996
+   ]
+  },
+  "GBM_6_W|shared|0.001": {
+   "coverage": 0.535118845954958,
+   "coverage_ci": [
+    0.5210251392799558,
+    0.550323641768997
+   ],
+   "selective_risk": 0.006697767410863045,
+   "selective_risk_ci": [
+    0.0009551222978143988,
+    0.014280838565399268
+   ],
+   "wrong_of_all": 0.00358410156737576,
+   "wrong_of_all_ci": [
+    0.0005043358442133208,
+    0.007683019643421604
+   ],
+   "runs_with_wrong": 13,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.4425206397888769,
+   "coverage_minus_ref_ci": [
+    -0.4577299594827068,
+    -0.42724209520154544
+   ]
+  },
+  "GBM_6_WM|shared|0.01": {
+   "coverage": 0.9724862252812896,
+   "coverage_ci": [
+    0.9630940324479483,
+    0.9805526698791518
+   ],
+   "selective_risk": 0.011844952143459606,
+   "selective_risk_ci": [
+    0.004188928489647358,
+    0.020525833961093937
+   ],
+   "wrong_of_all": 0.011519052798630552,
+   "wrong_of_all_ci": [
+    0.0040722644263478415,
+    0.019902216688959983
+   ],
+   "runs_with_wrong": 30,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.005830851803641179,
+   "coverage_minus_ref_ci": [
+    -0.01209028625884934,
+    -0.0005720319853908608
+   ]
+  },
+  "GBM_6_WM|shared|0.001": {
+   "coverage": 0.9146948164262406,
+   "coverage_ci": [
+    0.8979350957902582,
+    0.929544115600815
+   ],
+   "selective_risk": 0.004249761194611771,
+   "selective_risk_ci": [
+    0.0004635876390505427,
+    0.009500329475249307
+   ],
+   "wrong_of_all": 0.0038872345357607745,
+   "wrong_of_all_ci": [
+    0.0004287086209768258,
+    0.008693904785531078
+   ],
+   "runs_with_wrong": 11,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.06294466931759424,
+   "coverage_minus_ref_ci": [
+    -0.07831432712301223,
+    -0.04937089128861495
+   ]
+  },
+  "GBM_82_W|shared|0.01": {
+   "coverage": 0.7977568160339509,
+   "coverage_ci": [
+    0.7887442188848983,
+    0.8062201174675578
+   ],
+   "selective_risk": 0.010728894253336016,
+   "selective_risk_ci": [
+    0.006525851603625593,
+    0.015788511790429616
+   ],
+   "wrong_of_all": 0.008559048519106292,
+   "wrong_of_all_ci": [
+    0.005209560083115335,
+    0.012568943874875737
+   ],
+   "runs_with_wrong": 35,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.1805602610509799,
+   "coverage_minus_ref_ci": [
+    -0.1870748094428655,
+    -0.1735250052763469
+   ]
+  },
+  "GBM_82_W|shared|0.001": {
+   "coverage": 0.7329755175549652,
+   "coverage_ci": [
+    0.7219219370833513,
+    0.744758685126851
+   ],
+   "selective_risk": 0.0016299323699703206,
+   "selective_risk_ci": [
+    0.0002634828005737244,
+    0.0033222170233092535
+   ],
+   "wrong_of_all": 0.0011947005224585867,
+   "wrong_of_all_ci": [
+    0.00019456218434937876,
+    0.0024570568349730824
+   ],
+   "runs_with_wrong": 7,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.2446639681888697,
+   "coverage_minus_ref_ci": [
+    -0.25437962713550216,
+    -0.2343005176999243
+   ]
+  },
+  "GBM_82_WM|shared|0.01": {
+   "coverage": 0.9783170770849308,
+   "coverage_ci": [
+    0.9712916406226072,
+    0.9843387015079412
+   ],
+   "selective_risk": 0.0016586166043926001,
+   "selective_risk_ci": [
+    0.0,
+    0.0049365590899872296
+   ],
+   "wrong_of_all": 0.0016226529484139013,
+   "wrong_of_all_ci": [
+    0.0,
+    0.004819274238384711
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": 0.0,
+   "coverage_minus_ref_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "GBM_82_WM|shared|0.001": {
+   "coverage": 0.9776394857438349,
+   "coverage_ci": [
+    0.9705251799985143,
+    0.9836414122019911
+   ],
+   "selective_risk": 0.0016597661736005983,
+   "selective_risk_ci": [
+    0.0,
+    0.004936620506131104
+   ],
+   "wrong_of_all": 0.0016226529484139013,
+   "wrong_of_all_ci": [
+    0.0,
+    0.004819274238384711
+   ],
+   "runs_with_wrong": 3,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": 0.0,
+   "coverage_minus_ref_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "GV_6_W|shared|0.01": {
+   "coverage": 0.5500080241079867,
+   "coverage_ci": [
+    0.5324400122471021,
+    0.5673318632325457
+   ],
+   "selective_risk": 0.018090452261306532,
+   "selective_risk_ci": [
+    0.012596223704679874,
+    0.024222995124775215
+   ],
+   "wrong_of_all": 0.009949893903461066,
+   "wrong_of_all_ci": [
+    0.00699860154197309,
+    0.01325424226975461
+   ],
+   "runs_with_wrong": 131,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.4283090529769441,
+   "coverage_minus_ref_ci": [
+    -0.44648223462649084,
+    -0.41022857010533675
+   ]
+  },
+  "GV_6_W|shared|0.001": {
+   "coverage": 0.5286282341613024,
+   "coverage_ci": [
+    0.5095536727891166,
+    0.5462760114638616
+   ],
+   "selective_risk": 0.016191054442420562,
+   "selective_risk_ci": [
+    0.011260928369301359,
+    0.02206256608840511
+   ],
+   "wrong_of_all": 0.008559048519106292,
+   "wrong_of_all_ci": [
+    0.00596526863773091,
+    0.011641608208318072
+   ],
+   "runs_with_wrong": 115,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.4490112515825324,
+   "coverage_minus_ref_ci": [
+    -0.4685000132430204,
+    -0.43120185959610763
+   ]
+  },
+  "GV_6_WM|shared|0.01": {
+   "coverage": 0.9551898147322623,
+   "coverage_ci": [
+    0.9443938089203547,
+    0.9657120166550948
+   ],
+   "selective_risk": 0.013720878136200716,
+   "selective_risk_ci": [
+    0.0072871689796204005,
+    0.021508834329213175
+   ],
+   "wrong_of_all": 0.013106043044881511,
+   "wrong_of_all_ci": [
+    0.00698595709871211,
+    0.020532187230819933
+   ],
+   "runs_with_wrong": 131,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.023127262352668487,
+   "coverage_minus_ref_ci": [
+    -0.032809220436143295,
+    -0.01451719749925363
+   ]
+  },
+  "GV_6_WM|shared|0.001": {
+   "coverage": 0.9187425331217346,
+   "coverage_ci": [
+    0.9018244974000437,
+    0.9350076648946375
+   ],
+   "selective_risk": 0.0014944491887275832,
+   "selective_risk_ci": [
+    0.0007751746452834296,
+    0.0027039747481353107
+   ],
+   "wrong_of_all": 0.001373014033273301,
+   "wrong_of_all_ci": [
+    0.0007148339664304228,
+    0.002461864388760647
+   ],
+   "runs_with_wrong": 45,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.05889695262210026,
+   "coverage_minus_ref_ci": [
+    -0.07440141939451331,
+    -0.043740636430788106
+   ]
+  },
+  "GV_82_W|shared|0.01": {
+   "coverage": 0.6139155863839804,
+   "coverage_ci": [
+    0.5965365073260049,
+    0.629733444795284
+   ],
+   "selective_risk": 0.012344244677452147,
+   "selective_risk_ci": [
+    0.008171677841261792,
+    0.01697469421214121
+   ],
+   "wrong_of_all": 0.007578324209625363,
+   "wrong_of_all_ci": [
+    0.005011873163545876,
+    0.010383702002346114
+   ],
+   "runs_with_wrong": 88,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.3644014907009504,
+   "coverage_minus_ref_ci": [
+    -0.382300624765846,
+    -0.3481734030600749
+   ]
+  },
+  "GV_82_W|shared|0.001": {
+   "coverage": 0.5769333642410085,
+   "coverage_ci": [
+    0.5581171447264135,
+    0.5939077540194111
+   ],
+   "selective_risk": 0.008870344614433628,
+   "selective_risk_ci": [
+    0.005253015576639164,
+    0.012986099431150738
+   ],
+   "wrong_of_all": 0.005117597760382304,
+   "wrong_of_all_ci": [
+    0.003028090575469457,
+    0.007415701332205384
+   ],
+   "runs_with_wrong": 54,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.40070612150282636,
+   "coverage_minus_ref_ci": [
+    -0.4196306743061352,
+    -0.38382168437462477
+   ]
+  },
+  "GV_82_WM|shared|0.01": {
+   "coverage": 0.9635527183894723,
+   "coverage_ci": [
+    0.9544712365262116,
+    0.972632515032101
+   ],
+   "selective_risk": 0.010326257934378297,
+   "selective_risk_ci": [
+    0.005922428979403797,
+    0.015712022174677678
+   ],
+   "wrong_of_all": 0.009949893903461066,
+   "wrong_of_all_ci": [
+    0.005726332210879748,
+    0.015144859095336883
+   ],
+   "runs_with_wrong": 217,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.014764358695458446,
+   "coverage_minus_ref_ci": [
+    -0.02198859466306128,
+    -0.008467816239914426
+   ]
+  },
+  "GV_82_WM|shared|0.001": {
+   "coverage": 0.9165314455876322,
+   "coverage_ci": [
+    0.9010093484719942,
+    0.933118808995174
+   ],
+   "selective_risk": 0.0024319066147859923,
+   "selective_risk_ci": [
+    0.0005228775898384097,
+    0.006026552550985543
+   ],
+   "wrong_of_all": 0.0022289188851839304,
+   "wrong_of_all_ci": [
+    0.00047965805715966106,
+    0.005546745183613217
+   ],
+   "runs_with_wrong": 33,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.061108040156202637,
+   "coverage_minus_ref_ci": [
+    -0.07621415276165147,
+    -0.04648357930093046
+   ]
+  },
+  "T|shared|0.01": {
+   "coverage": 0.9573652395642018,
+   "coverage_ci": [
+    0.947081173490683,
+    0.9678483386070746
+   ],
+   "selective_risk": 0.010281244179549264,
+   "selective_risk_ci": [
+    0.005047843280614632,
+    0.017176904912703343
+   ],
+   "wrong_of_all": 0.009842905796972237,
+   "wrong_of_all_ci": [
+    0.0048577624907702845,
+    0.01643036795137797
+   ],
+   "runs_with_wrong": 91,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.020951837520728933,
+   "coverage_minus_ref_ci": [
+    -0.02956517483481838,
+    -0.012914210299267852
+   ]
+  },
+  "T|shared|0.001": {
+   "coverage": 0.9214350671350369,
+   "coverage_ci": [
+    0.9046935031381467,
+    0.9372936289521738
+   ],
+   "selective_risk": 0.0013739719400096759,
+   "selective_risk_ci": [
+    0.0004975183461146969,
+    0.0025521698313759633
+   ],
+   "wrong_of_all": 0.0012660259267844726,
+   "wrong_of_all_ci": [
+    0.0004605063317007765,
+    0.002348652069317099
+   ],
+   "runs_with_wrong": 26,
+   "probe_runs_diagnosed": 0,
+   "probe_runs": 21,
+   "probe_window_share": 0.0,
+   "coverage_minus_ref": -0.05620441860879799,
+   "coverage_minus_ref_ci": [
+    -0.07228392316601524,
+    -0.042108587181869064
+   ]
+  }
+ },
+ "loso": {
+  "MSP_6_W|shared": {
+   "wrong_share": 0.4059128760186159,
+   "ci": [
+    0.3907201173135083,
+    0.4196484749385325
+   ],
+   "in_family": 0.3982453950535832,
+   "in_family_ci": [
+    0.38324810765377804,
+    0.41212073958862055
+   ],
+   "out_of_family": 0.00766748096503272,
+   "out_of_family_ci": [
+    0.006515071230388732,
+    0.009051066905548728
+   ],
+   "per_scenario": {
+    "FLB": 0.28035714285714286,
+    "LLB": 0.0014939562678256146,
+    "LOCA": 0.9097494126859828,
+    "LOCAC": 0.7719478737997256,
+    "LR": 0.0,
+    "RI": 0.0408483896307934,
+    "RW": 0.8633671742808798,
+    "SGATR": 0.8070058381984988,
+    "SGBTR": 0.7760749888409463,
+    "SLBIC": 0.1382134630151011,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.7332503784813075,
+   "minus_ref": -0.1126584761327366,
+   "minus_ref_ci": [
+    -0.1269513208516838,
+    -0.09868215802757101
+   ]
+  },
+  "MSP_6_W|own": {
+   "wrong_share": 0.5566591180613755,
+   "ci": [
+    0.5493918664265395,
+    0.5633312791689843
+   ],
+   "in_family": 0.5138282127636811,
+   "in_family_ci": [
+    0.5066449130194399,
+    0.5213716395412614
+   ],
+   "out_of_family": 0.042830905297694406,
+   "out_of_family_ci": [
+    0.0375207758749008,
+    0.04880090570283384
+   ],
+   "per_scenario": {
+    "FLB": 0.45,
+    "LLB": 0.0014939562678256146,
+    "LOCA": 0.9610415035238841,
+    "LOCAC": 0.9710219478737997,
+    "LR": 0.18815040932426808,
+    "RI": 0.7439120188531029,
+    "RW": 0.9665820642978004,
+    "SGATR": 1.0,
+    "SGBTR": 0.9787234042553191,
+    "SLBIC": 0.30381366777578706,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "SGATR",
+   "test_coverage_mean": 0.746570909287615,
+   "minus_ref": 0.03808776591002294,
+   "minus_ref_ci": [
+    0.018850325135622178,
+    0.057010962069505886
+   ]
+  },
+  "MSP_6_WM|shared": {
+   "wrong_share": 0.5266667855423406,
+   "ci": [
+    0.5086985801534647,
+    0.5433193173356631
+   ],
+   "in_family": 0.39278900162265296,
+   "in_family_ci": [
+    0.37706262089294695,
+    0.4076713953352082
+   ],
+   "out_of_family": 0.1338777839196876,
+   "out_of_family_ci": [
+    0.1187627851400204,
+    0.14874785435044446
+   ],
+   "per_scenario": {
+    "FLB": 0.42,
+    "LLB": 0.0531033546108923,
+    "LOCA": 0.9142521534847299,
+    "LOCAC": 0.649519890260631,
+    "LR": 0.0360760371860691,
+    "RI": 0.06284367635506677,
+    "RW": 0.8109137055837563,
+    "SGATR": 0.8070058381984988,
+    "SGBTR": 0.7705698556762387,
+    "SLBIC": 0.25031993857179424,
+    "SLBOC": 0.9905418403334402
+   },
+   "worst": "SLBOC",
+   "test_coverage_mean": 0.9562483080447048,
+   "minus_ref": 0.00809543339098806,
+   "minus_ref_ci": [
+    -0.004250613556033875,
+    0.019714233076558587
+   ]
+  },
+  "MSP_6_WM|own": {
+   "wrong_share": 0.8197250405663237,
+   "ci": [
+    0.806539543258873,
+    0.8335237566257914
+   ],
+   "in_family": 0.5131506214225852,
+   "in_family_ci": [
+    0.4993983838626332,
+    0.5264575743390667
+   ],
+   "out_of_family": 0.3065744191437385,
+   "out_of_family_ci": [
+    0.29215724646362745,
+    0.3210469551809531
+   ],
+   "per_scenario": {
+    "FLB": 0.8817857142857143,
+    "LLB": 0.0938476164606818,
+    "LOCA": 0.9628034455755677,
+    "LOCAC": 0.8324759945130316,
+    "LR": 1.0,
+    "RI": 1.0,
+    "RW": 0.9107445008460237,
+    "SGATR": 1.0,
+    "SGBTR": 0.9183157268263651,
+    "SLBIC": 0.7130790888149475,
+    "SLBOC": 0.9905418403334402
+   },
+   "worst": "LR",
+   "test_coverage_mean": 0.9779849793987428,
+   "minus_ref": 0.30115368841497114,
+   "minus_ref_ci": [
+    0.28211426822169766,
+    0.32099699048344815
+   ]
+  },
+  "MSP_82_W|shared": {
+   "wrong_share": 0.40757119166919276,
+   "ci": [
+    0.39341863146703404,
+    0.42151771525080634
+   ],
+   "in_family": 0.4068044435726895,
+   "in_family_ci": [
+    0.3923979781477502,
+    0.4208556910271127
+   ],
+   "out_of_family": 0.0007667480965032721,
+   "out_of_family_ci": [
+    0.0,
+    0.0023001859133614418
+   ],
+   "per_scenario": {
+    "FLB": 0.21857142857142858,
+    "LLB": 0.0,
+    "LOCA": 0.9428347689898199,
+    "LOCAC": 0.7962962962962963,
+    "LR": 0.0,
+    "RI": 0.010997643362136685,
+    "RW": 0.8024534686971235,
+    "SGATR": 0.8068390325271059,
+    "SGBTR": 0.7725040916530278,
+    "SLBIC": 0.21269516252879447,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.8179962329065273,
+   "minus_ref": -0.11100016048215977,
+   "minus_ref_ci": [
+    -0.12495343219413692,
+    -0.0971059896823707
+   ]
+  },
+  "MSP_82_W|own": {
+   "wrong_share": 0.5561598402310943,
+   "ci": [
+    0.546581116489367,
+    0.5661729758069671
+   ],
+   "in_family": 0.5348692070398174,
+   "in_family_ci": [
+    0.5255332438067708,
+    0.5442769515350262
+   ],
+   "out_of_family": 0.021290633191276904,
+   "out_of_family_ci": [
+    0.017507732201399617,
+    0.02533297472029947
+   ],
+   "per_scenario": {
+    "FLB": 0.36714285714285716,
+    "LLB": 0.0,
+    "LOCA": 1.0,
+    "LOCAC": 1.0,
+    "LR": 0.14818926044123767,
+    "RI": 0.5243519245875884,
+    "RW": 0.9005922165820643,
+    "SGATR": 0.9998331943286072,
+    "SGBTR": 0.9958339532807617,
+    "SLBIC": 0.5126695674430509,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.8376270468903816,
+   "minus_ref": 0.0375884880797418,
+   "minus_ref_ci": [
+    0.01846727255518878,
+    0.05681147739661253
+   ]
+  },
+  "MSP_82_WM|shared": {
+   "wrong_share": 0.5185713521513525,
+   "ci": [
+    0.499446612353704,
+    0.5378717337679962
+   ],
+   "in_family": 0.43824111552932365,
+   "in_family_ci": [
+    0.42494352392262097,
+    0.4508286533565436
+   ],
+   "out_of_family": 0.08033023662202884,
+   "out_of_family_ci": [
+    0.06689349678869246,
+    0.09518770134694135
+   ],
+   "per_scenario": {
+    "FLB": 0.2075,
+    "LLB": 0.08338992258590248,
+    "LOCA": 0.9428347689898199,
+    "LOCAC": 0.5620713305898491,
+    "LR": 0.0360760371860691,
+    "RI": 0.06284367635506677,
+    "RW": 0.8963620981387479,
+    "SGATR": 0.8070058381984988,
+    "SGBTR": 0.7768189257550959,
+    "SLBIC": 0.26004607115433837,
+    "SLBOC": 0.9905418403334402
+   },
+   "worst": "SLBOC",
+   "test_coverage_mean": 0.9727556261788316,
+   "minus_ref": 0.0,
+   "minus_ref_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "MSP_82_WM|own": {
+   "wrong_share": 0.8147144309124302,
+   "ci": [
+    0.8024870710681276,
+    0.8273452839696801
+   ],
+   "in_family": 0.5752928799415131,
+   "in_family_ci": [
+    0.5618807367670571,
+    0.588698753179225
+   ],
+   "out_of_family": 0.23942155097091708,
+   "out_of_family_ci": [
+    0.22160917157513466,
+    0.2576735436247311
+   ],
+   "per_scenario": {
+    "FLB": 0.2864285714285714,
+    "LLB": 0.9985060437321743,
+    "LOCA": 1.0,
+    "LOCAC": 0.7021604938271605,
+    "LR": 0.09421395865131123,
+    "RI": 1.0,
+    "RW": 1.0,
+    "SGATR": 1.0,
+    "SGBTR": 1.0,
+    "SLBIC": 0.9851548502687484,
+    "SLBOC": 0.9905418403334402
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.9981976611303758,
+   "minus_ref": 0.2961430787610777,
+   "minus_ref_ci": [
+    0.2796385302533893,
+    0.3137868021336466
+   ]
+  },
+  "ENERGY_6_W|shared": {
+   "wrong_share": 0.41395481535635953,
+   "ci": [
+    0.3988054420864514,
+    0.42786888436929427
+   ],
+   "in_family": 0.4050034771134609,
+   "in_family_ci": [
+    0.3897907461789981,
+    0.4189158912963329
+   ],
+   "out_of_family": 0.008951338242898664,
+   "out_of_family_ci": [
+    0.00788176812830709,
+    0.010150764500095272
+   ],
+   "per_scenario": {
+    "FLB": 0.2957142857142857,
+    "LLB": 0.0014939562678256146,
+    "LOCA": 0.9097494126859828,
+    "LOCAC": 0.7824074074074074,
+    "LR": 0.0,
+    "RI": 0.045168892380204245,
+    "RW": 0.8650592216582065,
+    "SGATR": 0.8070058381984988,
+    "SGBTR": 0.7765213509894361,
+    "SLBIC": 0.22242129511133862,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.7431949019746437,
+   "minus_ref": -0.104616536794993,
+   "minus_ref_ci": [
+    -0.11855038639521397,
+    -0.09099756523503703
+   ]
+  },
+  "ENERGY_6_W|own": {
+   "wrong_share": 0.5951748363973538,
+   "ci": [
+    0.5877028079356255,
+    0.6026627855094295
+   ],
+   "in_family": 0.5327651076122037,
+   "in_family_ci": [
+    0.5247751970404249,
+    0.5410018697191828
+   ],
+   "out_of_family": 0.062409728785150054,
+   "out_of_family_ci": [
+    0.05250354010691758,
+    0.07220061122925697
+   ],
+   "per_scenario": {
+    "FLB": 0.48428571428571426,
+    "LLB": 0.0014939562678256146,
+    "LOCA": 0.9575176194205168,
+    "LOCAC": 0.9807956104252401,
+    "LR": 0.19980574441515195,
+    "RI": 0.776904948939513,
+    "RW": 0.9682741116751269,
+    "SGATR": 1.0,
+    "SGBTR": 0.981550364529088,
+    "SLBIC": 0.77322754031226,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "SGATR",
+   "test_coverage_mean": 0.7561390524472422,
+   "minus_ref": 0.07660348424600127,
+   "minus_ref_ci": [
+    0.055906134409642136,
+    0.09694936123554806
+   ]
+  },
+  "ENERGY_6_WM|shared": {
+   "wrong_share": 0.5201226796954406,
+   "ci": [
+    0.5010260626486445,
+    0.5380275556215367
+   ],
+   "in_family": 0.37779283536313546,
+   "in_family_ci": [
+    0.3635704765892771,
+    0.3915931183105493
+   ],
+   "out_of_family": 0.14232984433230506,
+   "out_of_family_ci": [
+    0.12717391773626585,
+    0.15731447107609983
+   ],
+   "per_scenario": {
+    "FLB": 0.4785714285714286,
+    "LLB": 0.05011544207524107,
+    "LOCA": 0.725920125293657,
+    "LOCAC": 0.7323388203017832,
+    "LR": 0.0360760371860691,
+    "RI": 0.06284367635506677,
+    "RW": 0.8963620981387479,
+    "SGATR": 0.8070058381984988,
+    "SGBTR": 0.7707186430590686,
+    "SLBIC": 0.21115945738418224,
+    "SLBOC": 0.977717217056749
+   },
+   "worst": "SLBOC",
+   "test_coverage_mean": 0.9510708918870154,
+   "minus_ref": 0.0015513275440880436,
+   "minus_ref_ci": [
+    -0.011388843517231042,
+    0.013170663164566252
+   ]
+  },
+  "ENERGY_6_WM|own": {
+   "wrong_share": 0.7866835470123571,
+   "ci": [
+    0.770472471448202,
+    0.8026450637493582
+   ],
+   "in_family": 0.47237032149926,
+   "in_family_ci": [
+    0.4593381087451881,
+    0.4859068884027885
+   ],
+   "out_of_family": 0.31431322551309715,
+   "out_of_family_ci": [
+    0.3001832717619751,
+    0.32783925842318085
+   ],
+   "per_scenario": {
+    "FLB": 0.9403571428571429,
+    "LLB": 0.07157408664946353,
+    "LOCA": 0.7664447924823806,
+    "LOCAC": 0.9324417009602195,
+    "LR": 1.0,
+    "RI": 1.0,
+    "RW": 1.0,
+    "SGATR": 1.0,
+    "SGBTR": 0.9184645142091951,
+    "SLBIC": 0.3125159969285897,
+    "SLBOC": 0.977717217056749
+   },
+   "worst": "LR",
+   "test_coverage_mean": 0.972697859849927,
+   "minus_ref": 0.26811219486100457,
+   "minus_ref_ci": [
+    0.2500391072954697,
+    0.2859657513723947
+   ]
+  },
+  "ENERGY_82_W|shared": {
+   "wrong_share": 0.4141687915693372,
+   "ci": [
+    0.3996340231309568,
+    0.42815570453636925
+   ],
+   "in_family": 0.41340204347283394,
+   "in_family_ci": [
+    0.3986739526079363,
+    0.42745275064115285
+   ],
+   "out_of_family": 0.0007667480965032721,
+   "out_of_family_ci": [
+    0.0,
+    0.0023001859133614418
+   ],
+   "per_scenario": {
+    "FLB": 0.3296428571428571,
+    "LLB": 0.0,
+    "LOCA": 0.9428347689898199,
+    "LOCAC": 0.7962962962962963,
+    "LR": 0.0,
+    "RI": 0.01610369206598586,
+    "RW": 0.8041455160744501,
+    "SGATR": 0.8070058381984988,
+    "SGBTR": 0.7763725636066061,
+    "SLBIC": 0.21653442539032505,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.8135350912750406,
+   "minus_ref": -0.1044025605820153,
+   "minus_ref_ci": [
+    -0.1186398079171349,
+    -0.09085978626213545
+   ]
+  },
+  "ENERGY_82_W|own": {
+   "wrong_share": 0.591323264563756,
+   "ci": [
+    0.5846369571039054,
+    0.5979247430053989
+   ],
+   "in_family": 0.5689627503075908,
+   "in_family_ci": [
+    0.5632251966231104,
+    0.5747129042461686
+   ],
+   "out_of_family": 0.02236051425616519,
+   "out_of_family_ci": [
+    0.017968633365917988,
+    0.026921888926551906
+   ],
+   "per_scenario": {
+    "FLB": 0.6,
+    "LLB": 0.0,
+    "LOCA": 1.0,
+    "LOCAC": 1.0,
+    "LR": 0.14527542666851673,
+    "RI": 0.5648075412411626,
+    "RW": 0.9027072758037225,
+    "SGATR": 1.0,
+    "SGBTR": 0.9995536378515102,
+    "SLBIC": 0.8216022523675455,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.8327926985943038,
+   "minus_ref": 0.07275191241240342,
+   "minus_ref_ci": [
+    0.052541609131924474,
+    0.09306729638698256
+   ]
+  },
+  "ENERGY_82_WM|shared": {
+   "wrong_share": 0.5178402667570122,
+   "ci": [
+    0.49915242825992273,
+    0.5369676602646961
+   ],
+   "in_family": 0.43861557390203454,
+   "in_family_ci": [
+    0.4252366700115979,
+    0.4512490147611265
+   ],
+   "out_of_family": 0.07922469285497762,
+   "out_of_family_ci": [
+    0.06656988189738963,
+    0.09310576841289671
+   ],
+   "per_scenario": {
+    "FLB": 0.20285714285714285,
+    "LLB": 0.07537688442211055,
+    "LOCA": 0.9428347689898199,
+    "LOCAC": 0.5629286694101509,
+    "LR": 0.0360760371860691,
+    "RI": 0.06284367635506677,
+    "RW": 0.8963620981387479,
+    "SGATR": 0.8070058381984988,
+    "SGBTR": 0.7768189257550959,
+    "SLBIC": 0.26670079344765807,
+    "SLBOC": 0.9905418403334402
+   },
+   "worst": "SLBOC",
+   "test_coverage_mean": 0.972902144503346,
+   "minus_ref": -0.0007310853943403028,
+   "minus_ref_ci": [
+    -0.003188787590388942,
+    0.0006115114132033221
+   ]
+  },
+  "ENERGY_82_WM|own": {
+   "wrong_share": 0.8452060412617464,
+   "ci": [
+    0.8285542150652867,
+    0.8620775770055735
+   ],
+   "in_family": 0.5756673383142241,
+   "in_family_ci": [
+    0.5621377878871404,
+    0.5890861729591288
+   ],
+   "out_of_family": 0.26953870294752236,
+   "out_of_family_ci": [
+    0.2514636679185818,
+    0.2874915185050795
+   ],
+   "per_scenario": {
+    "FLB": 0.2764285714285714,
+    "LLB": 0.3421159853320657,
+    "LOCA": 1.0,
+    "LOCAC": 0.7050754458161865,
+    "LR": 1.0,
+    "RI": 1.0,
+    "RW": 1.0,
+    "SGATR": 1.0,
+    "SGBTR": 1.0,
+    "SLBIC": 0.991809572562068,
+    "SLBOC": 0.9905418403334402
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.99834417945489,
+   "minus_ref": 0.32663468911039384,
+   "minus_ref_ci": [
+    0.30607197846067713,
+    0.34720957037815287
+   ]
+  },
+  "MAHA_6_W|shared": {
+   "wrong_share": 0.055045380788502345,
+   "ci": [
+    0.04138058192191421,
+    0.06943343591141743
+   ],
+   "in_family": 0.04227813341416879,
+   "in_family_ci": [
+    0.03120127395490099,
+    0.05342829804095326
+   ],
+   "out_of_family": 0.012767247374333553,
+   "out_of_family_ci": [
+    0.004777025863466939,
+    0.022353536173719532
+   ],
+   "per_scenario": {
+    "FLB": 0.0,
+    "LLB": 0.07333967132962108,
+    "LOCA": 0.0,
+    "LOCAC": 0.0,
+    "LR": 0.024420702095185237,
+    "RI": 0.0,
+    "RW": 0.0,
+    "SGATR": 0.39549624687239365,
+    "SGBTR": 0.0,
+    "SLBIC": 0.0,
+    "SLBOC": 0.0
+   },
+   "worst": "SGATR",
+   "test_coverage_mean": 0.2041645538979166,
+   "minus_ref": -0.4635259713628502,
+   "minus_ref_ci": [
+    -0.48056971028568257,
+    -0.4462327903696537
+   ]
+  },
+  "MAHA_6_W|own": {
+   "wrong_share": 0.07975963338742177,
+   "ci": [
+    0.06434003267410804,
+    0.09666945677140648
+   ],
+   "in_family": 0.049250191687024124,
+   "in_family_ci": [
+    0.037938176387516676,
+    0.06074554415042914
+   ],
+   "out_of_family": 0.030509441700397637,
+   "out_of_family_ci": [
+    0.019022569072957095,
+    0.04352027090659368
+   ],
+   "per_scenario": {
+    "FLB": 0.0,
+    "LLB": 0.20847480646475622,
+    "LOCA": 0.0,
+    "LOCAC": 0.0,
+    "LR": 0.024420702095185237,
+    "RI": 0.0,
+    "RW": 0.0,
+    "SGATR": 0.4607172643869892,
+    "SGBTR": 0.0,
+    "SLBIC": 0.0,
+    "SLBOC": 0.0
+   },
+   "worst": "SGATR",
+   "test_coverage_mean": 0.205571589073796,
+   "minus_ref": -0.43881171876393077,
+   "minus_ref_ci": [
+    -0.46063667825355714,
+    -0.41716444221409454
+   ]
+  },
+  "MAHA_6_WM|shared": {
+   "wrong_share": 0.00962892958399458,
+   "ci": [
+    0.003193211133267272,
+    0.017744076053723065
+   ],
+   "in_family": 0.0,
+   "in_family_ci": [
+    0.0,
+    0.0
+   ],
+   "out_of_family": 0.00962892958399458,
+   "out_of_family_ci": [
+    0.003193211133267272,
+    0.017744076053723065
+   ],
+   "per_scenario": {
+    "FLB": 0.0,
+    "LLB": 0.07333967132962108,
+    "LOCA": 0.0,
+    "LOCAC": 0.0,
+    "LR": 0.0,
+    "RI": 0.0,
+    "RW": 0.0,
+    "SGATR": 0.0,
+    "SGBTR": 0.0,
+    "SLBIC": 0.0,
+    "SLBOC": 0.0
+   },
+   "worst": "LLB",
+   "test_coverage_mean": 0.13276961494243472,
+   "minus_ref": -0.508942422567358,
+   "minus_ref_ci": [
+    -0.52565295986933,
+    -0.4910448248762006
+   ]
+  },
+  "MAHA_6_WM|own": {
+   "wrong_share": 0.03225691410638184,
+   "ci": [
+    0.020963365229656868,
+    0.04484105280437918
+   ],
+   "in_family": 0.0,
+   "in_family_ci": [
+    0.0,
+    0.0
+   ],
+   "out_of_family": 0.03225691410638184,
+   "out_of_family_ci": [
+    0.020963365229656868,
+    0.04484105280437918
+   ],
+   "per_scenario": {
+    "FLB": 0.0,
+    "LLB": 0.2456878989542306,
+    "LOCA": 0.0,
+    "LOCAC": 0.0,
+    "LR": 0.0,
+    "RI": 0.0,
+    "RW": 0.0,
+    "SGATR": 0.0,
+    "SGBTR": 0.0,
+    "SLBIC": 0.0,
+    "SLBOC": 0.0
+   },
+   "worst": "LLB",
+   "test_coverage_mean": 0.13276961494243472,
+   "minus_ref": -0.4863144380449707,
+   "minus_ref_ci": [
+    -0.5069845572484836,
+    -0.4659868114020465
+   ]
+  },
+  "MAHA_82_W|shared": {
+   "wrong_share": 0.26358303168631086,
+   "ci": [
+    0.2484530019932285,
+    0.278523439292121
+   ],
+   "in_family": 0.2583227831172768,
+   "in_family_ci": [
+    0.24383989220761623,
+    0.2727431122547036
+   ],
+   "out_of_family": 0.005260248569034075,
+   "out_of_family_ci": [
+    0.000725856643129462,
+    0.011018472988954484
+   ],
+   "per_scenario": {
+    "FLB": 0.02642857142857143,
+    "LLB": 0.011136764905609126,
+    "LOCA": 0.9428347689898199,
+    "LOCAC": 0.7962962962962963,
+    "LR": 0.024559456084362427,
+    "RI": 0.0,
+    "RW": 0.0,
+    "SGATR": 0.15813177648040033,
+    "SGBTR": 0.13762832911769082,
+    "SLBIC": 0.0,
+    "SLBOC": 0.4995190766271241
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.461762862194228,
+   "minus_ref": -0.25498832046504166,
+   "minus_ref_ci": [
+    -0.2739914223646469,
+    -0.23617723248150346
+   ]
+  },
+  "MAHA_82_W|own": {
+   "wrong_share": 0.3079830958791748,
+   "ci": [
+    0.29249311189471994,
+    0.3234656698488175
+   ],
+   "in_family": 0.2908649988409622,
+   "in_family_ci": [
+    0.27786296717670256,
+    0.30366227188885264
+   ],
+   "out_of_family": 0.017118097038212585,
+   "out_of_family_ci": [
+    0.008517632318433471,
+    0.026694377281007597
+   ],
+   "per_scenario": {
+    "FLB": 0.02642857142857143,
+    "LLB": 0.011136764905609126,
+    "LOCA": 1.0,
+    "LOCAC": 0.9993141289437586,
+    "LR": 0.11488830303871236,
+    "RI": 0.0054988216810683424,
+    "RW": 0.0,
+    "SGATR": 0.18765638031693077,
+    "SGBTR": 0.16321975896443983,
+    "SLBIC": 0.0,
+    "SLBOC": 0.4995190766271241
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.4663759035580609,
+   "minus_ref": -0.21058825627217775,
+   "minus_ref_ci": [
+    -0.23370501205568792,
+    -0.18769735579414093
+   ]
+  },
+  "MAHA_82_WM|shared": {
+   "wrong_share": 0.4316791783313422,
+   "ci": [
+    0.41483462521351316,
+    0.44845158311148947
+   ],
+   "in_family": 0.3260105918225424,
+   "in_family_ci": [
+    0.312912048062808,
+    0.3387120370480031
+   ],
+   "out_of_family": 0.10566858650879977,
+   "out_of_family_ci": [
+    0.0950553829683128,
+    0.1164930626205621
+   ],
+   "per_scenario": {
+    "FLB": 0.5185714285714286,
+    "LLB": 0.030558196387342116,
+    "LOCA": 0.0,
+    "LOCAC": 0.7962962962962963,
+    "LR": 0.0360760371860691,
+    "RI": 0.06284367635506677,
+    "RW": 0.08671742808798646,
+    "SGATR": 0.8070058381984988,
+    "SGBTR": 0.7768189257550959,
+    "SLBIC": 0.26234962887125673,
+    "SLBOC": 0.9905418403334402
+   },
+   "worst": "SLBOC",
+   "test_coverage_mean": 0.9019837269635876,
+   "minus_ref": -0.08689217382001035,
+   "minus_ref_ci": [
+    -0.09937555529664244,
+    -0.07433884317434149
+   ]
+  },
+  "MAHA_82_WM|own": {
+   "wrong_share": 0.6834043615484745,
+   "ci": [
+    0.6712072645020875,
+    0.6961078550363438
+   ],
+   "in_family": 0.4128671029403898,
+   "in_family_ci": [
+    0.4025400152707233,
+    0.4231854946705211
+   ],
+   "out_of_family": 0.27053725860808475,
+   "out_of_family_ci": [
+    0.2646600419333478,
+    0.2776755755074385
+   ],
+   "per_scenario": {
+    "FLB": 0.99,
+    "LLB": 0.0476707863642537,
+    "LOCA": 0.0,
+    "LOCAC": 0.9993141289437586,
+    "LR": 0.9841820452338005,
+    "RI": 0.3774548311076198,
+    "RW": 0.12309644670050761,
+    "SGATR": 1.0,
+    "SGBTR": 1.0,
+    "SLBIC": 0.5464550806245201,
+    "SLBOC": 0.9905418403334402
+   },
+   "worst": "SGATR",
+   "test_coverage_mean": 0.9251302041581176,
+   "minus_ref": 0.16483300939712198,
+   "minus_ref_ci": [
+    0.14766220323458285,
+    0.1832550330967151
+   ]
+  },
+  "KNN_6_W|shared": {
+   "wrong_share": 0.048091153866728485,
+   "ci": [
+    0.034849217849753,
+    0.06087275643568128
+   ],
+   "in_family": 0.04065548046575489,
+   "in_family_ci": [
+    0.02890442515893006,
+    0.05223512568687879
+   ],
+   "out_of_family": 0.007435673400973591,
+   "out_of_family_ci": [
+    0.0027254704019444758,
+    0.013614052888846819
+   ],
+   "per_scenario": {
+    "FLB": 0.0,
+    "LLB": 0.056362895558875456,
+    "LOCA": 0.0,
+    "LOCAC": 0.0,
+    "LR": 0.0,
+    "RI": 0.0,
+    "RW": 0.0,
+    "SGATR": 0.20583819849874896,
+    "SGBTR": 0.15592917720577296,
+    "SLBIC": 0.0,
+    "SLBOC": 0.0
+   },
+   "worst": "SGATR",
+   "test_coverage_mean": 0.14411779107279618,
+   "minus_ref": -0.47048019828462406,
+   "minus_ref_ci": [
+    -0.48955829677376506,
+    -0.4521880478541349
+   ]
+  },
+  "KNN_6_W|own": {
+   "wrong_share": 0.09038711863197875,
+   "ci": [
+    0.0742905450540249,
+    0.10684440721278972
+   ],
+   "in_family": 0.046771633886699596,
+   "in_family_ci": [
+    0.03476405438600883,
+    0.058681138732523244
+   ],
+   "out_of_family": 0.04361548474527915,
+   "out_of_family_ci": [
+    0.03245060608617589,
+    0.05472175101946531
+   ],
+   "per_scenario": {
+    "FLB": 0.0,
+    "LLB": 0.33192991986961834,
+    "LOCA": 0.0,
+    "LOCAC": 0.0,
+    "LR": 0.0,
+    "RI": 0.0,
+    "RW": 0.0,
+    "SGATR": 0.2305254378648874,
+    "SGBTR": 0.18494271685761046,
+    "SLBIC": 0.0,
+    "SLBOC": 0.0
+   },
+   "worst": "LLB",
+   "test_coverage_mean": 0.1452976397553518,
+   "minus_ref": -0.4281842335193738,
+   "minus_ref_ci": [
+    -0.4508975290566342,
+    -0.40425499448644514
+   ]
+  },
+  "KNN_6_WM|shared": {
+   "wrong_share": 0.04600488579019632,
+   "ci": [
+    0.03306850114169352,
+    0.059729302861820516
+   ],
+   "in_family": 0.03494944811968403,
+   "in_family_ci": [
+    0.024269851324450573,
+    0.04585742372516863
+   ],
+   "out_of_family": 0.011055437670512295,
+   "out_of_family_ci": [
+    0.004643346296301194,
+    0.019118505173715522
+   ],
+   "per_scenario": {
+    "FLB": 0.0,
+    "LLB": 0.08393317941056634,
+    "LOCA": 0.0,
+    "LOCAC": 0.0,
+    "LR": 0.0,
+    "RI": 0.0,
+    "RW": 0.0,
+    "SGATR": 0.1499582985821518,
+    "SGBTR": 0.158160987948222,
+    "SLBIC": 0.0,
+    "SLBOC": 0.0
+   },
+   "worst": "SGBTR",
+   "test_coverage_mean": 0.15680539418054515,
+   "minus_ref": -0.4725664663611562,
+   "minus_ref_ci": [
+    -0.4912708451237366,
+    -0.4549055665098844
+   ]
+  },
+  "KNN_6_WM|own": {
+   "wrong_share": 0.13434139904780584,
+   "ci": [
+    0.11900552153293854,
+    0.14939923850720482
+   ],
+   "in_family": 0.04076246857224372,
+   "in_family_ci": [
+    0.029179531545259138,
+    0.05238957244114294
+   ],
+   "out_of_family": 0.09357893047556214,
+   "out_of_family_ci": [
+    0.08344428139061555,
+    0.103017355619842
+   ],
+   "per_scenario": {
+    "FLB": 0.0,
+    "LLB": 0.7124813255466522,
+    "LOCA": 0.0,
+    "LOCAC": 0.0,
+    "LR": 0.0,
+    "RI": 0.0,
+    "RW": 0.0,
+    "SGATR": 0.17364470391993328,
+    "SGBTR": 0.18553786638893022,
+    "SLBIC": 0.0,
+    "SLBOC": 0.0
+   },
+   "worst": "LLB",
+   "test_coverage_mean": 0.15793923085840025,
+   "minus_ref": -0.3842299531035467,
+   "minus_ref_ci": [
+    -0.40737821301100013,
+    -0.3618990611805553
+   ]
+  },
+  "KNN_82_W|shared": {
+   "wrong_share": 0.30767996291078975,
+   "ci": [
+    0.2947467936285826,
+    0.3203712508605777
+   ],
+   "in_family": 0.2975874181986769,
+   "in_family_ci": [
+    0.28584091442521947,
+    0.3088867311346498
+   ],
+   "out_of_family": 0.010092544712112838,
+   "out_of_family_ci": [
+    0.004594350951171164,
+    0.01723075763700611
+   ],
+   "per_scenario": {
+    "FLB": 0.02035714285714286,
+    "LLB": 0.029607496944180363,
+    "LOCA": 0.9428347689898199,
+    "LOCAC": 0.7962962962962963,
+    "LR": 0.024559456084362427,
+    "RI": 0.0,
+    "RW": 0.027495769881556685,
+    "SGATR": 0.08106755629691409,
+    "SGBTR": 0.09120666567475078,
+    "SLBIC": 0.0,
+    "SLBOC": 0.9905418403334402
+   },
+   "worst": "SLBOC",
+   "test_coverage_mean": 0.4483958596610234,
+   "minus_ref": -0.21089138924056278,
+   "minus_ref_ci": [
+    -0.22742016961131478,
+    -0.19322119113640546
+   ]
+  },
+  "KNN_82_W|own": {
+   "wrong_share": 0.34179133752964463,
+   "ci": [
+    0.3302522720891226,
+    0.35405665038998113
+   ],
+   "in_family": 0.32729444910040834,
+   "in_family_ci": [
+    0.3185486436754612,
+    0.3367990188270948
+   ],
+   "out_of_family": 0.014496888429236283,
+   "out_of_family_ci": [
+    0.0070885664127736305,
+    0.023513291549913874
+   ],
+   "per_scenario": {
+    "FLB": 0.02035714285714286,
+    "LLB": 0.029607496944180363,
+    "LOCA": 1.0,
+    "LOCAC": 0.9998285322359396,
+    "LR": 0.05883169141112807,
+    "RI": 0.0,
+    "RW": 0.027495769881556685,
+    "SGATR": 0.09591326105087573,
+    "SGBTR": 0.10578782919208451,
+    "SLBIC": 0.0,
+    "SLBOC": 0.9905418403334402
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.4535882328115511,
+   "minus_ref": -0.1767800146217079,
+   "minus_ref_ci": [
+    -0.1960354791818062,
+    -0.15636897383007742
+   ]
+  },
+  "KNN_82_WM|shared": {
+   "wrong_share": 0.475169843619051,
+   "ci": [
+    0.4572178920191812,
+    0.4934198277407776
+   ],
+   "in_family": 0.36224389722009237,
+   "in_family_ci": [
+    0.3492517458080931,
+    0.3745130303369264
+   ],
+   "out_of_family": 0.11292594639895864,
+   "out_of_family_ci": [
+    0.10082285711122858,
+    0.12534778457890278
+   ],
+   "per_scenario": {
+    "FLB": 0.5185714285714286,
+    "LLB": 0.08434062202906424,
+    "LOCA": 0.02192638997650744,
+    "LOCAC": 0.7962962962962963,
+    "LR": 0.0360760371860691,
+    "RI": 0.06284367635506677,
+    "RW": 0.8963620981387479,
+    "SGATR": 0.8070058381984988,
+    "SGBTR": 0.7768189257550959,
+    "SLBIC": 0.26670079344765807,
+    "SLBOC": 0.9905418403334402
+   },
+   "worst": "SLBOC",
+   "test_coverage_mean": 0.9097635646039134,
+   "minus_ref": -0.043401508532301514,
+   "minus_ref_ci": [
+    -0.05394775142629472,
+    -0.0321689073581502
+   ]
+  },
+  "KNN_82_WM|own": {
+   "wrong_share": 0.8924056275744013,
+   "ci": [
+    0.8823451189535483,
+    0.9016885370803753
+   ],
+   "in_family": 0.49913517947254865,
+   "in_family_ci": [
+    0.48598311696043456,
+    0.5123409129266192
+   ],
+   "out_of_family": 0.3932704481018527,
+   "out_of_family_ci": [
+    0.3781575658837257,
+    0.4080198816565196
+   ],
+   "per_scenario": {
+    "FLB": 0.9928571428571429,
+    "LLB": 0.8889039793562407,
+    "LOCA": 0.02192638997650744,
+    "LOCAC": 0.9998285322359396,
+    "LR": 0.9851533231580408,
+    "RI": 1.0,
+    "RW": 1.0,
+    "SGATR": 1.0,
+    "SGBTR": 1.0,
+    "SLBIC": 0.9915536217046327,
+    "SLBOC": 0.9905418403334402
+   },
+   "worst": "RI",
+   "test_coverage_mean": 0.9327049679820941,
+   "minus_ref": 0.3738342754230488,
+   "minus_ref_ci": [
+    0.35243484388634855,
+    0.3945964474587908
+   ]
+  },
+  "ENSMI_6_W|shared": {
+   "wrong_share": 0.3648472744779872,
+   "ci": [
+    0.35050950945783776,
+    0.3790302036120393
+   ],
+   "in_family": 0.36368823665769157,
+   "in_family_ci": [
+    0.3493221770119378,
+    0.3777576769926624
+   ],
+   "out_of_family": 0.0011590378202956438,
+   "out_of_family_ci": [
+    0.0007332765080584781,
+    0.0016041672703966563
+   ],
+   "per_scenario": {
+    "FLB": 0.09357142857142857,
+    "LLB": 0.00027162841233192993,
+    "LOCA": 0.8803837118245889,
+    "LOCAC": 0.7654320987654321,
+    "LR": 0.0,
+    "RI": 0.023959151610369208,
+    "RW": 0.6539763113367174,
+    "SGATR": 0.7369474562135112,
+    "SGBTR": 0.7561374795417348,
+    "SLBIC": 0.033017660609163044,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.6467356645530417,
+   "minus_ref": -0.15372407767336532,
+   "minus_ref_ci": [
+    -0.168799153750435,
+    -0.1390601687508324
+   ]
+  },
+  "ENSMI_6_W|own": {
+   "wrong_share": 0.4641144059485387,
+   "ci": [
+    0.45607993889884796,
+    0.47166187887580135
+   ],
+   "in_family": 0.45247053369233786,
+   "in_family_ci": [
+    0.44470913598083794,
+    0.4603486487188418
+   ],
+   "out_of_family": 0.011643872256200852,
+   "out_of_family_ci": [
+    0.009226676151991754,
+    0.014215197236975423
+   ],
+   "per_scenario": {
+    "FLB": 0.10071428571428571,
+    "LLB": 0.00027162841233192993,
+    "LOCA": 0.9226703210649961,
+    "LOCAC": 0.963477366255144,
+    "LR": 0.06493686693492438,
+    "RI": 0.4587588373919874,
+    "RW": 0.689932318104907,
+    "SGATR": 0.9286071726438699,
+    "SGBTR": 0.9208451123344741,
+    "SLBIC": 0.09956488354235987,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCAC",
+   "test_coverage_mean": 0.6545843836837291,
+   "minus_ref": -0.05445694620281383,
+   "minus_ref_ci": [
+    -0.07287990363896853,
+    -0.03657757961110944
+   ]
+  },
+  "ENSMI_6_WM|shared": {
+   "wrong_share": 0.547636454414151,
+   "ci": [
+    0.5301869257428508,
+    0.5636353903423275
+   ],
+   "in_family": 0.4018473279720404,
+   "in_family_ci": [
+    0.38601572873161166,
+    0.41707704675452345
+   ],
+   "out_of_family": 0.1457891264421105,
+   "out_of_family_ci": [
+    0.131444977151535,
+    0.1595128216010024
+   ],
+   "per_scenario": {
+    "FLB": 0.5185714285714286,
+    "LLB": 0.06763547467065055,
+    "LOCA": 0.9105324980422866,
+    "LOCAC": 0.7962962962962963,
+    "LR": 0.00013875398917718884,
+    "RI": 0.06284367635506677,
+    "RW": 0.8963620981387479,
+    "SGATR": 0.8068390325271059,
+    "SGBTR": 0.7747359023954768,
+    "SLBIC": 0.26670079344765807,
+    "SLBOC": 0.9780378326386663
+   },
+   "worst": "SLBOC",
+   "test_coverage_mean": 0.9545001750779634,
+   "minus_ref": 0.02906510226279846,
+   "minus_ref_ci": [
+    0.017612960710671425,
+    0.04036819391448551
+   ]
+  },
+  "ENSMI_6_WM|own": {
+   "wrong_share": 0.8600238940104492,
+   "ci": [
+    0.8549651958946094,
+    0.8638579041945188
+   ],
+   "in_family": 0.5348335443376545,
+   "in_family_ci": [
+    0.522363891059793,
+    0.5472523232190011
+   ],
+   "out_of_family": 0.3251903496727947,
+   "out_of_family_ci": [
+    0.31285524537659115,
+    0.33734112337814415
+   ],
+   "per_scenario": {
+    "FLB": 0.9935714285714285,
+    "LLB": 0.9655031916338449,
+    "LOCA": 0.9635865309318715,
+    "LOCAC": 1.0,
+    "LR": 0.00013875398917718884,
+    "RI": 1.0,
+    "RW": 1.0,
+    "SGATR": 0.9998331943286072,
+    "SGBTR": 0.997619401874721,
+    "SLBIC": 0.991809572562068,
+    "SLBOC": 0.9780378326386663
+   },
+   "worst": "LOCAC",
+   "test_coverage_mean": 0.9788624135549976,
+   "minus_ref": 0.3414525418590967,
+   "minus_ref_ci": [
+    0.32090331818895534,
+    0.3617586294414341
+   ]
+  },
+  "ENSMI_82_W|shared": {
+   "wrong_share": 0.3538809935628823,
+   "ci": [
+    0.33772724883509386,
+    0.36991027815900973
+   ],
+   "in_family": 0.35313207681746045,
+   "in_family_ci": [
+    0.337011038161743,
+    0.369256517018404
+   ],
+   "out_of_family": 0.0007489167454218006,
+   "out_of_family_ci": [
+    0.0,
+    0.002246693217701874
+   ],
+   "per_scenario": {
+    "FLB": 0.005357142857142857,
+    "LLB": 0.0,
+    "LOCA": 0.9428347689898199,
+    "LOCAC": 0.7962962962962963,
+    "LR": 0.0,
+    "RI": 0.003927729772191673,
+    "RW": 0.7732656514382402,
+    "SGATR": 0.6530442035029191,
+    "SGBTR": 0.6049694985865198,
+    "SLBIC": 0.14128487330432557,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.7846574659039482,
+   "minus_ref": -0.16469035858847025,
+   "minus_ref_ci": [
+    -0.18097288253139746,
+    -0.14831782921875483
+   ]
+  },
+  "ENSMI_82_W|own": {
+   "wrong_share": 0.4513828212763681,
+   "ci": [
+    0.4380474179276404,
+    0.46504256549136475
+   ],
+   "in_family": 0.4262227849004119,
+   "in_family_ci": [
+    0.41354799642701545,
+    0.43876586033395115
+   ],
+   "out_of_family": 0.025160036375956207,
+   "out_of_family_ci": [
+    0.02046899094421861,
+    0.030041452926060662
+   ],
+   "per_scenario": {
+    "FLB": 0.008214285714285714,
+    "LLB": 0.0,
+    "LOCA": 1.0,
+    "LOCAC": 1.0,
+    "LR": 0.18315526571388926,
+    "RI": 0.3531029065200314,
+    "RW": 0.8379864636209814,
+    "SGATR": 0.794161801501251,
+    "SGBTR": 0.6865049843773248,
+    "SLBIC": 0.198617865369849,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.79999047395646,
+   "minus_ref": -0.06718853087498444,
+   "minus_ref_ci": [
+    -0.08711623668306583,
+    -0.04702172353237392
+   ]
+  },
+  "ENSMI_82_WM|shared": {
+   "wrong_share": 0.5411458426204954,
+   "ci": [
+    0.5225035835038704,
+    0.5599720159447139
+   ],
+   "in_family": 0.4391326830833972,
+   "in_family_ci": [
+    0.42615704048826647,
+    0.45133569778839655
+   ],
+   "out_of_family": 0.10201315953709812,
+   "out_of_family_ci": [
+    0.08867029132726212,
+    0.11526840261396173
+   ],
+   "per_scenario": {
+    "FLB": 0.5185714285714286,
+    "LLB": 0.07564851283444249,
+    "LOCA": 0.9428347689898199,
+    "LOCAC": 0.7232510288065843,
+    "LR": 0.02511447204107118,
+    "RI": 0.06284367635506677,
+    "RW": 0.8185279187817259,
+    "SGATR": 0.8070058381984988,
+    "SGBTR": 0.7766701383722661,
+    "SLBIC": 0.222677245968774,
+    "SLBOC": 0.9780378326386663
+   },
+   "worst": "SLBOC",
+   "test_coverage_mean": 0.9723075162468923,
+   "minus_ref": 0.02257449046914284,
+   "minus_ref_ci": [
+    0.013308334789361798,
+    0.032343808683389506
+   ]
+  },
+  "ENSMI_82_WM|own": {
+   "wrong_share": 0.9679748934576773,
+   "ci": [
+    0.958001636415947,
+    0.9766633422722396
+   ],
+   "in_family": 0.5667338314224069,
+   "in_family_ci": [
+    0.5577898286044386,
+    0.5758814473750369
+   ],
+   "out_of_family": 0.40124106203527043,
+   "out_of_family_ci": [
+    0.3909912228803415,
+    0.4112223756265639
+   ],
+   "per_scenario": {
+    "FLB": 0.9939285714285714,
+    "LLB": 0.9913078908053783,
+    "LOCA": 1.0,
+    "LOCAC": 0.9243827160493827,
+    "LR": 0.9890384348550021,
+    "RI": 1.0,
+    "RW": 0.9183587140439933,
+    "SGATR": 1.0,
+    "SGBTR": 0.99985121261717,
+    "SLBIC": 0.7788584591758383,
+    "SLBOC": 0.9780378326386663
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.9977495511984362,
+   "minus_ref": 0.44940354130632476,
+   "minus_ref_ci": [
+    0.4301950875025074,
+    0.46846144871496886
+   ]
+  },
+  "ENSMSP_6_W|shared": {
+   "wrong_share": 0.40521745332643855,
+   "ci": [
+    0.3901708713325578,
+    0.41912727708053615
+   ],
+   "in_family": 0.39785310532979085,
+   "in_family_ci": [
+    0.3828553864272926,
+    0.41184036439431126
+   ],
+   "out_of_family": 0.007364347996647706,
+   "out_of_family_ci": [
+    0.006281180224743329,
+    0.008620947572148034
+   ],
+   "per_scenario": {
+    "FLB": 0.2639285714285714,
+    "LLB": 0.0010865136493277197,
+    "LOCA": 0.9058339859044636,
+    "LOCAC": 0.7683470507544582,
+    "LR": 0.0,
+    "RI": 0.0396700706991359,
+    "RW": 0.8629441624365483,
+    "SGATR": 0.8068390325271059,
+    "SGBTR": 0.7763725636066061,
+    "SLBIC": 0.1520348093166112,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.7321519685444158,
+   "minus_ref": -0.11335389882491398,
+   "minus_ref_ci": [
+    -0.12759753495665876,
+    -0.09967064202479624
+   ]
+  },
+  "ENSMSP_6_W|own": {
+   "wrong_share": 0.5541092348567251,
+   "ci": [
+    0.5469060183216605,
+    0.5608974679406789
+   ],
+   "in_family": 0.5124730300814893,
+   "in_family_ci": [
+    0.5051692264108885,
+    0.5199828809967043
+   ],
+   "out_of_family": 0.04163620477523582,
+   "out_of_family_ci": [
+    0.036271184875777865,
+    0.047510522512114385
+   ],
+   "per_scenario": {
+    "FLB": 0.4064285714285714,
+    "LLB": 0.0010865136493277197,
+    "LOCA": 0.9557556773688332,
+    "LOCAC": 0.9667352537722909,
+    "LR": 0.17816012210351048,
+    "RI": 0.7643362136684996,
+    "RW": 0.9648900169204738,
+    "SGATR": 0.9998331943286072,
+    "SGBTR": 0.9758964439815504,
+    "SLBIC": 0.3237778346557461,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "SGATR",
+   "test_coverage_mean": 0.7451844168129537,
+   "minus_ref": 0.035537882705372614,
+   "minus_ref_ci": [
+    0.01670256503050245,
+    0.05434040661309528
+   ]
+  },
+  "ENSMSP_6_WM|shared": {
+   "wrong_share": 0.5455145236354558,
+   "ci": [
+    0.5270570406300427,
+    0.5641465468512159
+   ],
+   "in_family": 0.39797792478736116,
+   "in_family_ci": [
+    0.3822441897097702,
+    0.4128759870513342
+   ],
+   "out_of_family": 0.14753659884809472,
+   "out_of_family_ci": [
+    0.13188468677140824,
+    0.16366426917524873
+   ],
+   "per_scenario": {
+    "FLB": 0.5185714285714286,
+    "LLB": 0.08434062202906424,
+    "LOCA": 0.9140563821456539,
+    "LOCAC": 0.7558299039780522,
+    "LR": 0.025669487997779936,
+    "RI": 0.06284367635506677,
+    "RW": 0.812605752961083,
+    "SGATR": 0.8070058381984988,
+    "SGBTR": 0.7710162178247285,
+    "SLBIC": 0.25031993857179424,
+    "SLBOC": 0.9905418403334402
+   },
+   "worst": "SLBOC",
+   "test_coverage_mean": 0.9605626826912612,
+   "minus_ref": 0.0269431714841033,
+   "minus_ref_ci": [
+    0.016397239815316687,
+    0.0378148213944518
+   ]
+  },
+  "ENSMSP_6_WM|own": {
+   "wrong_share": 0.936003280968599,
+   "ci": [
+    0.922251347173686,
+    0.949122757763325
+   ],
+   "in_family": 0.5244735293593196,
+   "in_family_ci": [
+    0.5098820977972319,
+    0.5381539056680305
+   ],
+   "out_of_family": 0.41152975160927946,
+   "out_of_family_ci": [
+    0.39591745281502766,
+    0.42735660552482246
+   ],
+   "per_scenario": {
+    "FLB": 0.9939285714285714,
+    "LLB": 0.81420616596496,
+    "LOCA": 0.9626076742364917,
+    "LOCAC": 0.9583333333333334,
+    "LR": 0.9508810878312751,
+    "RI": 1.0,
+    "RW": 0.9145516074450084,
+    "SGATR": 1.0,
+    "SGBTR": 0.9190596637405148,
+    "SLBIC": 0.8436140261069874,
+    "SLBOC": 0.9905418403334402
+   },
+   "worst": "RI",
+   "test_coverage_mean": 0.9841026686273877,
+   "minus_ref": 0.41743192881724644,
+   "minus_ref_ci": [
+    0.3973799315299049,
+    0.4366896404205155
+   ]
+  },
+  "ENSMSP_82_W|shared": {
+   "wrong_share": 0.40459335603858704,
+   "ci": [
+    0.38995129335044915,
+    0.41899341619900554
+   ],
+   "in_family": 0.40384443929316527,
+   "in_family_ci": [
+    0.389204661457932,
+    0.4182868489188747
+   ],
+   "out_of_family": 0.0007489167454218006,
+   "out_of_family_ci": [
+    0.0,
+    0.002246693217701874
+   ],
+   "per_scenario": {
+    "FLB": 0.21214285714285713,
+    "LLB": 0.0,
+    "LOCA": 0.9428347689898199,
+    "LOCAC": 0.7962962962962963,
+    "LR": 0.0,
+    "RI": 0.010604870384917517,
+    "RW": 0.7999153976311336,
+    "SGATR": 0.7783152627189325,
+    "SGBTR": 0.7756286266924565,
+    "SLBIC": 0.21474276938827744,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.8171086002976946,
+   "minus_ref": -0.11397799611276549,
+   "minus_ref_ci": [
+    -0.1290774469411779,
+    -0.0995835295605954
+   ]
+  },
+  "ENSMSP_82_W|own": {
+   "wrong_share": 0.5690340757119167,
+   "ci": [
+    0.5581527237027673,
+    0.5802715792041322
+   ],
+   "in_family": 0.536973306467431,
+   "in_family_ci": [
+    0.5275131089940722,
+    0.5468739177819982
+   ],
+   "out_of_family": 0.03206076924448566,
+   "out_of_family_ci": [
+    0.02568245312612306,
+    0.038537641951392115
+   ],
+   "per_scenario": {
+    "FLB": 0.49142857142857144,
+    "LLB": 0.0,
+    "LOCA": 1.0,
+    "LOCAC": 1.0,
+    "LR": 0.2203413348133759,
+    "RI": 0.5526315789473685,
+    "RW": 0.8659052453468697,
+    "SGATR": 0.9713094245204337,
+    "SGBTR": 0.9988097009373605,
+    "SLBIC": 0.5165088303045815,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.8363544205885846,
+   "minus_ref": 0.05046272356056414,
+   "minus_ref_ci": [
+    0.030497576625973126,
+    0.07047800353245076
+   ]
+  },
+  "ENSMSP_82_WM|shared": {
+   "wrong_share": 0.5234749736987572,
+   "ci": [
+    0.5047569669255949,
+    0.5427950838419534
+   ],
+   "in_family": 0.43768834364579806,
+   "in_family_ci": [
+    0.4245363558902614,
+    0.45026776614812825
+   ],
+   "out_of_family": 0.08578663005295911,
+   "out_of_family_ci": [
+    0.07242202710345653,
+    0.09998399419385534
+   ],
+   "per_scenario": {
+    "FLB": 0.24678571428571427,
+    "LLB": 0.08434062202906424,
+    "LOCA": 0.9428347689898199,
+    "LOCAC": 0.5982510288065843,
+    "LR": 0.02511447204107118,
+    "RI": 0.06284367635506677,
+    "RW": 0.8963620981387479,
+    "SGATR": 0.8070058381984988,
+    "SGBTR": 0.7768189257550959,
+    "SLBIC": 0.26670079344765807,
+    "SLBOC": 0.9905418403334402
+   },
+   "worst": "SLBOC",
+   "test_coverage_mean": 0.9730320539022365,
+   "minus_ref": 0.004903621547404646,
+   "minus_ref_ci": [
+    0.0010771791714108692,
+    0.009674209002410951
+   ]
+  },
+  "ENSMSP_82_WM|own": {
+   "wrong_share": 0.7508068686364365,
+   "ci": [
+    0.7324974836196936,
+    0.7699043913423128
+   ],
+   "in_family": 0.5558567072627093,
+   "in_family_ci": [
+    0.5468047362066908,
+    0.5648917940288057
+   ],
+   "out_of_family": 0.19495016137372728,
+   "out_of_family_ci": [
+    0.17346712836247175,
+    0.21612169133156292
+   ],
+   "per_scenario": {
+    "FLB": 0.33107142857142857,
+    "LLB": 0.20901806328942008,
+    "LOCA": 1.0,
+    "LOCAC": 0.7391975308641975,
+    "LR": 0.3525738864992369,
+    "RI": 1.0,
+    "RW": 1.0,
+    "SGATR": 1.0,
+    "SGBTR": 1.0,
+    "SLBIC": 0.991809572562068,
+    "SLBOC": 0.9905418403334402
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.9984740888537804,
+   "minus_ref": 0.232235516485084,
+   "minus_ref_ci": [
+    0.21181340660370074,
+    0.2537516693833349
+   ]
+  },
+  "CONF_6_W|shared": {
+   "wrong_share": 0.39516057131648863,
+   "ci": [
+    0.38076442172081176,
+    0.4088816302157544
+   ],
+   "in_family": 0.3793085002050605,
+   "in_family_ci": [
+    0.36473095928384713,
+    0.39299985517885944
+   ],
+   "out_of_family": 0.015852071111428112,
+   "out_of_family_ci": [
+    0.013635638615945404,
+    0.01816985056909292
+   ],
+   "per_scenario": {
+    "FLB": 0.17214285714285715,
+    "LLB": 0.0004074426184978949,
+    "LOCA": 0.9236491777603759,
+    "LOCAC": 0.7594307270233196,
+    "LR": 0.0,
+    "RI": 0.03927729772191673,
+    "RW": 0.8642131979695431,
+    "SGATR": 0.7881567973311092,
+    "SGBTR": 0.7421514655557209,
+    "SLBIC": 0.15177885845917582,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.6737524511239221,
+   "minus_ref": -0.1234107808348639,
+   "minus_ref_ci": [
+    -0.1373765740699606,
+    -0.1099965585010107
+   ]
+  },
+  "CONF_6_W|own": {
+   "wrong_share": 0.563524188227742,
+   "ci": [
+    0.5546415491826725,
+    0.5720217400520786
+   ],
+   "in_family": 0.4800556338153742,
+   "in_family_ci": [
+    0.4713956164774501,
+    0.488237446095725
+   ],
+   "out_of_family": 0.08346855441236782,
+   "out_of_family_ci": [
+    0.07438986073419379,
+    0.0922945045737552
+   ],
+   "per_scenario": {
+    "FLB": 0.2525,
+    "LLB": 0.0004074426184978949,
+    "LOCA": 0.975920125293657,
+    "LOCAC": 0.9574759945130316,
+    "LR": 0.19231302899958375,
+    "RI": 0.727808326787117,
+    "RW": 0.9674280879864636,
+    "SGATR": 0.9803169307756464,
+    "SGBTR": 0.9272429697961613,
+    "SLBIC": 0.6677757870488866,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "SGATR",
+   "test_coverage_mean": 0.6840452911859153,
+   "minus_ref": 0.044952836076389446,
+   "minus_ref_ci": [
+    0.024549772113469773,
+    0.06528604118476572
+   ]
+  },
+  "CONF_6_WM|shared": {
+   "wrong_share": 0.3450723061286354,
+   "ci": [
+    0.32636412116033126,
+    0.3637672932157501
+   ],
+   "in_family": 0.26372568249496264,
+   "in_family_ci": [
+    0.24852275296486184,
+    0.2780984496376449
+   ],
+   "out_of_family": 0.08134662363367272,
+   "out_of_family_ci": [
+    0.0674583125021963,
+    0.09530320814538666
+   ],
+   "per_scenario": {
+    "FLB": 0.4546428571428571,
+    "LLB": 0.0763275838652723,
+    "LOCA": 0.5295614722004699,
+    "LOCAC": 0.3895747599451303,
+    "LR": 0.0360760371860691,
+    "RI": 0.06284367635506677,
+    "RW": 0.8756345177664975,
+    "SGATR": 0.8021684737281067,
+    "SGBTR": 0.76744532063681,
+    "SLBIC": 0.0007678525723061172,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "RW",
+   "test_coverage_mean": 0.9464386481918118,
+   "minus_ref": -0.17349904602271715,
+   "minus_ref_ci": [
+    -0.19251405248593975,
+    -0.15406154049385934
+   ]
+  },
+  "CONF_6_WM|own": {
+   "wrong_share": 0.6211729462741392,
+   "ci": [
+    0.6023609265926025,
+    0.6408391302042741
+   ],
+   "in_family": 0.3510636400920098,
+   "in_family_ci": [
+    0.337520502456727,
+    0.3644357527832784
+   ],
+   "out_of_family": 0.2701093061821294,
+   "out_of_family_ci": [
+    0.2536939668018455,
+    0.28558106318925347
+   ],
+   "per_scenario": {
+    "FLB": 0.9167857142857143,
+    "LLB": 0.344968083661551,
+    "LOCA": 0.5704776820673454,
+    "LOCAC": 0.4454732510288066,
+    "LR": 1.0,
+    "RI": 0.9996072270227808,
+    "RW": 0.9357021996615905,
+    "SGATR": 0.995162635529608,
+    "SGBTR": 0.9165302782324058,
+    "SLBIC": 0.012029690299462503,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "LR",
+   "test_coverage_mean": 0.9688302620063286,
+   "minus_ref": 0.10260159412278669,
+   "minus_ref_ci": [
+    0.0781646214085771,
+    0.12782744606636715
+   ]
+  },
+  "CONF_82_W|shared": {
+   "wrong_share": 0.3806458515361709,
+   "ci": [
+    0.36508050022358507,
+    0.3955364542532479
+   ],
+   "in_family": 0.37317451543303437,
+   "in_family_ci": [
+    0.3579285304853057,
+    0.38824690478381396
+   ],
+   "out_of_family": 0.007471336103136534,
+   "out_of_family_ci": [
+    0.005836715342965018,
+    0.00920776332036008
+   ],
+   "per_scenario": {
+    "FLB": 0.11964285714285715,
+    "LLB": 0.0,
+    "LOCA": 0.9336335160532498,
+    "LOCAC": 0.7830932784636488,
+    "LR": 0.0,
+    "RI": 0.021209740769835034,
+    "RW": 0.8049915397631133,
+    "SGATR": 0.6919099249374479,
+    "SGBTR": 0.706888855825026,
+    "SLBIC": 0.20987970309700538,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.8071658645714817,
+   "minus_ref": -0.1379255006151816,
+   "minus_ref_ci": [
+    -0.15320590695247968,
+    -0.12273183413513125
+   ]
+  },
+  "CONF_82_W|own": {
+   "wrong_share": 0.5453183787735597,
+   "ci": [
+    0.5335561564851324,
+    0.5578739650606731
+   ],
+   "in_family": 0.47818334195181966,
+   "in_family_ci": [
+    0.4672266727911262,
+    0.4901203996454828
+   ],
+   "out_of_family": 0.06713503682173998,
+   "out_of_family_ci": [
+    0.05988757496016348,
+    0.07420128950912533
+   ],
+   "per_scenario": {
+    "FLB": 0.23107142857142857,
+    "LLB": 0.0,
+    "LOCA": 0.99079874706343,
+    "LOCAC": 0.9821673525377229,
+    "LR": 0.35285139447759123,
+    "RI": 0.5652003142183818,
+    "RW": 0.9035532994923858,
+    "SGATR": 0.8146788990825689,
+    "SGBTR": 0.8876655259633983,
+    "SLBIC": 0.5574609674942411,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.8257855954629002,
+   "minus_ref": 0.026747026622207182,
+   "minus_ref_ci": [
+    0.006174082420355939,
+    0.0467320866559984
+   ]
+  },
+  "CONF_82_WM|shared": {
+   "wrong_share": 0.3598544961751752,
+   "ci": [
+    0.3432459994185222,
+    0.3774260213437379
+   ],
+   "in_family": 0.2760649774433409,
+   "in_family_ci": [
+    0.2624219109136703,
+    0.28902712936977826
+   ],
+   "out_of_family": 0.08378951873183431,
+   "out_of_family_ci": [
+    0.07303828076959676,
+    0.09502184648706555
+   ],
+   "per_scenario": {
+    "FLB": 0.125,
+    "LLB": 0.07931549640092353,
+    "LOCA": 0.4492952231793265,
+    "LOCAC": 0.6856995884773662,
+    "LR": 0.01096156514499792,
+    "RI": 0.0204241948153967,
+    "RW": 0.8181049069373942,
+    "SGATR": 0.8056713928273561,
+    "SGBTR": 0.7625353370034221,
+    "SLBIC": 0.21832608139237267,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "RW",
+   "test_coverage_mean": 0.9652774878929464,
+   "minus_ref": -0.15871685597617735,
+   "minus_ref_ci": [
+    -0.17164662427755234,
+    -0.14689352493309848
+   ]
+  },
+  "CONF_82_WM|own": {
+   "wrong_share": 0.5803391522975696,
+   "ci": [
+    0.5642774840480557,
+    0.5975720955845958
+   ],
+   "in_family": 0.37110607870758366,
+   "in_family_ci": [
+    0.359851165148155,
+    0.38296983035546395
+   ],
+   "out_of_family": 0.2092330735899859,
+   "out_of_family_ci": [
+    0.19926613505116875,
+    0.21866813040186184
+   ],
+   "per_scenario": {
+    "FLB": 0.13035714285714287,
+    "LLB": 0.9140296074969442,
+    "LOCA": 0.48884103367267034,
+    "LOCAC": 0.8412208504801097,
+    "LR": 0.01096156514499792,
+    "RI": 0.46975648075412413,
+    "RW": 0.9213197969543148,
+    "SGATR": 0.9986655546288574,
+    "SGBTR": 0.9864603481624759,
+    "SLBIC": 0.4857947274123368,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "SGATR",
+   "test_coverage_mean": 0.991151654842465,
+   "minus_ref": 0.06176780014621708,
+   "minus_ref_ci": [
+    0.04056708971850998,
+    0.08164281895127187
+   ]
+  },
+  "CONFX_6_W|shared": {
+   "wrong_share": 0.38963285248123253,
+   "ci": [
+    0.3751371796052821,
+    0.40297618519074013
+   ],
+   "in_family": 0.37504680729658885,
+   "in_family_ci": [
+    0.36057909123532417,
+    0.3886906493070302
+   ],
+   "out_of_family": 0.014586045184643641,
+   "out_of_family_ci": [
+    0.012698879154774977,
+    0.0166934441381378
+   ],
+   "per_scenario": {
+    "FLB": 0.17214285714285715,
+    "LLB": 0.0004074426184978949,
+    "LOCA": 0.8784259984338293,
+    "LOCAC": 0.7669753086419753,
+    "LR": 0.0,
+    "RI": 0.045168892380204245,
+    "RW": 0.8637901861252115,
+    "SGATR": 0.8023352793994996,
+    "SGBTR": 0.7525665823538163,
+    "SLBIC": 0.0770412080880471,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.5740861346838775,
+   "minus_ref": -0.12893849967012,
+   "minus_ref_ci": [
+    -0.1434862518449783,
+    -0.11488536769061289
+   ]
+  },
+  "CONFX_6_W|own": {
+   "wrong_share": 0.5313207681746046,
+   "ci": [
+    0.5233396622586619,
+    0.5390652306404933
+   ],
+   "in_family": 0.476114905226369,
+   "in_family_ci": [
+    0.46775152828385114,
+    0.4842389685916108
+   ],
+   "out_of_family": 0.05520586294823559,
+   "out_of_family_ci": [
+    0.05049308843597152,
+    0.060343239335680074
+   ],
+   "per_scenario": {
+    "FLB": 0.2525,
+    "LLB": 0.0004074426184978949,
+    "LOCA": 0.9211041503523885,
+    "LOCAC": 0.9600480109739369,
+    "LR": 0.19231302899958375,
+    "RI": 0.8110761979575806,
+    "RW": 0.9670050761421319,
+    "SGATR": 0.9949958298582152,
+    "SGBTR": 0.9235232852254129,
+    "SLBIC": 0.2032249808036857,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "SGATR",
+   "test_coverage_mean": 0.582985696089767,
+   "minus_ref": 0.01274941602325208,
+   "minus_ref_ci": [
+    -0.005003527687127096,
+    0.030646044995318242
+   ]
+  },
+  "CONFX_6_WM|shared": {
+   "wrong_share": 0.3385103689306539,
+   "ci": [
+    0.31986476659993224,
+    0.356932000164764
+   ],
+   "in_family": 0.2598027852570389,
+   "in_family_ci": [
+    0.24437148103393577,
+    0.2741706187434702
+   ],
+   "out_of_family": 0.07870758367361495,
+   "out_of_family_ci": [
+    0.0653528621653408,
+    0.09218960867746996
+   ],
+   "per_scenario": {
+    "FLB": 0.47464285714285714,
+    "LLB": 0.0763275838652723,
+    "LOCA": 0.5295614722004699,
+    "LOCAC": 0.35768175582990397,
+    "LR": 0.0360760371860691,
+    "RI": 0.059308719560094265,
+    "RW": 0.8117597292724196,
+    "SGATR": 0.7984987489574645,
+    "SGBTR": 0.7591132271983336,
+    "SLBIC": 0.0007678525723061172,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "RW",
+   "test_coverage_mean": 0.9481864396833781,
+   "minus_ref": -0.18006098322069863,
+   "minus_ref_ci": [
+    -0.19813525772652144,
+    -0.16202279427520339
+   ]
+  },
+  "CONFX_6_WM|own": {
+   "wrong_share": 0.6129705247766624,
+   "ci": [
+    0.5938810013817195,
+    0.6321172780970378
+   ],
+   "in_family": 0.34503664342647244,
+   "in_family_ci": [
+    0.3313866646041347,
+    0.35860008334749716
+   ],
+   "out_of_family": 0.2679338813501899,
+   "out_of_family_ci": [
+    0.25188515170623904,
+    0.2836578205589656
+   ],
+   "per_scenario": {
+    "FLB": 0.9396428571428571,
+    "LLB": 0.344968083661551,
+    "LOCA": 0.5704776820673454,
+    "LOCAC": 0.41358024691358025,
+    "LR": 1.0,
+    "RI": 0.959937156323645,
+    "RW": 0.8756345177664975,
+    "SGATR": 0.991326105087573,
+    "SGBTR": 0.9058175866686505,
+    "SLBIC": 0.012029690299462503,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "LR",
+   "test_coverage_mean": 0.9709391122181849,
+   "minus_ref": 0.09439917262530984,
+   "minus_ref_ci": [
+    0.07036963310150383,
+    0.1192177883005497
+   ]
+  },
+  "CONFX_82_W|shared": {
+   "wrong_share": 0.3762771705212104,
+   "ci": [
+    0.3604794121768382,
+    0.391480668585498
+   ],
+   "in_family": 0.3707851143881172,
+   "in_family_ci": [
+    0.3552945095434314,
+    0.38645091363929013
+   ],
+   "out_of_family": 0.005492056133093204,
+   "out_of_family_ci": [
+    0.004160968765147856,
+    0.0068700628162691145
+   ],
+   "per_scenario": {
+    "FLB": 0.09714285714285714,
+    "LLB": 0.0,
+    "LOCA": 0.9348081440877055,
+    "LOCAC": 0.7688614540466392,
+    "LR": 0.0,
+    "RI": 0.016889238020424194,
+    "RW": 0.8049915397631133,
+    "SGATR": 0.6663886572143453,
+    "SGBTR": 0.7135842880523732,
+    "SLBIC": 0.21346301510110058,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.8036924281830043,
+   "minus_ref": -0.14229418163014212,
+   "minus_ref_ci": [
+    -0.1576559982451619,
+    -0.12739088849506594
+   ]
+  },
+  "CONFX_82_W|own": {
+   "wrong_share": 0.5461921149765517,
+   "ci": [
+    0.5343945518727391,
+    0.5584374977857295
+   ],
+   "in_family": 0.47966334409158184,
+   "in_family_ci": [
+    0.46861211553027365,
+    0.49133125466898353
+   ],
+   "out_of_family": 0.06652877088496996,
+   "out_of_family_ci": [
+    0.058760418763081225,
+    0.07400477174422848
+   ],
+   "per_scenario": {
+    "FLB": 0.1925,
+    "LLB": 0.0,
+    "LOCA": 0.9919733750978856,
+    "LOCAC": 0.9651920438957476,
+    "LR": 0.350492576661579,
+    "RI": 0.6103692065985861,
+    "RW": 0.9035532994923858,
+    "SGATR": 0.806672226855713,
+    "SGBTR": 0.9125130188959977,
+    "SLBIC": 0.5659073457896084,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.8224164379344141,
+   "minus_ref": 0.027620762825199208,
+   "minus_ref_ci": [
+    0.0069222229460387365,
+    0.047843782765374356
+   ]
+  },
+  "CONFX_82_WM|shared": {
+   "wrong_share": 0.34856725094060376,
+   "ci": [
+    0.33287139797554555,
+    0.36460462663484644
+   ],
+   "in_family": 0.27353292558977194,
+   "in_family_ci": [
+    0.2597681123226788,
+    0.28643910151381313
+   ],
+   "out_of_family": 0.07503432535083183,
+   "out_of_family_ci": [
+    0.06639663845575061,
+    0.08345173190888075
+   ],
+   "per_scenario": {
+    "FLB": 0.12392857142857143,
+    "LLB": 0.022273529811218253,
+    "LOCA": 0.44322631166797183,
+    "LOCAC": 0.6793552812071331,
+    "LR": 0.01096156514499792,
+    "RI": 0.0204241948153967,
+    "RW": 0.8181049069373942,
+    "SGATR": 0.7936613844870726,
+    "SGBTR": 0.7521202202053265,
+    "SLBIC": 0.21832608139237267,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "RW",
+   "test_coverage_mean": 0.9591796710960572,
+   "minus_ref": -0.17000410121074877,
+   "minus_ref_ci": [
+    -0.18435526202550345,
+    -0.15643591346080385
+   ]
+  },
+  "CONFX_82_WM|own": {
+   "wrong_share": 0.5444446425705676,
+   "ci": [
+    0.5259570577996404,
+    0.564073306512947
+   ],
+   "in_family": 0.36818173713022234,
+   "in_family_ci": [
+    0.3568192373342033,
+    0.3801384612720888
+   ],
+   "out_of_family": 0.1762629054403452,
+   "out_of_family_ci": [
+    0.16191621056401023,
+    0.19032664771302665
+   ],
+   "per_scenario": {
+    "FLB": 0.12464285714285714,
+    "LLB": 0.6711938068721989,
+    "LOCA": 0.48884103367267034,
+    "LOCAC": 0.8335048010973937,
+    "LR": 0.01096156514499792,
+    "RI": 0.4666142969363708,
+    "RW": 0.9213197969543148,
+    "SGATR": 0.9866555462885738,
+    "SGBTR": 0.9739622080047612,
+    "SLBIC": 0.4857947274123368,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "SGATR",
+   "test_coverage_mean": 0.9845345777937337,
+   "minus_ref": 0.025873290419215045,
+   "minus_ref_ci": [
+    0.0005455419376238005,
+    0.05045511346682496
+   ]
+  },
+  "CNN_6_W|shared": {
+   "wrong_share": 0.32114263297730067,
+   "ci": [
+    0.3045416115954729,
+    0.33744158509801936
+   ],
+   "in_family": 0.3165599757493625,
+   "in_family_ci": [
+    0.2995023275961827,
+    0.33310208379144224
+   ],
+   "out_of_family": 0.004582657227938161,
+   "out_of_family_ci": [
+    0.0034808954783191,
+    0.0060240360338246965
+   ],
+   "per_scenario": {
+    "FLB": 0.4328571428571429,
+    "LLB": 0.013173977998098602,
+    "LOCA": 0.9152310101801097,
+    "LOCAC": 0.7659465020576132,
+    "LR": 0.010129041209934785,
+    "RI": 0.006284367635506678,
+    "RW": 0.17047377326565144,
+    "SGATR": 0.478231859883236,
+    "SGBTR": 0.4969498586519863,
+    "SLBIC": 0.22011773739442028,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.33848126438393156,
+   "minus_ref": -0.19742871917405186,
+   "minus_ref_ci": [
+    -0.2168306501727254,
+    -0.1791892528517385
+   ]
+  },
+  "CNN_6_W|own": {
+   "wrong_share": 0.5250263012428452,
+   "ci": [
+    0.5082263424268167,
+    0.5432272767227481
+   ],
+   "in_family": 0.42818423351937374,
+   "in_family_ci": [
+    0.41386552548477246,
+    0.44193735696453434
+   ],
+   "out_of_family": 0.09684206772347141,
+   "out_of_family_ci": [
+    0.08672335380125679,
+    0.10655091147651925
+   ],
+   "per_scenario": {
+    "FLB": 0.9035714285714286,
+    "LLB": 0.013173977998098602,
+    "LOCA": 0.97141738449491,
+    "LOCAC": 0.9694787379972565,
+    "LR": 0.6909948661024005,
+    "RI": 0.19442262372348781,
+    "RW": 0.20642978003384094,
+    "SGATR": 0.5954962468723937,
+    "SGBTR": 0.5408421365868175,
+    "SLBIC": 0.7762989506014845,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.34549082994596064,
+   "minus_ref": 0.00645494909149269,
+   "minus_ref_ci": [
+    -0.018676978871082415,
+    0.03133227594622863
+   ]
+  },
+  "CNN_6_WM|shared": {
+   "wrong_share": 0.3102833401686846,
+   "ci": [
+    0.29343295794814295,
+    0.32682088459800934
+   ],
+   "in_family": 0.30776911966619713,
+   "in_family_ci": [
+    0.29113267161302336,
+    0.3244742668294085
+   ],
+   "out_of_family": 0.0025142205024874737,
+   "out_of_family_ci": [
+    0.0017597044023748931,
+    0.0033903494183560186
+   ],
+   "per_scenario": {
+    "FLB": 0.4257142857142857,
+    "LLB": 0.0,
+    "LOCA": 0.8933046202036022,
+    "LOCAC": 0.7705761316872428,
+    "LR": 0.010545303177466351,
+    "RI": 0.0027494108405341712,
+    "RW": 0.1412859560067682,
+    "SGATR": 0.4972477064220184,
+    "SGBTR": 0.446510935872638,
+    "SLBIC": 0.19273099564883542,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.3959912816295175,
+   "minus_ref": -0.20828801198266794,
+   "minus_ref_ci": [
+    -0.22807348830026308,
+    -0.18961453417653945
+   ]
+  },
+  "CNN_6_WM|own": {
+   "wrong_share": 0.4703910415292167,
+   "ci": [
+    0.45222043671581424,
+    0.4880159994471842
+   ],
+   "in_family": 0.43747436743282037,
+   "in_family_ci": [
+    0.42189896111167147,
+    0.45234303259377445
+   ],
+   "out_of_family": 0.03291667409639629,
+   "out_of_family_ci": [
+    0.023016015113959776,
+    0.04316133427699788
+   ],
+   "per_scenario": {
+    "FLB": 0.8703571428571428,
+    "LLB": 0.0,
+    "LOCA": 0.9496867658574785,
+    "LOCAC": 0.9739368998628258,
+    "LR": 0.2114610795060358,
+    "RI": 0.7097407698350353,
+    "RW": 0.1649746192893401,
+    "SGATR": 0.6228523769808173,
+    "SGBTR": 0.4968010712691564,
+    "SLBIC": 0.670079344765805,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCAC",
+   "test_coverage_mean": 0.40357888961721305,
+   "minus_ref": -0.04818031062213585,
+   "minus_ref_ci": [
+    -0.07388685585025885,
+    -0.024489818066211373
+   ]
+  },
+  "CNN_82_W|shared": {
+   "wrong_share": 0.42058807795866693,
+   "ci": [
+    0.40512720930983115,
+    0.4362097966962722
+   ],
+   "in_family": 0.4130454164512045,
+   "in_family_ci": [
+    0.39824614894893173,
+    0.4273075204457849
+   ],
+   "out_of_family": 0.00754266150746242,
+   "out_of_family_ci": [
+    0.003035353119818314,
+    0.012915757990347406
+   ],
+   "per_scenario": {
+    "FLB": 0.4235714285714286,
+    "LLB": 0.008556294988455792,
+    "LOCA": 0.9410728269381362,
+    "LOCAC": 0.7952674897119342,
+    "LR": 0.023171916192590538,
+    "RI": 0.04673998428908091,
+    "RW": 0.8912859560067682,
+    "SGATR": 0.7831526271893244,
+    "SGBTR": 0.7469126618062788,
+    "SLBIC": 0.20092142308676733,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.7415691455314242,
+   "minus_ref": -0.0979832741926856,
+   "minus_ref_ci": [
+    -0.11136737146295224,
+    -0.08498308316459643
+   ]
+  },
+  "CNN_82_W|own": {
+   "wrong_share": 0.7483818048893565,
+   "ci": [
+    0.7333970977663532,
+    0.7634769821478317
+   ],
+   "in_family": 0.555464417538917,
+   "in_family_ci": [
+    0.5470274830687042,
+    0.5637165844417596
+   ],
+   "out_of_family": 0.19291738735043953,
+   "out_of_family_ci": [
+    0.1792230188720147,
+    0.2067805651018527
+   ],
+   "per_scenario": {
+    "FLB": 0.8939285714285714,
+    "LLB": 0.5049572185250577,
+    "LOCA": 0.9982380579483163,
+    "LOCAC": 0.9989711934156379,
+    "LR": 0.792007770223394,
+    "RI": 0.8637077769049489,
+    "RW": 0.9949238578680203,
+    "SGATR": 0.974812343619683,
+    "SGBTR": 0.9696473739026931,
+    "SLBIC": 0.5641156897875608,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCAC",
+   "test_coverage_mean": 0.7606493702694794,
+   "minus_ref": 0.22981045273800393,
+   "minus_ref_ci": [
+    0.2063753690421023,
+    0.25262996164975055
+   ]
+  },
+  "CNN_82_WM|shared": {
+   "wrong_share": 0.414917708314759,
+   "ci": [
+    0.40022407078786665,
+    0.42927209501602986
+   ],
+   "in_family": 0.4127957775360639,
+   "in_family_ci": [
+    0.3979080192287957,
+    0.426835821219938
+   ],
+   "out_of_family": 0.0021219307786951016,
+   "out_of_family_ci": [
+    0.0006255389926807067,
+    0.004155668582231405
+   ],
+   "per_scenario": {
+    "FLB": 0.42,
+    "LLB": 0.0,
+    "LOCA": 0.9428347689898199,
+    "LOCAC": 0.7957818930041153,
+    "LR": 0.003885111696961288,
+    "RI": 0.04673998428908091,
+    "RW": 0.8895939086294417,
+    "SGATR": 0.7693077564637197,
+    "SGBTR": 0.7250409165302782,
+    "SLBIC": 0.23061172254927054,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.7074144730707107,
+   "minus_ref": -0.10365364383659353,
+   "minus_ref_ci": [
+    -0.11824662223505554,
+    -0.08985904988303844
+   ]
+  },
+  "CNN_82_WM|own": {
+   "wrong_share": 0.5872220538150176,
+   "ci": [
+    0.5802638934421934,
+    0.5937956040362102
+   ],
+   "in_family": 0.5787164993491557,
+   "in_family_ci": [
+    0.5708683024301372,
+    0.5863215147145006
+   ],
+   "out_of_family": 0.008505554465861879,
+   "out_of_family_ci": [
+    0.004701782735321675,
+    0.012772903430783163
+   ],
+   "per_scenario": {
+    "FLB": 0.8921428571428571,
+    "LLB": 0.0,
+    "LOCA": 1.0,
+    "LOCAC": 0.9994855967078189,
+    "LR": 0.012904120993478563,
+    "RI": 0.8338570306362922,
+    "RW": 0.9581218274111675,
+    "SGATR": 0.9586321934945788,
+    "SGBTR": 0.9439071566731141,
+    "SLBIC": 0.7486562579984642,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.7268981262276071,
+   "minus_ref": 0.06865070166366505,
+   "minus_ref_ci": [
+    0.048290129016494966,
+    0.0884735859125532
+   ]
+  },
+  "GBM_6_W|shared": {
+   "wrong_share": 0.4059128760186159,
+   "ci": [
+    0.3907201173135083,
+    0.4196484749385325
+   ],
+   "in_family": 0.3982453950535832,
+   "in_family_ci": [
+    0.38324810765377804,
+    0.41212073958862055
+   ],
+   "out_of_family": 0.00766748096503272,
+   "out_of_family_ci": [
+    0.006515071230388732,
+    0.009051066905548728
+   ],
+   "per_scenario": {
+    "FLB": 0.28035714285714286,
+    "LLB": 0.0014939562678256146,
+    "LOCA": 0.9097494126859828,
+    "LOCAC": 0.7719478737997256,
+    "LR": 0.0,
+    "RI": 0.0408483896307934,
+    "RW": 0.8633671742808798,
+    "SGATR": 0.8070058381984988,
+    "SGBTR": 0.7760749888409463,
+    "SLBIC": 0.1382134630151011,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.7332503784813075,
+   "minus_ref": -0.1126584761327366,
+   "minus_ref_ci": [
+    -0.1269513208516838,
+    -0.09868215802757101
+   ]
+  },
+  "GBM_6_WM|shared": {
+   "wrong_share": 0.5266667855423406,
+   "ci": [
+    0.5086985801534647,
+    0.5433193173356631
+   ],
+   "in_family": 0.39278900162265296,
+   "in_family_ci": [
+    0.37706262089294695,
+    0.4076713953352082
+   ],
+   "out_of_family": 0.1338777839196876,
+   "out_of_family_ci": [
+    0.1187627851400204,
+    0.14874785435044446
+   ],
+   "per_scenario": {
+    "FLB": 0.42,
+    "LLB": 0.0531033546108923,
+    "LOCA": 0.9142521534847299,
+    "LOCAC": 0.649519890260631,
+    "LR": 0.0360760371860691,
+    "RI": 0.06284367635506677,
+    "RW": 0.8109137055837563,
+    "SGATR": 0.8070058381984988,
+    "SGBTR": 0.7705698556762387,
+    "SLBIC": 0.25031993857179424,
+    "SLBOC": 0.9905418403334402
+   },
+   "worst": "SLBOC",
+   "test_coverage_mean": 0.9562483080447048,
+   "minus_ref": 0.00809543339098806,
+   "minus_ref_ci": [
+    -0.004250613556033875,
+    0.019714233076558587
+   ]
+  },
+  "GBM_82_W|shared": {
+   "wrong_share": 0.40757119166919276,
+   "ci": [
+    0.39341863146703404,
+    0.42151771525080634
+   ],
+   "in_family": 0.4068044435726895,
+   "in_family_ci": [
+    0.3923979781477502,
+    0.4208556910271127
+   ],
+   "out_of_family": 0.0007667480965032721,
+   "out_of_family_ci": [
+    0.0,
+    0.0023001859133614418
+   ],
+   "per_scenario": {
+    "FLB": 0.21857142857142858,
+    "LLB": 0.0,
+    "LOCA": 0.9428347689898199,
+    "LOCAC": 0.7962962962962963,
+    "LR": 0.0,
+    "RI": 0.010997643362136685,
+    "RW": 0.8024534686971235,
+    "SGATR": 0.8068390325271059,
+    "SGBTR": 0.7725040916530278,
+    "SLBIC": 0.21269516252879447,
+    "SLBOC": 0.0
+   },
+   "worst": "LOCA",
+   "test_coverage_mean": 0.8179962329065273,
+   "minus_ref": -0.11100016048215977,
+   "minus_ref_ci": [
+    -0.12495343219413692,
+    -0.0971059896823707
+   ]
+  },
+  "GBM_82_WM|shared": {
+   "wrong_share": 0.5185713521513525,
+   "ci": [
+    0.499446612353704,
+    0.5378717337679962
+   ],
+   "in_family": 0.43824111552932365,
+   "in_family_ci": [
+    0.42494352392262097,
+    0.4508286533565436
+   ],
+   "out_of_family": 0.08033023662202884,
+   "out_of_family_ci": [
+    0.06689349678869246,
+    0.09518770134694135
+   ],
+   "per_scenario": {
+    "FLB": 0.2075,
+    "LLB": 0.08338992258590248,
+    "LOCA": 0.9428347689898199,
+    "LOCAC": 0.5620713305898491,
+    "LR": 0.0360760371860691,
+    "RI": 0.06284367635506677,
+    "RW": 0.8963620981387479,
+    "SGATR": 0.8070058381984988,
+    "SGBTR": 0.7768189257550959,
+    "SLBIC": 0.26004607115433837,
+    "SLBOC": 0.9905418403334402
+   },
+   "worst": "SLBOC",
+   "test_coverage_mean": 0.9727556261788316,
+   "minus_ref": 0.0,
+   "minus_ref_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "GV_6_W|shared": {
+   "wrong_share": 0.3471942369073305,
+   "ci": [
+    0.3317811755634689,
+    0.36293290778302195
+   ],
+   "in_family": 0.3366202457160179,
+   "in_family_ci": [
+    0.3213623654888695,
+    0.3510209303483538
+   ],
+   "out_of_family": 0.010573991191312566,
+   "out_of_family_ci": [
+    0.007145558070906452,
+    0.01575642541211205
+   ],
+   "per_scenario": {
+    "FLB": 0.16785714285714284,
+    "LLB": 0.03571913622164878,
+    "LOCA": 0.6716914643696162,
+    "LOCAC": 0.6080246913580247,
+    "LR": 0.0040238656861384765,
+    "RI": 0.061272584446190104,
+    "RW": 0.3096446700507614,
+    "SGATR": 0.8033361134278566,
+    "SGBTR": 0.7606011010266329,
+    "SLBIC": 0.23445098541080112,
+    "SLBOC": 0.0
+   },
+   "worst": "SGATR",
+   "test_coverage_mean": 0.5731261874154469,
+   "minus_ref": -0.17137711524402205,
+   "minus_ref_ci": [
+    -0.1846438110370195,
+    -0.1592554319625106
+   ]
+  },
+  "GV_6_WM|shared": {
+   "wrong_share": 0.5324619746438187,
+   "ci": [
+    0.5150077838371889,
+    0.5487657839836264
+   ],
+   "in_family": 0.507926035555714,
+   "in_family_ci": [
+    0.49158421481290754,
+    0.5231564500644088
+   ],
+   "out_of_family": 0.024535939088104707,
+   "out_of_family_ci": [
+    0.017124255269733043,
+    0.03333744587037118
+   ],
+   "per_scenario": {
+    "FLB": 0.3317857142857143,
+    "LLB": 0.0635610484856716,
+    "LOCA": 0.9028974158183242,
+    "LOCAC": 0.7626886145404664,
+    "LR": 0.006521437491327876,
+    "RI": 0.06284367635506677,
+    "RW": 0.8963620981387479,
+    "SGATR": 0.8041701417848207,
+    "SGBTR": 0.7614938253236125,
+    "SLBIC": 0.2661888917327873,
+    "SLBOC": 0.977717217056749
+   },
+   "worst": "SLBOC",
+   "test_coverage_mean": 0.9601581442030461,
+   "minus_ref": 0.013890622492466198,
+   "minus_ref_ci": [
+    0.002514869811070708,
+    0.025035481090521474
+   ]
+  },
+  "GV_82_W|shared": {
+   "wrong_share": 0.34220145860451845,
+   "ci": [
+    0.32680819426276037,
+    0.35663243646236314
+   ],
+   "in_family": 0.3313778284980653,
+   "in_family_ci": [
+    0.31613934576403335,
+    0.3456437025759393
+   ],
+   "out_of_family": 0.010823630106453166,
+   "out_of_family_ci": [
+    0.006895507291431711,
+    0.015735913200329694
+   ],
+   "per_scenario": {
+    "FLB": 0.26107142857142857,
+    "LLB": 0.0,
+    "LOCA": 0.6219655442443226,
+    "LOCAC": 0.4933127572016461,
+    "LR": 0.02192313028999584,
+    "RI": 0.05734485467399843,
+    "RW": 0.8426395939086294,
+    "SGATR": 0.7479566305254378,
+    "SGBTR": 0.7180479095372713,
+    "SLBIC": 0.18428461735346813,
+    "SLBOC": 0.012824623276691247
+   },
+   "worst": "RW",
+   "test_coverage_mean": 0.6231819513083272,
+   "minus_ref": -0.17636989354683408,
+   "minus_ref_ci": [
+    -0.19097160054704806,
+    -0.16313075870890667
+   ]
+  },
+  "GV_82_WM|shared": {
+   "wrong_share": 0.511064353346053,
+   "ci": [
+    0.49559656362386395,
+    0.5257814698909443
+   ],
+   "in_family": 0.33178794957293917,
+   "in_family_ci": [
+    0.3183896522297249,
+    0.3448772562411345
+   ],
+   "out_of_family": 0.17927640377311388,
+   "out_of_family_ci": [
+    0.16988370978931852,
+    0.18834792525338878
+   ],
+   "per_scenario": {
+    "FLB": 0.4117857142857143,
+    "LLB": 0.005704196658970528,
+    "LOCA": 0.898981989036805,
+    "LOCAC": 0.5872770919067215,
+    "LR": 0.03593728319689191,
+    "RI": 0.04870384917517675,
+    "RW": 0.8963620981387479,
+    "SGATR": 0.7886572143452878,
+    "SGBTR": 0.7741407528641571,
+    "SLBIC": 0.2347069362682365,
+    "SLBOC": 0.977717217056749
+   },
+   "worst": "SLBOC",
+   "test_coverage_mean": 0.9523695034619842,
+   "minus_ref": -0.007506998805299481,
+   "minus_ref_ci": [
+    -0.021884822857287163,
+    0.00639148704779739
+   ]
+  },
+  "T|shared": {
+   "wrong_share": 0.4919848076888786,
+   "ci": [
+    0.4755970683701857,
+    0.5076332442782191
+   ],
+   "in_family": 0.36556052852124604,
+   "in_family_ci": [
+    0.3505892323116303,
+    0.3797607825595231
+   ],
+   "out_of_family": 0.12642427916763252,
+   "out_of_family_ci": [
+    0.1210149153334198,
+    0.13334656125898522
+   ],
+   "per_scenario": {
+    "FLB": 0.5053571428571428,
+    "LLB": 0.03911449137579791,
+    "LOCA": 0.9095536413469069,
+    "LOCAC": 0.335562414266118,
+    "LR": 0.004301373664492854,
+    "RI": 0.060487038491751764,
+    "RW": 0.8456006768189509,
+    "SGATR": 0.8045037531276064,
+    "SGBTR": 0.7747359023954768,
+    "SLBIC": 0.24878423342718198,
+    "SLBOC": 0.977717217056749
+   },
+   "worst": "SLBOC",
+   "test_coverage_mean": 0.9631347960970078,
+   "minus_ref": -0.026586544462473938,
+   "minus_ref_ci": [
+    -0.04096762089998758,
+    -0.013291280106155216
+   ]
+  }
+ },
+ "seeds": {
+  "indist_coverage_0.01": {
+   "GBM_6_W": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.7085465665733492,
+     0.6965638986466004,
+     0.6958506446033416,
+     0.7081007827963125,
+     0.6993277580642285
+    ],
+    "mean": 0.7016779301367665,
+    "sd": 0.006206147885870927,
+    "min": 0.6958506446033416,
+    "max": 0.7085465665733492
+   },
+   "GBM_6_WM": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.9724862252812896,
+     0.9640163335175906,
+     0.9771045452113907,
+     0.9723257431215563,
+     0.9728785150050819
+    ],
+    "mean": 0.9717622724273818,
+    "sd": 0.0047599120932829185,
+    "min": 0.9640163335175906,
+    "max": 0.9771045452113907
+   },
+   "GBM_82_W": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.7977568160339509,
+     0.7980064549490915,
+     0.8012160981437564,
+     0.787699934024001,
+     0.7941013890622493
+    ],
+    "mean": 0.7957561384426098,
+    "sd": 0.005160388073783775,
+    "min": 0.787699934024001,
+    "max": 0.8012160981437564
+   },
+   "GBM_82_WM": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.9783170770849308,
+     0.9775503289884274,
+     0.9768370749451686,
+     0.9774611722330201,
+     0.9783884024892566
+    ],
+    "mean": 0.9777108111481606,
+    "sd": 0.0006477224474225399,
+    "min": 0.9768370749451686,
+    "max": 0.9783884024892566
+   },
+   "GV_6_W": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.5500080241079867,
+     0.5502398316720458,
+     0.5578181558816712,
+     0.5539665840480733,
+     0.5355646297319948
+    ],
+    "mean": 0.5495194450883545,
+    "sd": 0.00842822910931826,
+    "min": 0.5355646297319948,
+    "max": 0.5578181558816712
+   },
+   "GV_6_WM": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.9551898147322623,
+     0.9543695725825145,
+     0.9605392200567037,
+     0.9498047467056578,
+     0.9600756049285855
+    ],
+    "mean": 0.9559957918011447,
+    "sd": 0.004441588759250675,
+    "min": 0.9498047467056578,
+    "max": 0.9605392200567037
+   },
+   "GV_82_W": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.6139155863839804,
+     0.6173926998448672,
+     0.6142722134056098,
+     0.5809810809365026,
+     0.5957632709830424
+    ],
+    "mean": 0.6044649703108005,
+    "sd": 0.01565115797252938,
+    "min": 0.5809810809365026,
+    "max": 0.6173926998448672
+   },
+   "GV_82_WM": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.9635527183894723,
+     0.9590592179169416,
+     0.9570264438936539,
+     0.9633565735275762,
+     0.9529787271981598
+    ],
+    "mean": 0.9591947361851607,
+    "sd": 0.004462945309622501,
+    "min": 0.9529787271981598,
+    "max": 0.9635527183894723
+   },
+   "T": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.9573652395642018,
+     0.9595584957472227,
+     0.9592018687255933,
+     0.9603074124926446,
+     0.9624828373245841
+    ],
+    "mean": 0.9597831707708494,
+    "sd": 0.0018572702508227708,
+    "min": 0.9573652395642018,
+    "max": 0.9624828373245841
+   },
+   "MSP_82_W": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.7977568160339509,
+     0.7980064549490915,
+     0.8012160981437564,
+     0.787699934024001,
+     0.7941013890622493
+    ],
+    "mean": 0.7957561384426098,
+    "sd": 0.005160388073783775,
+    "min": 0.787699934024001,
+    "max": 0.8012160981437564
+   },
+   "MSP_82_WM": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.9783170770849308,
+     0.9775503289884274,
+     0.9768370749451686,
+     0.9774611722330201,
+     0.9783884024892566
+    ],
+    "mean": 0.9777108111481606,
+    "sd": 0.0006477224474225399,
+    "min": 0.9768370749451686,
+    "max": 0.9783884024892566
+   },
+   "CNN_82_W": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.6735614557515023,
+     0.6615074624204276,
+     0.6585474581409033,
+     0.6740250708796206,
+     0.6618105953888126
+    ],
+    "mean": 0.6658904085162533,
+    "sd": 0.007327886961805727,
+    "min": 0.6585474581409033,
+    "max": 0.6740250708796206
+   },
+   "CNN_82_WM": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.8339901214315009,
+     0.7889302972486225,
+     0.8387154294680907,
+     0.7983987446728839,
+     0.8441361601968581
+    ],
+    "mean": 0.8208341506035912,
+    "sd": 0.025283426644298418,
+    "min": 0.7889302972486225,
+    "max": 0.8441361601968581
+   }
+  },
+  "loso_wrong_share": {
+   "GBM_6_W": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.4059128760186159,
+     0.40698275708350423,
+     0.41420445427150016,
+     0.4069292630302598,
+     0.4085519159786737
+    ],
+    "mean": 0.4085162532765107,
+    "sd": 0.003316799064998859,
+    "min": 0.4059128760186159,
+    "max": 0.41420445427150016
+   },
+   "GBM_6_WM": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.5266667855423406,
+     0.5467448868600774,
+     0.4041119095593873,
+     0.5442484977086713,
+     0.5404860826304809
+    ],
+    "mean": 0.5124516324601915,
+    "sd": 0.06105850569062366,
+    "min": 0.4041119095593873,
+    "max": 0.5467448868600774
+   },
+   "GBM_82_W": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.40757119166919276,
+     0.4059307073696974,
+     0.4125104759187604,
+     0.39079189030152817,
+     0.39328827945293415
+    ],
+    "mean": 0.4020185089424226,
+    "sd": 0.009466689311453051,
+    "min": 0.39079189030152817,
+    "max": 0.4125104759187604
+   },
+   "GBM_82_WM": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.5185713521513525,
+     0.517644121895116,
+     0.5197303899716481,
+     0.5191062926837966,
+     0.5223872612827875
+    ],
+    "mean": 0.5194878835969401,
+    "sd": 0.0017923656878425665,
+    "min": 0.517644121895116,
+    "max": 0.5223872612827875
+   },
+   "GV_6_W": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.3471942369073305,
+     0.35532533300048147,
+     0.3284356555696225,
+     0.32720529234500095,
+     0.3511171341452542
+    ],
+    "mean": 0.3418555303935379,
+    "sd": 0.01313808575033477,
+    "min": 0.32720529234500095,
+    "max": 0.35532533300048147
+   },
+   "GV_6_WM": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.5324619746438187,
+     0.5336566751662774,
+     0.5434995809632496,
+     0.5299299227902499,
+     0.5277188352561474
+    ],
+    "mean": 0.5334533977639485,
+    "sd": 0.006067333051380637,
+    "min": 0.5277188352561474,
+    "max": 0.5434995809632496
+   },
+   "GV_82_W": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.34220145860451845,
+     0.3558602735329256,
+     0.3537383427542305,
+     0.32661685775931243,
+     0.3409176013266525
+    ],
+    "mean": 0.3438669067955279,
+    "sd": 0.011729475753012126,
+    "min": 0.32661685775931243,
+    "max": 0.3558602735329256
+   },
+   "GV_82_WM": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.511064353346053,
+     0.5175727964907901,
+     0.4995809632495854,
+     0.4994026497387707,
+     0.4972807189600756
+    ],
+    "mean": 0.5049802963570549,
+    "sd": 0.008875996295620105,
+    "min": 0.4972807189600756,
+    "max": 0.5175727964907901
+   },
+   "T": {
+    "seeds": [
+     42,
+     43,
+     44,
+     45,
+     46
+    ],
+    "values": [
+     0.4919848076888786,
+     0.5321410103243522,
+     0.5360460762111945,
+     0.41484638291043313,
+     0.5088889285141135
+    ],
+    "mean": 0.4967814411297944,
+    "sd": 0.049180695934071324,
+    "min": 0.41484638291043313,
+    "max": 0.5360460762111945
+   }
+  },
+  "T_minus_GBM_82_WM": {
+   "42": {
+    "diff": -0.020951837520728947,
+    "ci": [
+     -0.029565174834818325,
+     -0.01291421029926786
+    ]
+   },
+   "43": {
+    "diff": -0.017991833241204687,
+    "ci": [
+     -0.026398907609434995,
+     -0.009634396526556344
+    ]
+   },
+   "44": {
+    "diff": -0.017635206219575258,
+    "ci": [
+     -0.02627266665319495,
+     -0.009538066900959933
+    ]
+   },
+   "45": {
+    "diff": -0.01715375974037553,
+    "ci": [
+     -0.02559845959305722,
+     -0.009440932846716306
+    ]
+   },
+   "46": {
+    "diff": -0.015905565164672526,
+    "ci": [
+     -0.0226724698746776,
+     -0.009677509432848407
+    ]
+   }
+  },
+  "exploratory_loso_T_minus_GBM_82_WM": {
+   "42": {
+    "T": 0.4919848076888786,
+    "diff": -0.026586544462473938,
+    "ci": [
+     -0.04096762089998758,
+     -0.013291280106155216
+    ]
+   },
+   "43": {
+    "T": 0.5321410103243522,
+    "diff": 0.014496888429236243,
+    "ci": [
+     0.004733509599196611,
+     0.024140202178367643
+    ]
+   },
+   "44": {
+    "T": 0.5360460762111945,
+    "diff": 0.01631568623954638,
+    "ci": [
+     0.006218234744434855,
+     0.02635360952949478
+    ]
+   },
+   "45": {
+    "T": 0.41484638291043313,
+    "diff": -0.10425990977336347,
+    "ci": [
+     -0.11501527584029089,
+     -0.09388509575492154
+    ]
+   },
+   "46": {
+    "T": 0.5088889285141135,
+    "diff": -0.01349833276867396,
+    "ci": [
+     -0.02712905761513121,
+     -0.0004777657059252016
+    ]
+   }
+  }
+ }
+}
