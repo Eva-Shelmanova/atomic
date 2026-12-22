@@ -176,9 +176,9 @@ def run_nppad(kind: str, keys):
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "meta.json").write_text(json.dumps({
         **git_meta("paper/boost_b.py"), "kind": kind, "runs": d.runs,
-        "run_scenarios": list(d.run_sc), "scenarios": d.scenarios, "seed": SEED,
+        "run_scenarios": list(d.run_sc), "scenarios": list(d.classes), "seed": SEED,
     }, indent=1))
-    all_keys = list(range(5)) if kind == "nppad" else list(d.scenarios)
+    all_keys = list(range(5)) if kind == "nppad" else list(d.classes)
     for key in (keys or all_keys):
         t0 = time.time()
         if kind == "nppad":
