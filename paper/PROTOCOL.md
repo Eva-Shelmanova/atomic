@@ -1181,6 +1181,47 @@ writes `w3.json`, `nppad.json`, and `tep.json` separately and builds `report.jso
 all three parts exist. No design, split, arm, or confirmatory-criterion change. A26 runs restart
 only after this addendum is committed.
 
+## Addendum A27 (2026-12-22; A26 development results)
+
+Recorded after A26/A26b completed. Holdouts unread.
+
+### H5 — not supported
+- 3W well-split accuracy: `ABS` 0.152, `WINREF` 0.217, `SHAPE` 0.187; majority on the same windows 0.743.
+  Gain `WINREF − ABS` = 6.5 pp, below the 20 pp bar. `WINREF` remains far below majority.
+- 3W run-split accuracy stays high: `ABS` 0.965, `WINREF` 0.958, `SHAPE` 0.956.
+- NPPAD run-split accuracy: `ABS` 0.885, `WINREF` 0.861 (drop 2.3 pp). Passes the 10 pp bar.
+- TEP in-distribution accuracy: `ABS` 0.763, `WINREF` 0.693 (drop 7.0 pp). Passes the 10 pp bar.
+- Descriptive 3W run-split well-identity probe: mean fold accuracy `ABS` 0.510, `WINREF` 0.509.
+
+Window-mean referencing does not restore unseen-well diagnosis. The run-to-well collapse remains the
+central real-data result: 0.965 → 0.152, below majority.
+
+### Post-hoc development-cache diagnostic, after A26 metrics
+Leave-one-run nearest-centroid well identification from each run's per-channel missingness rates is
+0.900 (chance 0.033). The same missingness vectors identify fault class at 0.392 (majority 0.724) and,
+under leave-one-well, at 0.074. Missingness is a well fingerprint more than a fault fingerprint.
+`WINREF` does not change NaN locations, so a tree model can still read well identity from missingness.
+This diagnostic was not a pre-registered H5 criterion.
+
+## Addendum A28 (2026-12-22; missingness-masked 3W features, before any A28 model is run)
+
+Motivated by the A27 post-hoc missingness diagnostic. On 3W only, after fitting-run scaling, impute
+remaining NaNs with the fitting-run channel median (0 in scaled coordinates) so HGB cannot split on
+missingness. Arms:
+- `ABS_IMP`: imputed absolute-level window statistics
+- `WINREF_IMP`: impute, then subtract the window channel mean, then recompute statistics
+- `SHAPE_IMP`: imputed `std`/`slope`/`diff_std`
+
+Same 3W run and well splits as A26, seed 42. NPPAD and TEP are unchanged (no NaNs) and are not re-run.
+Holdouts unread. Code: `paper/asset_inv.py mask`.
+
+**Pre-registered confirmatory criteria for H6** (3W well split):
+- (a) `WINREF_IMP` accuracy exceeds A26 `ABS` well accuracy 0.152 by at least 20 pp.
+- (b) `WINREF_IMP` accuracy exceeds majority-class accuracy on the same evaluation windows.
+- (c) Mean run-split well-identity probe accuracy for `WINREF_IMP` is at least 20 pp below the A26
+  `ABS` probe mean 0.510.
+H6 is supported only if (a)–(c) all hold. A28 models start only after this addendum is committed.
+
 
 
 

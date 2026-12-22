@@ -51,6 +51,11 @@ def demean_window(W: np.ndarray) -> np.ndarray:
     return W - mu
 
 
+def impute_scaled(Xz: np.ndarray) -> np.ndarray:
+    """A28: replace NaNs with the fitting-run scaled median, which is 0 after scaling."""
+    return np.where(np.isfinite(Xz), Xz, 0.0).astype(np.float32)
+
+
 def gen7_nppad_like(W: np.ndarray) -> np.ndarray:
     """W: (L, C) -> (C, 7) with order first, last, mean, std, min, max, slope."""
     L, C = W.shape
@@ -130,11 +135,13 @@ def summarize_folds(rows: list[dict], y_all: np.ndarray) -> dict:
 
 
 # ---------------------------------------------------------------- 3W
-def w3_windows(runs, Xs, mu, sd, keep, ref: bool) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+def w3_windows(runs, Xs, mu, sd, keep, ref: bool, impute: bool = False) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     feats, ys, rids, wells = [], [], [], []
     well_ids = {w: i for i, w in enumerate(sorted({r["well"] for r in runs}))}
     for r in runs:
         Xz = w3.scale_run(Xs[r["rid"]], mu, sd, keep)
+        if impute:
+            Xz = impute_scaled(Xz)
         T = len(Xz)
         if T < w3.WIN_LEN:
             continue
@@ -158,7 +165,7 @@ def w3_windows(runs, Xs, mu, sd, keep, ref: bool) -> tuple[np.ndarray, np.ndarra
     return G, np.array(ys, np.int32), np.array(rids, np.int32), np.array(wells, np.int32)
 
 
-def run_w3() -> dict:
+def run_w3(impute: bool = False) -> dict:
     t0 = time.time()
     meta, Xs = w3.load_cache()
     fault = [r for r in meta["runs"] if r["kind"] == "fault"]
@@ -168,8 +175,10 @@ def run_w3() -> dict:
     for fi, (_, te_i) in enumerate(gkf.split(np.zeros(len(fault)), groups=wells)):
         well_fold[te_i] = fi
 
-    out = {"well": {a: [] for a in ARMS}, "run": {a: [] for a in ARMS}, "well_probe": []}
-    pooled = {split: {a: {"y": [], "pred": []} for a in ARMS} for split in ("well", "run")}
+    arms = ("ABS_IMP", "WINREF_IMP", "SHAPE_IMP") if impute else ARMS
+    abs_name, ref_name, shape_name = arms
+    out = {"well": {a: [] for a in arms}, "run": {a: [] for a in arms}, "well_probe": []}
+    pooled = {split: {a: {"y": [], "pred": []} for a in arms} for split in ("well", "run")}
 
     def eval_split(split: str, fold_ids: np.ndarray):
         for k in range(5):
@@ -181,21 +190,21 @@ def run_w3() -> dict:
                 assert not ({r["well"] for r in fit_r} & {r["well"] for r in test_r})
             mu, sd, keep = w3.fit_scaler_nan([Xs[r["rid"]] for r in fit_r])
             packs = {}
-            for arm, ref in (("ABS", False), ("WINREF", True), ("SHAPE", False)):
+            for arm, ref in ((abs_name, False), (ref_name, True), (shape_name, False)):
                 packs[arm] = {
-                    "fit": w3_windows(fit_r, Xs, mu, sd, keep, ref),
-                    "tune": w3_windows(tune_r, Xs, mu, sd, keep, ref),
-                    "test": w3_windows(test_r, Xs, mu, sd, keep, ref),
+                    "fit": w3_windows(fit_r, Xs, mu, sd, keep, ref, impute),
+                    "tune": w3_windows(tune_r, Xs, mu, sd, keep, ref, impute),
+                    "test": w3_windows(test_r, Xs, mu, sd, keep, ref, impute),
                 }
             # SHAPE uses ABS windows, then drops level stats
             for part in ("fit", "tune", "test"):
-                G, y, rid, well = packs["ABS"][part]
+                G, y, rid, well = packs[abs_name][part]
                 C = G.shape[1] // 7
-                packs["SHAPE"][part] = (shape_from_gen7(G.reshape(len(G), C, 7), "w3"), y, rid, well)
+                packs[shape_name][part] = (shape_from_gen7(G.reshape(len(G), C, 7), "w3"), y, rid, well)
 
-            seen = sorted(set(packs["ABS"]["fit"][1].tolist()))
+            seen = sorted(set(packs[abs_name]["fit"][1].tolist()))
             remap = {c: i for i, c in enumerate(seen)}
-            for arm in ARMS:
+            for arm in arms:
                 Xf, yf, _, wf = packs[arm]["fit"]
                 Xt, yt, _, _ = packs[arm]["tune"]
                 Xe, ye, _, we = packs[arm]["test"]
@@ -224,7 +233,7 @@ def run_w3() -> dict:
 
             if split == "run":
                 # Descriptive well-identity probe on the same run split.
-                for arm, ref in (("ABS", False), ("WINREF", True)):
+                for arm, ref in ((abs_name, False), (ref_name, True)):
                     Xf, _, _, wf = packs[arm]["fit"]
                     Xe, _, _, we = packs[arm]["test"]
                     # remap well ids present in fit
@@ -248,7 +257,7 @@ def run_w3() -> dict:
     summary = {"seconds": round(time.time() - t0), "well_probe": out["well_probe"]}
     for split in ("well", "run"):
         summary[split] = {}
-        for arm in ARMS:
+        for arm in arms:
             y = np.concatenate(pooled[split][arm]["y"]) if pooled[split][arm]["y"] else np.array([], np.int32)
             p = np.concatenate(pooled[split][arm]["pred"]) if pooled[split][arm]["pred"] else np.array([], np.int32)
             summary[split][arm] = {
@@ -258,10 +267,17 @@ def run_w3() -> dict:
                 "folds": out[split][arm],
             }
     print(
-        f"[w3] well ABS {summary['well']['ABS']['acc']:.3f} WINREF {summary['well']['WINREF']['acc']:.3f} "
-        f"SHAPE {summary['well']['SHAPE']['acc']:.3f} majority {summary['well']['ABS']['majority_acc']:.3f}",
+        f"[w3] well {abs_name} {summary['well'][abs_name]['acc']:.3f} {ref_name} {summary['well'][ref_name]['acc']:.3f} "
+        f"{shape_name} {summary['well'][shape_name]['acc']:.3f} majority {summary['well'][abs_name]['majority_acc']:.3f}",
         flush=True,
     )
+    if impute:
+        probe = [r["acc"] for r in out["well_probe"] if r["arm"] == ref_name]
+        summary["h6"] = {
+            "winref_imp_well_acc": summary["well"][ref_name]["acc"],
+            "majority_acc": summary["well"][ref_name]["majority_acc"],
+            "probe_mean": float(np.mean(probe)) if probe else None,
+        }
     return summary
 
 
@@ -453,7 +469,7 @@ def run_tep() -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("part", choices=["all", "w3", "nppad", "tep"])
+    ap.add_argument("part", choices=["all", "w3", "nppad", "tep", "mask"])
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     report_path = OUT / "report.json"
@@ -467,6 +483,23 @@ def main() -> None:
     if args.part in ("all", "tep"):
         rep["tep"] = run_tep()
         (OUT / "tep.json").write_text(json.dumps(rep["tep"], indent=2) + "\n")
+    if args.part == "mask":
+        mask = run_w3(impute=True)
+        (OUT / "mask.json").write_text(json.dumps(mask, indent=2) + "\n")
+        a26 = json.loads((OUT / "w3.json").read_text())
+        h6 = {
+            "a_gain_ge_20pp": (mask["well"]["WINREF_IMP"]["acc"] - a26["well"]["ABS"]["acc"]) >= 0.20,
+            "gain_vs_a26_abs": mask["well"]["WINREF_IMP"]["acc"] - a26["well"]["ABS"]["acc"],
+            "b_beats_majority": mask["well"]["WINREF_IMP"]["acc"] > mask["well"]["WINREF_IMP"]["majority_acc"],
+            "c_probe_drop_ge_20pp": (0.510 - mask["h6"]["probe_mean"]) >= 0.20,
+            "probe_mean": mask["h6"]["probe_mean"],
+        }
+        h6["supported"] = bool(h6["a_gain_ge_20pp"] and h6["b_beats_majority"] and h6["c_probe_drop_ge_20pp"])
+        mask["h6_criteria"] = h6
+        (OUT / "mask.json").write_text(json.dumps(mask, indent=2) + "\n")
+        print(f"[H6] {h6}", flush=True)
+        print(f"Saved {OUT / 'mask.json'}", flush=True)
+        return
 
     for part in ("w3", "nppad", "tep"):
         part_path = OUT / f"{part}.json"
