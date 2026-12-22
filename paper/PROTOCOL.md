@@ -1327,6 +1327,31 @@ Code: `paper/w3_claim.py`. ABS features and the A26 well/run splits are reused.
 A32 outputs start only after this addendum is committed. The 3W claim text is written only
 after these outputs are recorded.
 
+## Addendum A33 (2026-12-22; A32 3W claim results)
+
+Recorded after A32 completed. Holdout parquet files unread. Locked ABS re-score reproduced
+A26 window accuracies: run 0.965, well 0.152.
+
+- Run split, sensor ABS: window accuracy 0.965, macro recall 0.899, mean per-well accuracy 0.903.
+- Well split, sensor ABS: window accuracy 0.152, macro recall 0.367, mean per-well accuracy 0.406
+  on 29 scored wells. Accuracy on windows with one fitting well of that class: 0.0003
+  (`n=2962`). Accuracy on windows with ≥2 fitting wells: 0.168 (`n=27400`).
+- Well-split risk-coverage for ABS stays poor: risk 0.945 at 5% coverage and 0.848 at full
+  coverage. Well-level bootstrap intervals are wide. No 1% guarantee is claimed.
+- Within-well positive control on `WELL-00014`: leave-one-run-out accuracy 0.941, macro recall
+  0.917. Classes can be separated inside this well. The other multi-class wells remain
+  unevaluable because a minority class has one run.
+- Single-class-well label shuffle, B=20: null run-split accuracy mean 0.929, range
+  [0.923, 0.942]. Real accuracy 0.965 lies above every null draw. The run-split score is
+  therefore not fully explained by permuting which class a single-class well owns. Combined
+  with the no-sensor well-majority baseline 0.904, most of the run-split score is still
+  well recognition, with a smaller remainder above that baseline.
+
+The writable 3W claim is: run-grouped evaluation on these real wells does not separate fault
+diagnosis from well recognition; unseen-well accuracy collapses; the collapse is not explained
+by zero training support; and within-well separation on `WELL-00014` shows that the sensors
+can carry fault information when the well is already known.
+
 
 
 
