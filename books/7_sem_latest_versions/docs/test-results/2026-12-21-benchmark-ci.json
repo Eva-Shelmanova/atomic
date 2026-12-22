@@ -1,0 +1,544 @@
+{
+ "protocol_ref": "PROTOCOL.md section 8",
+ "matches_frozen_v1_0": true,
+ "test_runs": 222,
+ "test_windows": 13984,
+ "bootstrap_replicates": 2000,
+ "bootstrap_seed": 20261215,
+ "generator": {
+  "top1": {
+   "point": 0.8884,
+   "ci95": [
+    0.8697,
+    0.9066
+   ]
+  },
+  "top3": {
+   "point": 0.9961,
+   "ci95": [
+    0.9893,
+    1.0
+   ]
+  }
+ },
+ "with_memory": {
+  "true_confirmed": {
+   "point": 0.9692,
+   "ci95": [
+    0.9508,
+    0.9834
+   ]
+  },
+  "wrong_confirmed": {
+   "point": 0.0152,
+   "ci95": [
+    0.0096,
+    0.0215
+   ]
+  },
+  "top1_after_verification": {
+   "point": 0.9942,
+   "ci95": [
+    0.9873,
+    0.9983
+   ]
+  },
+  "identified_coverage": {
+   "point": 0.9519,
+   "ci95": [
+    0.9317,
+    0.968
+   ]
+  },
+  "identified_precision": {
+   "point": 0.9989,
+   "ci95": [
+    0.9986,
+    0.9993
+   ]
+  },
+  "identified_wrong_share_of_all": {
+   "point": 0.001,
+   "ci95": [
+    0.0006,
+    0.0013
+   ]
+  },
+  "novelty_false_alarm": {
+   "point": 0.0142,
+   "ci95": [
+    0.0084,
+    0.0213
+   ]
+  },
+  "per_class": {
+   "FLB": {
+    "runs": 20,
+    "windows": 671,
+    "identified_coverage": {
+     "point": 0.9806,
+     "ci95": [
+      0.9682,
+      0.991
+     ]
+    },
+    "identified_precision": {
+     "point": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "LLB": {
+    "runs": 20,
+    "windows": 1816,
+    "identified_coverage": {
+     "point": 0.9851,
+     "ci95": [
+      0.9779,
+      0.989
+     ]
+    },
+    "identified_precision": {
+     "point": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "LOCA": {
+    "runs": 20,
+    "windows": 1236,
+    "identified_coverage": {
+     "point": 0.9571,
+     "ci95": [
+      0.9035,
+      0.9864
+     ]
+    },
+    "identified_precision": {
+     "point": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "LOCAC": {
+    "runs": 20,
+    "windows": 1454,
+    "identified_coverage": {
+     "point": 0.9615,
+     "ci95": [
+      0.941,
+      0.975
+     ]
+    },
+    "identified_precision": {
+     "point": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "LR": {
+    "runs": 20,
+    "windows": 1824,
+    "identified_coverage": {
+     "point": 0.8975,
+     "ci95": [
+      0.7667,
+      0.9934
+     ]
+    },
+    "identified_precision": {
+     "point": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "RI": {
+    "runs": 20,
+    "windows": 662,
+    "identified_coverage": {
+     "point": 0.929,
+     "ci95": [
+      0.8759,
+      0.9796
+     ]
+    },
+    "identified_precision": {
+     "point": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "RW": {
+    "runs": 20,
+    "windows": 563,
+    "identified_coverage": {
+     "point": 0.8774,
+     "ci95": [
+      0.7617,
+      0.9573
+     ]
+    },
+    "identified_precision": {
+     "point": 0.9737,
+     "ci95": [
+      0.9663,
+      0.9817
+     ]
+    }
+   },
+   "SGATR": {
+    "runs": 20,
+    "windows": 1507,
+    "identified_coverage": {
+     "point": 0.9821,
+     "ci95": [
+      0.9756,
+      0.9884
+     ]
+    },
+    "identified_precision": {
+     "point": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "SGBTR": {
+    "runs": 22,
+    "windows": 1681,
+    "identified_coverage": {
+     "point": 0.9857,
+     "ci95": [
+      0.9819,
+      0.9892
+     ]
+    },
+    "identified_precision": {
+     "point": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "SLBIC": {
+    "runs": 20,
+    "windows": 985,
+    "identified_coverage": {
+     "point": 0.8883,
+     "ci95": [
+      0.787,
+      0.966
+     ]
+    },
+    "identified_precision": {
+     "point": 0.9989,
+     "ci95": [
+      0.9961,
+      1.0
+     ]
+    }
+   },
+   "SLBOC": {
+    "runs": 20,
+    "windows": 1585,
+    "identified_coverage": {
+     "point": 0.9621,
+     "ci95": [
+      0.9606,
+      0.9635
+     ]
+    },
+    "identified_precision": {
+     "point": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  }
+ },
+ "window_only": {
+  "true_confirmed": {
+   "point": 0.6866,
+   "ci95": [
+    0.6646,
+    0.7058
+   ]
+  },
+  "wrong_confirmed": {
+   "point": 0.0407,
+   "ci95": [
+    0.0294,
+    0.0516
+   ]
+  },
+  "top1_after_verification": {
+   "point": 0.8474,
+   "ci95": [
+    0.8239,
+    0.8685
+   ]
+  },
+  "identified_coverage": {
+   "point": 0.6232,
+   "ci95": [
+    0.5937,
+    0.6527
+   ]
+  },
+  "identified_precision": {
+   "point": 0.9854,
+   "ci95": [
+    0.9757,
+    0.9931
+   ]
+  },
+  "identified_wrong_share_of_all": {
+   "point": 0.0091,
+   "ci95": [
+    0.0043,
+    0.0153
+   ]
+  },
+  "novelty_false_alarm": {
+   "point": 0.0142,
+   "ci95": [
+    0.0084,
+    0.0213
+   ]
+  },
+  "per_class": {
+   "FLB": {
+    "runs": 20,
+    "windows": 671,
+    "identified_coverage": {
+     "point": 0.845,
+     "ci95": [
+      0.7936,
+      0.8929
+     ]
+    },
+    "identified_precision": {
+     "point": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "LLB": {
+    "runs": 20,
+    "windows": 1816,
+    "identified_coverage": {
+     "point": 0.978,
+     "ci95": [
+      0.9624,
+      0.989
+     ]
+    },
+    "identified_precision": {
+     "point": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "LOCA": {
+    "runs": 20,
+    "windows": 1236,
+    "identified_coverage": {
+     "point": 0.0008,
+     "ci95": [
+      0.0,
+      0.0025
+     ]
+    },
+    "identified_precision": {
+     "point": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "LOCAC": {
+    "runs": 20,
+    "windows": 1454,
+    "identified_coverage": {
+     "point": 0.0007,
+     "ci95": [
+      0.0,
+      0.0021
+     ]
+    },
+    "identified_precision": {
+     "point": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "LR": {
+    "runs": 20,
+    "windows": 1824,
+    "identified_coverage": {
+     "point": 0.8871,
+     "ci95": [
+      0.7789,
+      0.9611
+     ]
+    },
+    "identified_precision": {
+     "point": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "RI": {
+    "runs": 20,
+    "windows": 662,
+    "identified_coverage": {
+     "point": 0.3746,
+     "ci95": [
+      0.21,
+      0.5262
+     ]
+    },
+    "identified_precision": {
+     "point": 0.7177,
+     "ci95": [
+      0.5108,
+      0.9062
+     ]
+    }
+   },
+   "RW": {
+    "runs": 20,
+    "windows": 563,
+    "identified_coverage": {
+     "point": 0.0462,
+     "ci95": [
+      0.0321,
+      0.0603
+     ]
+    },
+    "identified_precision": {
+     "point": 0.4615,
+     "ci95": [
+      0.2917,
+      0.6
+     ]
+    }
+   },
+   "SGATR": {
+    "runs": 20,
+    "windows": 1507,
+    "identified_coverage": {
+     "point": 0.5912,
+     "ci95": [
+      0.4288,
+      0.7463
+     ]
+    },
+    "identified_precision": {
+     "point": 0.982,
+     "ci95": [
+      0.951,
+      0.9981
+     ]
+    }
+   },
+   "SGBTR": {
+    "runs": 22,
+    "windows": 1681,
+    "identified_coverage": {
+     "point": 0.7091,
+     "ci95": [
+      0.5611,
+      0.8529
+     ]
+    },
+    "identified_precision": {
+     "point": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "SLBIC": {
+    "runs": 20,
+    "windows": 985,
+    "identified_coverage": {
+     "point": 0.8832,
+     "ci95": [
+      0.7982,
+      0.953
+     ]
+    },
+    "identified_precision": {
+     "point": 0.9713,
+     "ci95": [
+      0.9281,
+      0.9986
+     ]
+    }
+   },
+   "SLBOC": {
+    "runs": 20,
+    "windows": 1585,
+    "identified_coverage": {
+     "point": 0.9621,
+     "ci95": [
+      0.9606,
+      0.9635
+     ]
+    },
+    "identified_precision": {
+     "point": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  }
+ },
+ "zero_false_diagnosis_upper_bounds_95": {
+  "4_out_of_scope_probe_runs": {
+   "k": 0,
+   "n": 4,
+   "upper_95": 0.5271
+  },
+  "7_probe_scenarios": {
+   "k": 0,
+   "n": 7,
+   "upper_95": 0.3482
+  },
+  "12_variable_power_runs": {
+   "k": 0,
+   "n": 12,
+   "upper_95": 0.2209
+  }
+ },
+ "runtime_s": 165.0
+}

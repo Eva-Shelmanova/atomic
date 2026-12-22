@@ -298,8 +298,8 @@ function titleCols(l) {
 }
 
 function titleBlock(lines) {
-  // строки титульного листа: {text, align, bold, size, before, after}; {cols: [...]} — две колонки; {pageBreak: true}
-  return lines.flatMap((l) => l.pageBreak ? [new d.Paragraph({ children: [new d.PageBreak()] })] : l.cols ? [titleCols(l), new d.Paragraph({ children: [], spacing: { after: l.after || 0, line: 240 } })] : [new d.Paragraph({
+  // строки титульного листа: {text, align, bold, size, before, after}; {cols: [...]} — две колонки; {pageBreak: true}; {raw: Paragraph|Table}
+  return lines.flatMap((l) => l.raw ? [l.raw] : l.pageBreak ? [new d.Paragraph({ children: [new d.PageBreak()] })] : l.cols ? [titleCols(l), new d.Paragraph({ children: [], spacing: { after: l.after || 0, line: 240 } })] : [new d.Paragraph({
     children: (l.text || "").split("\\n").flatMap((t, k) => [
       ...(k ? [new d.TextRun({ break: 1 })] : []),
       new d.TextRun({ text: t, bold: l.bold, size: l.size || 28, font: FONT, allCaps: l.caps }),
