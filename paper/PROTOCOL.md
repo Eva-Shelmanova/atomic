@@ -1352,6 +1352,32 @@ diagnosis from well recognition; unseen-well accuracy collapses; the collapse is
 by zero training support; and within-well separation on `WELL-00014` shows that the sensors
 can carry fault information when the well is already known.
 
+## Addendum A34 (2026-12-22; 3W claim checks, before any A34 output is read)
+
+The A33 wording is not locked. These checks are diagnostic because A31/A33 numbers have
+already been seen. Holdout parquet files are not read. Code: `paper/w3_claim_checks.py`.
+
+1. Confirm that the A30 no-sensor run-split rows and the A32 sensor run-split rows use the
+   same fold assignment. List every run-split test run with no same-well fitting run.
+   Report sensor ABS accuracy on exactly those runs, using the saved A32 predictions.
+2. Re-run the A32 single-class-well label shuffle (B=20, same seed) and additionally save
+   macro recall and mean per-well accuracy for each null draw.
+3. Report well-split per-class recall with the number of wells contributing to each class.
+   Report the well-split predicted-class distribution, to see whether predictions are pushed
+   away from class 4.
+4. On the well-split ABS scores, take the top 5% of windows by pooled confidence and report
+   how many wells contribute, the risk, and the same top-5% risk computed inside each fold
+   separately.
+5. For `WELL-00014`, read timestamps from development filenames only and report the time
+   span of each class.
+6. Record the A20 versus A26/A32 pipeline differences from code, not from the shared window
+   count alone.
+7. From `paper/splits/w3_split.json` filenames only, list the classes covered by the eight
+   holdout wells that are absent from the development-well set.
+
+A34 outputs start only after this addendum is committed. The 3W wording stays provisional
+until these checks are recorded.
+
 
 
 
