@@ -93,7 +93,8 @@ def fit_scaler_nan(X_list: list[np.ndarray]) -> tuple[np.ndarray, np.ndarray, np
 
 
 def scale_run(X: np.ndarray, mu: np.ndarray, sd: np.ndarray, keep: np.ndarray) -> np.ndarray:
-    return ((X[:, keep] - mu[keep]) / sd[keep]).astype(np.float32)
+    # C-contiguous so later reductions do not depend on column-slice strides (A22 Guard 3).
+    return np.ascontiguousarray(((X[:, keep] - mu[keep]) / sd[keep]).astype(np.float32))
 
 
 def z_gen7_nan(W: np.ndarray) -> np.ndarray:
@@ -243,8 +244,9 @@ def verify_causality(meta: dict, Xs: dict[int, np.ndarray]) -> dict:
             Xz_pert[end + 1 :] = rng.normal(0, 50.0, size=Xz_pert[end + 1 :].shape).astype(np.float32)
         w1 = z_gen7_nan(Xz_pert[end - WIN_LEN + 1 : end + 1])
         m1 = z_mem_smooth_nan(Xz_pert, anc, end)
-        assert np.array_equal(w0, w1, equal_nan=True), "Guard 3 VIOLATED in z_gen7_nan!"
-        assert np.array_equal(m0, m1, equal_nan=True), "Guard 3 VIOLATED in z_mem_smooth_nan!"
+        # float32 reductions: exact equality is too strict; match paper Guard 3 allclose practice (A22).
+        assert np.allclose(w0, w1, rtol=1e-5, atol=1e-6, equal_nan=True), "Guard 3 VIOLATED in z_gen7_nan!"
+        assert np.allclose(m0, m1, rtol=1e-5, atol=1e-6, equal_nan=True), "Guard 3 VIOLATED in z_mem_smooth_nan!"
     return {"checked_runs": len(fault_runs), "passed": True}
 
 

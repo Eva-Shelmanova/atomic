@@ -1041,6 +1041,15 @@ Boost A implementation fix (no design change): `paper/boost_a_nppad.py` previous
 Python's process-salted `hash(cname)`. Replaced by a stable condition index so the jitter draws are
 reproducible. Boost A and 3W runs start only after this addendum is committed.
 
+## Addendum A22 (2026-12-22; 3W Guard 3 false positive, before any 3W model is run)
+
+The A20 Guard 3 check in `paper/w3_exp.py` failed on `z_mem_smooth_nan` with max abs diff `1.49e-7` after
+perturbing samples strictly after the window end. Diagnosis (development cache only, no model fitted):
+the prefix was bit-identical; `scale_run` returned a non-contiguous column slice, and `nansum` on that
+view vs a contiguous copy differed at float32 roundoff. Fix: `scale_run` now returns a C-contiguous array,
+and Guard 3 uses `allclose(rtol=1e-5, atol=1e-6)` rather than exact equality. No design, split, or
+metric change. 3W experiments start only after this addendum is committed and Guard 3 passes.
+
 
 
 
