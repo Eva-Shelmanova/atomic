@@ -1304,6 +1304,29 @@ The 3W headline is still not adopted. A well-split sensor accuracy near 0.15–0
 per-well majority baseline 0.217, and far below the window-weighted majority 0.743. The next
 writing step must use window-weighted, macro, and per-well numbers together.
 
+## Addendum A32 (2026-12-22; locked 3W claim analyses, before any A32 output is read)
+
+These analyses support writing the 3W claim. They are diagnostic because A20/A26/A31 numbers
+have already been seen. Holdout parquet files are not read. No new method is introduced.
+Code: `paper/w3_claim.py`. ABS features and the A26 well/run splits are reused.
+
+1. Locked re-score of A26 `ABS` on the run split and the well split. Save window labels,
+   predictions, wells, and selective scores. Report window accuracy, macro recall, and mean
+   per-well accuracy. On the well split, also report accuracy on windows with 1 versus ≥2
+   fitting wells of that class.
+2. Well-split risk-coverage curve for `ABS`, with a well-level bootstrap (B=1000). No 1%
+   selective-risk guarantee is claimed for 3W.
+3. Within-well positive control: only `WELL-00014` has at least two classes with ≥2 runs
+   (`3:25`, `4:17`, `9:3`). Use leave-one-run-out within that well. The other multi-class wells
+   are reported as unevaluable because a minority class has one run.
+4. Permutation null: B=20 shuffles of class labels among the 25 single-class wells, keeping
+   each well's runs together. Retrain the A26 `ABS` run-split model after each shuffle.
+   If the real run-split accuracy 0.965 falls inside this null, the run-split score is not
+   evidence of fault content beyond well identity.
+
+A32 outputs start only after this addendum is committed. The 3W claim text is written only
+after these outputs are recorded.
+
 
 
 
