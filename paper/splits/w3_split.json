@@ -1,0 +1,4940 @@
+{
+  "dataset": "Petrobras 3W v2.0.0 (real WELL-*.parquet only)",
+  "upstream_commit": "82116f0a7a239a3f35aa9b9302aa7fa961a60bce",
+  "train_classes": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9
+  ],
+  "ood_classes": [
+    1,
+    6
+  ],
+  "class_names": {
+    "0": "NORMAL",
+    "1": "ABRUPT_INCREASE_OF_BSW",
+    "2": "SPURIOUS_CLOSURE_OF_DHSV",
+    "3": "SEVERE_SLUGGING",
+    "4": "FLOW_INSTABILITY",
+    "5": "RAPID_PRODUCTIVITY_LOSS",
+    "6": "QUICK_RESTRICTION_IN_PCK",
+    "7": "SCALING_IN_PCK",
+    "8": "HYDRATE_IN_PRODUCTION_LINE",
+    "9": "HYDRATE_IN_SERVICE_LINE"
+  },
+  "split_rule": "Sorted by (well, filename) within each class. Trainable fault classes {2,3,4,5,7,8,9} and normal class 0 hold out every 5th instance (idx % 5 == 4); OOD probe classes {1,6} hold out the last instance per class. Dev fault runs assigned to 5 stratified folds by dev_idx % 5. 100 dev normal runs sampled uniformly across sorted dev normal runs.",
+  "counts": {
+    "dev_fault": 415,
+    "holdout_fault": 100,
+    "dev_ood": 8,
+    "holdout_ood": 2,
+    "dev_normal_all": 476,
+    "dev_normal_subset": 100,
+    "holdout_normal": 118,
+    "dev_fault_by_class": {
+      "2": 18,
+      "3": 26,
+      "4": 275,
+      "5": 9,
+      "7": 29,
+      "8": 12,
+      "9": 46
+    },
+    "dev_fault_by_fold": {
+      "0": 86,
+      "1": 84,
+      "2": 83,
+      "3": 82,
+      "4": 80
+    }
+  },
+  "dev_fault": [
+    {
+      "path": "dataset/2/WELL-00002_20131104004101.parquet",
+      "file": "WELL-00002_20131104004101.parquet",
+      "well": "WELL-00002",
+      "cls": 2,
+      "fold": 0
+    },
+    {
+      "path": "dataset/2/WELL-00003_20141122190000.parquet",
+      "file": "WELL-00003_20141122190000.parquet",
+      "well": "WELL-00003",
+      "cls": 2,
+      "fold": 1
+    },
+    {
+      "path": "dataset/2/WELL-00003_20170728130240.parquet",
+      "file": "WELL-00003_20170728130240.parquet",
+      "well": "WELL-00003",
+      "cls": 2,
+      "fold": 2
+    },
+    {
+      "path": "dataset/2/WELL-00003_20180206171508.parquet",
+      "file": "WELL-00003_20180206171508.parquet",
+      "well": "WELL-00003",
+      "cls": 2,
+      "fold": 3
+    },
+    {
+      "path": "dataset/2/WELL-00010_20171218180131.parquet",
+      "file": "WELL-00010_20171218180131.parquet",
+      "well": "WELL-00010",
+      "cls": 2,
+      "fold": 4
+    },
+    {
+      "path": "dataset/2/WELL-00011_20140515083000.parquet",
+      "file": "WELL-00011_20140515083000.parquet",
+      "well": "WELL-00011",
+      "cls": 2,
+      "fold": 0
+    },
+    {
+      "path": "dataset/2/WELL-00011_20140530083203.parquet",
+      "file": "WELL-00011_20140530083203.parquet",
+      "well": "WELL-00011",
+      "cls": 2,
+      "fold": 1
+    },
+    {
+      "path": "dataset/2/WELL-00011_20140606213810.parquet",
+      "file": "WELL-00011_20140606213810.parquet",
+      "well": "WELL-00011",
+      "cls": 2,
+      "fold": 2
+    },
+    {
+      "path": "dataset/2/WELL-00011_20140726165720.parquet",
+      "file": "WELL-00011_20140726165720.parquet",
+      "well": "WELL-00011",
+      "cls": 2,
+      "fold": 3
+    },
+    {
+      "path": "dataset/2/WELL-00011_20140823230118.parquet",
+      "file": "WELL-00011_20140823230118.parquet",
+      "well": "WELL-00011",
+      "cls": 2,
+      "fold": 4
+    },
+    {
+      "path": "dataset/2/WELL-00011_20140916050300.parquet",
+      "file": "WELL-00011_20140916050300.parquet",
+      "well": "WELL-00011",
+      "cls": 2,
+      "fold": 0
+    },
+    {
+      "path": "dataset/2/WELL-00011_20140921183228.parquet",
+      "file": "WELL-00011_20140921183228.parquet",
+      "well": "WELL-00011",
+      "cls": 2,
+      "fold": 1
+    },
+    {
+      "path": "dataset/2/WELL-00011_20140929153332.parquet",
+      "file": "WELL-00011_20140929153332.parquet",
+      "well": "WELL-00011",
+      "cls": 2,
+      "fold": 2
+    },
+    {
+      "path": "dataset/2/WELL-00011_20140929210121.parquet",
+      "file": "WELL-00011_20140929210121.parquet",
+      "well": "WELL-00011",
+      "cls": 2,
+      "fold": 3
+    },
+    {
+      "path": "dataset/2/WELL-00011_20141005160056.parquet",
+      "file": "WELL-00011_20141005160056.parquet",
+      "well": "WELL-00011",
+      "cls": 2,
+      "fold": 4
+    },
+    {
+      "path": "dataset/2/WELL-00011_20141006150121.parquet",
+      "file": "WELL-00011_20141006150121.parquet",
+      "well": "WELL-00011",
+      "cls": 2,
+      "fold": 0
+    },
+    {
+      "path": "dataset/2/WELL-00012_20170320123144.parquet",
+      "file": "WELL-00012_20170320123144.parquet",
+      "well": "WELL-00012",
+      "cls": 2,
+      "fold": 1
+    },
+    {
+      "path": "dataset/2/WELL-00013_20170329010229.parquet",
+      "file": "WELL-00013_20170329010229.parquet",
+      "well": "WELL-00013",
+      "cls": 2,
+      "fold": 2
+    },
+    {
+      "path": "dataset/3/WELL-00001_20170320120025.parquet",
+      "file": "WELL-00001_20170320120025.parquet",
+      "well": "WELL-00001",
+      "cls": 3,
+      "fold": 0
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170917140000.parquet",
+      "file": "WELL-00014_20170917140000.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 1
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170917190000.parquet",
+      "file": "WELL-00014_20170917190000.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 2
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170918010114.parquet",
+      "file": "WELL-00014_20170918010114.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 3
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170918110103.parquet",
+      "file": "WELL-00014_20170918110103.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 4
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170919200016.parquet",
+      "file": "WELL-00014_20170919200016.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 0
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170920000042.parquet",
+      "file": "WELL-00014_20170920000042.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 1
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170920050228.parquet",
+      "file": "WELL-00014_20170920050228.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 2
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170920180207.parquet",
+      "file": "WELL-00014_20170920180207.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 3
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170920230053.parquet",
+      "file": "WELL-00014_20170920230053.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 4
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170921040404.parquet",
+      "file": "WELL-00014_20170921040404.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 0
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170921090155.parquet",
+      "file": "WELL-00014_20170921090155.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 1
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170921190114.parquet",
+      "file": "WELL-00014_20170921190114.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 2
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170922000042.parquet",
+      "file": "WELL-00014_20170922000042.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 3
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170922050124.parquet",
+      "file": "WELL-00014_20170922050124.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 4
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170922100042.parquet",
+      "file": "WELL-00014_20170922100042.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 0
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170925000031.parquet",
+      "file": "WELL-00014_20170925000031.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 1
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170925050042.parquet",
+      "file": "WELL-00014_20170925050042.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 2
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170925100124.parquet",
+      "file": "WELL-00014_20170925100124.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 3
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170925150218.parquet",
+      "file": "WELL-00014_20170925150218.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 4
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170926010340.parquet",
+      "file": "WELL-00014_20170926010340.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 0
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170926060042.parquet",
+      "file": "WELL-00014_20170926060042.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 1
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170926110103.parquet",
+      "file": "WELL-00014_20170926110103.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 2
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170926160228.parquet",
+      "file": "WELL-00014_20170926160228.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 3
+    },
+    {
+      "path": "dataset/3/WELL-00014_20171028120000.parquet",
+      "file": "WELL-00014_20171028120000.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 4
+    },
+    {
+      "path": "dataset/3/WELL-00014_20171028170038.parquet",
+      "file": "WELL-00014_20171028170038.parquet",
+      "well": "WELL-00014",
+      "cls": 3,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170316110203.parquet",
+      "file": "WELL-00001_20170316110203.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170316130000.parquet",
+      "file": "WELL-00001_20170316130000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170316150005.parquet",
+      "file": "WELL-00001_20170316150005.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170316170000.parquet",
+      "file": "WELL-00001_20170316170000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170316210000.parquet",
+      "file": "WELL-00001_20170316210000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170316230000.parquet",
+      "file": "WELL-00001_20170316230000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170317010000.parquet",
+      "file": "WELL-00001_20170317010000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170317030000.parquet",
+      "file": "WELL-00001_20170317030000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170317070000.parquet",
+      "file": "WELL-00001_20170317070000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170317090000.parquet",
+      "file": "WELL-00001_20170317090000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170317110000.parquet",
+      "file": "WELL-00001_20170317110000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170317130005.parquet",
+      "file": "WELL-00001_20170317130005.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170317170000.parquet",
+      "file": "WELL-00001_20170317170000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170317190000.parquet",
+      "file": "WELL-00001_20170317190000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170317210000.parquet",
+      "file": "WELL-00001_20170317210000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170317230020.parquet",
+      "file": "WELL-00001_20170317230020.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170318030000.parquet",
+      "file": "WELL-00001_20170318030000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170318050025.parquet",
+      "file": "WELL-00001_20170318050025.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170318070000.parquet",
+      "file": "WELL-00001_20170318070000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170318090000.parquet",
+      "file": "WELL-00001_20170318090000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170318130000.parquet",
+      "file": "WELL-00001_20170318130000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170319170033.parquet",
+      "file": "WELL-00001_20170319170033.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170320180146.parquet",
+      "file": "WELL-00001_20170320180146.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170421150000.parquet",
+      "file": "WELL-00001_20170421150000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170421190000.parquet",
+      "file": "WELL-00001_20170421190000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170421210000.parquet",
+      "file": "WELL-00001_20170421210000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170421230000.parquet",
+      "file": "WELL-00001_20170421230000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170422010000.parquet",
+      "file": "WELL-00001_20170422010000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170626070000.parquet",
+      "file": "WELL-00001_20170626070000.parquet",
+      "well": "WELL-00001",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131208220000.parquet",
+      "file": "WELL-00002_20131208220000.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131209000000.parquet",
+      "file": "WELL-00002_20131209000000.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131209020000.parquet",
+      "file": "WELL-00002_20131209020000.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131209060000.parquet",
+      "file": "WELL-00002_20131209060000.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131209080000.parquet",
+      "file": "WELL-00002_20131209080000.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131209100000.parquet",
+      "file": "WELL-00002_20131209100000.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131209120000.parquet",
+      "file": "WELL-00002_20131209120000.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131212100000.parquet",
+      "file": "WELL-00002_20131212100000.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131214210010.parquet",
+      "file": "WELL-00002_20131214210010.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131214230010.parquet",
+      "file": "WELL-00002_20131214230010.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131215010010.parquet",
+      "file": "WELL-00002_20131215010010.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131215050030.parquet",
+      "file": "WELL-00002_20131215050030.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131215070015.parquet",
+      "file": "WELL-00002_20131215070015.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131215090025.parquet",
+      "file": "WELL-00002_20131215090025.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131215110025.parquet",
+      "file": "WELL-00002_20131215110025.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131215150122.parquet",
+      "file": "WELL-00002_20131215150122.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131215170101.parquet",
+      "file": "WELL-00002_20131215170101.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131215190132.parquet",
+      "file": "WELL-00002_20131215190132.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131215210107.parquet",
+      "file": "WELL-00002_20131215210107.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140109020025.parquet",
+      "file": "WELL-00002_20140109020025.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140109040025.parquet",
+      "file": "WELL-00002_20140109040025.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140109140010.parquet",
+      "file": "WELL-00002_20140109140010.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140109160010.parquet",
+      "file": "WELL-00002_20140109160010.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140115170036.parquet",
+      "file": "WELL-00002_20140115170036.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140118230030.parquet",
+      "file": "WELL-00002_20140118230030.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140119010020.parquet",
+      "file": "WELL-00002_20140119010020.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140119030025.parquet",
+      "file": "WELL-00002_20140119030025.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140119070138.parquet",
+      "file": "WELL-00002_20140119070138.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140119090112.parquet",
+      "file": "WELL-00002_20140119090112.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140119110010.parquet",
+      "file": "WELL-00002_20140119110010.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140119130010.parquet",
+      "file": "WELL-00002_20140119130010.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140119170015.parquet",
+      "file": "WELL-00002_20140119170015.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140119190132.parquet",
+      "file": "WELL-00002_20140119190132.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140119210015.parquet",
+      "file": "WELL-00002_20140119210015.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140119230030.parquet",
+      "file": "WELL-00002_20140119230030.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140120030132.parquet",
+      "file": "WELL-00002_20140120030132.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140120050203.parquet",
+      "file": "WELL-00002_20140120050203.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140120070122.parquet",
+      "file": "WELL-00002_20140120070122.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140120090010.parquet",
+      "file": "WELL-00002_20140120090010.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140120130224.parquet",
+      "file": "WELL-00002_20140120130224.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140120150112.parquet",
+      "file": "WELL-00002_20140120150112.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140120170010.parquet",
+      "file": "WELL-00002_20140120170010.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140120190122.parquet",
+      "file": "WELL-00002_20140120190122.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140120230224.parquet",
+      "file": "WELL-00002_20140120230224.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140121010056.parquet",
+      "file": "WELL-00002_20140121010056.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140121030030.parquet",
+      "file": "WELL-00002_20140121030030.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140121050010.parquet",
+      "file": "WELL-00002_20140121050010.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140121090056.parquet",
+      "file": "WELL-00002_20140121090056.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140121110117.parquet",
+      "file": "WELL-00002_20140121110117.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140121130132.parquet",
+      "file": "WELL-00002_20140121130132.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140121150025.parquet",
+      "file": "WELL-00002_20140121150025.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140121190234.parquet",
+      "file": "WELL-00002_20140121190234.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140121210041.parquet",
+      "file": "WELL-00002_20140121210041.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140121230117.parquet",
+      "file": "WELL-00002_20140121230117.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140122010051.parquet",
+      "file": "WELL-00002_20140122010051.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140122050010.parquet",
+      "file": "WELL-00002_20140122050010.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140122070127.parquet",
+      "file": "WELL-00002_20140122070127.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140122090112.parquet",
+      "file": "WELL-00002_20140122090112.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140122110030.parquet",
+      "file": "WELL-00002_20140122110030.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140122150127.parquet",
+      "file": "WELL-00002_20140122150127.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140122170112.parquet",
+      "file": "WELL-00002_20140122170112.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140122190127.parquet",
+      "file": "WELL-00002_20140122190127.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140122210153.parquet",
+      "file": "WELL-00002_20140122210153.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140123010219.parquet",
+      "file": "WELL-00002_20140123010219.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140123030132.parquet",
+      "file": "WELL-00002_20140123030132.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140123050030.parquet",
+      "file": "WELL-00002_20140123050030.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140123070010.parquet",
+      "file": "WELL-00002_20140123070010.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140124070020.parquet",
+      "file": "WELL-00002_20140124070020.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140124090054.parquet",
+      "file": "WELL-00002_20140124090054.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140124110131.parquet",
+      "file": "WELL-00002_20140124110131.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140124130041.parquet",
+      "file": "WELL-00002_20140124130041.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140124170136.parquet",
+      "file": "WELL-00002_20140124170136.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140124190008.parquet",
+      "file": "WELL-00002_20140124190008.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140124210029.parquet",
+      "file": "WELL-00002_20140124210029.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140124230055.parquet",
+      "file": "WELL-00002_20140124230055.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140125030033.parquet",
+      "file": "WELL-00002_20140125030033.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140125050245.parquet",
+      "file": "WELL-00002_20140125050245.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140125070141.parquet",
+      "file": "WELL-00002_20140125070141.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140125090025.parquet",
+      "file": "WELL-00002_20140125090025.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140125130107.parquet",
+      "file": "WELL-00002_20140125130107.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140125150112.parquet",
+      "file": "WELL-00002_20140125150112.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140125170107.parquet",
+      "file": "WELL-00002_20140125170107.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140125190016.parquet",
+      "file": "WELL-00002_20140125190016.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140125230059.parquet",
+      "file": "WELL-00002_20140125230059.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140126010016.parquet",
+      "file": "WELL-00002_20140126010016.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140126030133.parquet",
+      "file": "WELL-00002_20140126030133.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140126050141.parquet",
+      "file": "WELL-00002_20140126050141.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140126090141.parquet",
+      "file": "WELL-00002_20140126090141.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140126110241.parquet",
+      "file": "WELL-00002_20140126110241.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140126130124.parquet",
+      "file": "WELL-00002_20140126130124.parquet",
+      "well": "WELL-00002",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140804190012.parquet",
+      "file": "WELL-00004_20140804190012.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140804230059.parquet",
+      "file": "WELL-00004_20140804230059.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140805010033.parquet",
+      "file": "WELL-00004_20140805010033.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140805030025.parquet",
+      "file": "WELL-00004_20140805030025.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140805050008.parquet",
+      "file": "WELL-00004_20140805050008.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140805090050.parquet",
+      "file": "WELL-00004_20140805090050.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140805110107.parquet",
+      "file": "WELL-00004_20140805110107.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140805130016.parquet",
+      "file": "WELL-00004_20140805130016.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140805150150.parquet",
+      "file": "WELL-00004_20140805150150.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140805190046.parquet",
+      "file": "WELL-00004_20140805190046.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140805210116.parquet",
+      "file": "WELL-00004_20140805210116.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140805230050.parquet",
+      "file": "WELL-00004_20140805230050.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140806010107.parquet",
+      "file": "WELL-00004_20140806010107.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140806050141.parquet",
+      "file": "WELL-00004_20140806050141.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140806070215.parquet",
+      "file": "WELL-00004_20140806070215.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140806090103.parquet",
+      "file": "WELL-00004_20140806090103.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140806110038.parquet",
+      "file": "WELL-00004_20140806110038.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140806150154.parquet",
+      "file": "WELL-00004_20140806150154.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140806170008.parquet",
+      "file": "WELL-00004_20140806170008.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140806190021.parquet",
+      "file": "WELL-00004_20140806190021.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00004_20141117100021.parquet",
+      "file": "WELL-00004_20141117100021.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00004_20141117140055.parquet",
+      "file": "WELL-00004_20141117140055.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00004_20141117160116.parquet",
+      "file": "WELL-00004_20141117160116.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00004_20141117180021.parquet",
+      "file": "WELL-00004_20141117180021.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00004_20141117200021.parquet",
+      "file": "WELL-00004_20141117200021.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00004_20141118000042.parquet",
+      "file": "WELL-00004_20141118000042.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00004_20141118020016.parquet",
+      "file": "WELL-00004_20141118020016.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00004_20141118040012.parquet",
+      "file": "WELL-00004_20141118040012.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00004_20141118060038.parquet",
+      "file": "WELL-00004_20141118060038.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00004_20141118100025.parquet",
+      "file": "WELL-00004_20141118100025.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00004_20141118120050.parquet",
+      "file": "WELL-00004_20141118120050.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00004_20141118140107.parquet",
+      "file": "WELL-00004_20141118140107.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00004_20141118160016.parquet",
+      "file": "WELL-00004_20141118160016.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00004_20141118200016.parquet",
+      "file": "WELL-00004_20141118200016.parquet",
+      "well": "WELL-00004",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170616010033.parquet",
+      "file": "WELL-00005_20170616010033.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170624010016.parquet",
+      "file": "WELL-00005_20170624010016.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170624030025.parquet",
+      "file": "WELL-00005_20170624030025.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170624070158.parquet",
+      "file": "WELL-00005_20170624070158.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170624090042.parquet",
+      "file": "WELL-00005_20170624090042.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170624150124.parquet",
+      "file": "WELL-00005_20170624150124.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170624170016.parquet",
+      "file": "WELL-00005_20170624170016.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170624210033.parquet",
+      "file": "WELL-00005_20170624210033.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170624230038.parquet",
+      "file": "WELL-00005_20170624230038.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170625010059.parquet",
+      "file": "WELL-00005_20170625010059.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170625030228.parquet",
+      "file": "WELL-00005_20170625030228.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170625083000.parquet",
+      "file": "WELL-00005_20170625083000.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170625103000.parquet",
+      "file": "WELL-00005_20170625103000.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170625123000.parquet",
+      "file": "WELL-00005_20170625123000.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170626040116.parquet",
+      "file": "WELL-00005_20170626040116.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170626080055.parquet",
+      "file": "WELL-00005_20170626080055.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170626100038.parquet",
+      "file": "WELL-00005_20170626100038.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170626120016.parquet",
+      "file": "WELL-00005_20170626120016.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170626140141.parquet",
+      "file": "WELL-00005_20170626140141.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170626180016.parquet",
+      "file": "WELL-00005_20170626180016.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170626200059.parquet",
+      "file": "WELL-00005_20170626200059.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170626220232.parquet",
+      "file": "WELL-00005_20170626220232.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170627000154.parquet",
+      "file": "WELL-00005_20170627000154.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170627040046.parquet",
+      "file": "WELL-00005_20170627040046.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170627060050.parquet",
+      "file": "WELL-00005_20170627060050.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170627080025.parquet",
+      "file": "WELL-00005_20170627080025.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170627100055.parquet",
+      "file": "WELL-00005_20170627100055.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170627140050.parquet",
+      "file": "WELL-00005_20170627140050.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170627160112.parquet",
+      "file": "WELL-00005_20170627160112.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170627180112.parquet",
+      "file": "WELL-00005_20170627180112.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170627200038.parquet",
+      "file": "WELL-00005_20170627200038.parquet",
+      "well": "WELL-00005",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00007_20170517220025.parquet",
+      "file": "WELL-00007_20170517220025.parquet",
+      "well": "WELL-00007",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00007_20170518000012.parquet",
+      "file": "WELL-00007_20170518000012.parquet",
+      "well": "WELL-00007",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00007_20170518020016.parquet",
+      "file": "WELL-00007_20170518020016.parquet",
+      "well": "WELL-00007",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00007_20170518040016.parquet",
+      "file": "WELL-00007_20170518040016.parquet",
+      "well": "WELL-00007",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00007_20170518080021.parquet",
+      "file": "WELL-00007_20170518080021.parquet",
+      "well": "WELL-00007",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00007_20170518100129.parquet",
+      "file": "WELL-00007_20170518100129.parquet",
+      "well": "WELL-00007",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00007_20170518120103.parquet",
+      "file": "WELL-00007_20170518120103.parquet",
+      "well": "WELL-00007",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00007_20170518140021.parquet",
+      "file": "WELL-00007_20170518140021.parquet",
+      "well": "WELL-00007",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180416090133.parquet",
+      "file": "WELL-00010_20180416090133.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180416110120.parquet",
+      "file": "WELL-00010_20180416110120.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180416130038.parquet",
+      "file": "WELL-00010_20180416130038.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180416150107.parquet",
+      "file": "WELL-00010_20180416150107.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180416190008.parquet",
+      "file": "WELL-00010_20180416190008.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180416210141.parquet",
+      "file": "WELL-00010_20180416210141.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180416230055.parquet",
+      "file": "WELL-00010_20180416230055.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180417010107.parquet",
+      "file": "WELL-00010_20180417010107.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180417050046.parquet",
+      "file": "WELL-00010_20180417050046.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180422170012.parquet",
+      "file": "WELL-00010_20180422170012.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180422190158.parquet",
+      "file": "WELL-00010_20180422190158.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180422210038.parquet",
+      "file": "WELL-00010_20180422210038.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180423010129.parquet",
+      "file": "WELL-00010_20180423010129.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180423030021.parquet",
+      "file": "WELL-00010_20180423030021.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180423050353.parquet",
+      "file": "WELL-00010_20180423050353.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180423070107.parquet",
+      "file": "WELL-00010_20180423070107.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180423110112.parquet",
+      "file": "WELL-00010_20180423110112.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180423130025.parquet",
+      "file": "WELL-00010_20180423130025.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180423150129.parquet",
+      "file": "WELL-00010_20180423150129.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180423170042.parquet",
+      "file": "WELL-00010_20180423170042.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180423210016.parquet",
+      "file": "WELL-00010_20180423210016.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180423230033.parquet",
+      "file": "WELL-00010_20180423230033.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180424010059.parquet",
+      "file": "WELL-00010_20180424010059.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180424030012.parquet",
+      "file": "WELL-00010_20180424030012.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180424070107.parquet",
+      "file": "WELL-00010_20180424070107.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180424090046.parquet",
+      "file": "WELL-00010_20180424090046.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180424110050.parquet",
+      "file": "WELL-00010_20180424110050.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180424130033.parquet",
+      "file": "WELL-00010_20180424130033.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180424170033.parquet",
+      "file": "WELL-00010_20180424170033.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180424190133.parquet",
+      "file": "WELL-00010_20180424190133.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180424210211.parquet",
+      "file": "WELL-00010_20180424210211.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180424230232.parquet",
+      "file": "WELL-00010_20180424230232.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180425030224.parquet",
+      "file": "WELL-00010_20180425030224.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180425050158.parquet",
+      "file": "WELL-00010_20180425050158.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180425070141.parquet",
+      "file": "WELL-00010_20180425070141.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180425090033.parquet",
+      "file": "WELL-00010_20180425090033.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180425130016.parquet",
+      "file": "WELL-00010_20180425130016.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180425150107.parquet",
+      "file": "WELL-00010_20180425150107.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180425170046.parquet",
+      "file": "WELL-00010_20180425170046.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180425190116.parquet",
+      "file": "WELL-00010_20180425190116.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180425230124.parquet",
+      "file": "WELL-00010_20180425230124.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180426010124.parquet",
+      "file": "WELL-00010_20180426010124.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180426030033.parquet",
+      "file": "WELL-00010_20180426030033.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180426050029.parquet",
+      "file": "WELL-00010_20180426050029.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180426090042.parquet",
+      "file": "WELL-00010_20180426090042.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180426110107.parquet",
+      "file": "WELL-00010_20180426110107.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180426130141.parquet",
+      "file": "WELL-00010_20180426130141.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180426150008.parquet",
+      "file": "WELL-00010_20180426150008.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180426190107.parquet",
+      "file": "WELL-00010_20180426190107.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180426210116.parquet",
+      "file": "WELL-00010_20180426210116.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180426230008.parquet",
+      "file": "WELL-00010_20180426230008.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180427010029.parquet",
+      "file": "WELL-00010_20180427010029.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180427050042.parquet",
+      "file": "WELL-00010_20180427050042.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180427070107.parquet",
+      "file": "WELL-00010_20180427070107.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180427090107.parquet",
+      "file": "WELL-00010_20180427090107.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180427110016.parquet",
+      "file": "WELL-00010_20180427110016.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180427150025.parquet",
+      "file": "WELL-00010_20180427150025.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180427170042.parquet",
+      "file": "WELL-00010_20180427170042.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180427190340.parquet",
+      "file": "WELL-00010_20180427190340.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180427210055.parquet",
+      "file": "WELL-00010_20180427210055.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180428010211.parquet",
+      "file": "WELL-00010_20180428010211.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180428030137.parquet",
+      "file": "WELL-00010_20180428030137.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180428050033.parquet",
+      "file": "WELL-00010_20180428050033.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180428070033.parquet",
+      "file": "WELL-00010_20180428070033.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180428110207.parquet",
+      "file": "WELL-00010_20180428110207.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180428130249.parquet",
+      "file": "WELL-00010_20180428130249.parquet",
+      "well": "WELL-00010",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170915080021.parquet",
+      "file": "WELL-00014_20170915080021.parquet",
+      "well": "WELL-00014",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170915100033.parquet",
+      "file": "WELL-00014_20170915100033.parquet",
+      "well": "WELL-00014",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170915140059.parquet",
+      "file": "WELL-00014_20170915140059.parquet",
+      "well": "WELL-00014",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170915160012.parquet",
+      "file": "WELL-00014_20170915160012.parquet",
+      "well": "WELL-00014",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170915180050.parquet",
+      "file": "WELL-00014_20170915180050.parquet",
+      "well": "WELL-00014",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170915200116.parquet",
+      "file": "WELL-00014_20170915200116.parquet",
+      "well": "WELL-00014",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170916190112.parquet",
+      "file": "WELL-00014_20170916190112.parquet",
+      "well": "WELL-00014",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170916210059.parquet",
+      "file": "WELL-00014_20170916210059.parquet",
+      "well": "WELL-00014",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170916230042.parquet",
+      "file": "WELL-00014_20170916230042.parquet",
+      "well": "WELL-00014",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170917010012.parquet",
+      "file": "WELL-00014_20170917010012.parquet",
+      "well": "WELL-00014",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170917050111.parquet",
+      "file": "WELL-00014_20170917050111.parquet",
+      "well": "WELL-00014",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170917070112.parquet",
+      "file": "WELL-00014_20170917070112.parquet",
+      "well": "WELL-00014",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170917090055.parquet",
+      "file": "WELL-00014_20170917090055.parquet",
+      "well": "WELL-00014",
+      "cls": 4,
+      "fold": 0
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170917110016.parquet",
+      "file": "WELL-00014_20170917110016.parquet",
+      "well": "WELL-00014",
+      "cls": 4,
+      "fold": 1
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170923170059.parquet",
+      "file": "WELL-00014_20170923170059.parquet",
+      "well": "WELL-00014",
+      "cls": 4,
+      "fold": 2
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170923190120.parquet",
+      "file": "WELL-00014_20170923190120.parquet",
+      "well": "WELL-00014",
+      "cls": 4,
+      "fold": 3
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170924160050.parquet",
+      "file": "WELL-00014_20170924160050.parquet",
+      "well": "WELL-00014",
+      "cls": 4,
+      "fold": 4
+    },
+    {
+      "path": "dataset/5/WELL-00015_20170620122925.parquet",
+      "file": "WELL-00015_20170620122925.parquet",
+      "well": "WELL-00015",
+      "cls": 5,
+      "fold": 0
+    },
+    {
+      "path": "dataset/5/WELL-00016_20180405005319.parquet",
+      "file": "WELL-00016_20180405005319.parquet",
+      "well": "WELL-00016",
+      "cls": 5,
+      "fold": 1
+    },
+    {
+      "path": "dataset/5/WELL-00016_20180426131710.parquet",
+      "file": "WELL-00016_20180426131710.parquet",
+      "well": "WELL-00016",
+      "cls": 5,
+      "fold": 2
+    },
+    {
+      "path": "dataset/5/WELL-00016_20180426135108.parquet",
+      "file": "WELL-00016_20180426135108.parquet",
+      "well": "WELL-00016",
+      "cls": 5,
+      "fold": 3
+    },
+    {
+      "path": "dataset/5/WELL-00020_20140314144539.parquet",
+      "file": "WELL-00020_20140314144539.parquet",
+      "well": "WELL-00020",
+      "cls": 5,
+      "fold": 4
+    },
+    {
+      "path": "dataset/5/WELL-00020_20140317130658.parquet",
+      "file": "WELL-00020_20140317130658.parquet",
+      "well": "WELL-00020",
+      "cls": 5,
+      "fold": 0
+    },
+    {
+      "path": "dataset/5/WELL-00020_20140318005900.parquet",
+      "file": "WELL-00020_20140318005900.parquet",
+      "well": "WELL-00020",
+      "cls": 5,
+      "fold": 1
+    },
+    {
+      "path": "dataset/5/WELL-00020_20140318135038.parquet",
+      "file": "WELL-00020_20140318135038.parquet",
+      "well": "WELL-00020",
+      "cls": 5,
+      "fold": 2
+    },
+    {
+      "path": "dataset/5/WELL-00020_20140319110000.parquet",
+      "file": "WELL-00020_20140319110000.parquet",
+      "well": "WELL-00020",
+      "cls": 5,
+      "fold": 3
+    },
+    {
+      "path": "dataset/7/WELL-00001_20170226130146.parquet",
+      "file": "WELL-00001_20170226130146.parquet",
+      "well": "WELL-00001",
+      "cls": 7,
+      "fold": 0
+    },
+    {
+      "path": "dataset/7/WELL-00006_20180618103000.parquet",
+      "file": "WELL-00006_20180618103000.parquet",
+      "well": "WELL-00006",
+      "cls": 7,
+      "fold": 1
+    },
+    {
+      "path": "dataset/7/WELL-00006_20180620152903.parquet",
+      "file": "WELL-00006_20180620152903.parquet",
+      "well": "WELL-00006",
+      "cls": 7,
+      "fold": 2
+    },
+    {
+      "path": "dataset/7/WELL-00021_20180611011218.parquet",
+      "file": "WELL-00021_20180611011218.parquet",
+      "well": "WELL-00021",
+      "cls": 7,
+      "fold": 3
+    },
+    {
+      "path": "dataset/7/WELL-00022_20180802233838.parquet",
+      "file": "WELL-00022_20180802233838.parquet",
+      "well": "WELL-00022",
+      "cls": 7,
+      "fold": 4
+    },
+    {
+      "path": "dataset/7/WELL-00022_20180912025800.parquet",
+      "file": "WELL-00022_20180912025800.parquet",
+      "well": "WELL-00022",
+      "cls": 7,
+      "fold": 0
+    },
+    {
+      "path": "dataset/7/WELL-00022_20180919003240.parquet",
+      "file": "WELL-00022_20180919003240.parquet",
+      "well": "WELL-00022",
+      "cls": 7,
+      "fold": 1
+    },
+    {
+      "path": "dataset/7/WELL-00022_20180925003447.parquet",
+      "file": "WELL-00022_20180925003447.parquet",
+      "well": "WELL-00022",
+      "cls": 7,
+      "fold": 2
+    },
+    {
+      "path": "dataset/7/WELL-00022_20181020133850.parquet",
+      "file": "WELL-00022_20181020133850.parquet",
+      "well": "WELL-00022",
+      "cls": 7,
+      "fold": 3
+    },
+    {
+      "path": "dataset/7/WELL-00022_20181026005827.parquet",
+      "file": "WELL-00022_20181026005827.parquet",
+      "well": "WELL-00022",
+      "cls": 7,
+      "fold": 4
+    },
+    {
+      "path": "dataset/7/WELL-00022_20181101193049.parquet",
+      "file": "WELL-00022_20181101193049.parquet",
+      "well": "WELL-00022",
+      "cls": 7,
+      "fold": 0
+    },
+    {
+      "path": "dataset/7/WELL-00023_20180826212652.parquet",
+      "file": "WELL-00023_20180826212652.parquet",
+      "well": "WELL-00023",
+      "cls": 7,
+      "fold": 1
+    },
+    {
+      "path": "dataset/7/WELL-00023_20181019115124.parquet",
+      "file": "WELL-00023_20181019115124.parquet",
+      "well": "WELL-00023",
+      "cls": 7,
+      "fold": 2
+    },
+    {
+      "path": "dataset/7/WELL-00023_20181030045054.parquet",
+      "file": "WELL-00023_20181030045054.parquet",
+      "well": "WELL-00023",
+      "cls": 7,
+      "fold": 3
+    },
+    {
+      "path": "dataset/7/WELL-00024_20160704180000.parquet",
+      "file": "WELL-00024_20160704180000.parquet",
+      "well": "WELL-00024",
+      "cls": 7,
+      "fold": 4
+    },
+    {
+      "path": "dataset/7/WELL-00024_20160708024918.parquet",
+      "file": "WELL-00024_20160708024918.parquet",
+      "well": "WELL-00024",
+      "cls": 7,
+      "fold": 0
+    },
+    {
+      "path": "dataset/7/WELL-00024_20160720230624.parquet",
+      "file": "WELL-00024_20160720230624.parquet",
+      "well": "WELL-00024",
+      "cls": 7,
+      "fold": 1
+    },
+    {
+      "path": "dataset/7/WELL-00024_20160722105543.parquet",
+      "file": "WELL-00024_20160722105543.parquet",
+      "well": "WELL-00024",
+      "cls": 7,
+      "fold": 2
+    },
+    {
+      "path": "dataset/7/WELL-00024_20160729172014.parquet",
+      "file": "WELL-00024_20160729172014.parquet",
+      "well": "WELL-00024",
+      "cls": 7,
+      "fold": 3
+    },
+    {
+      "path": "dataset/7/WELL-00024_20160802001614.parquet",
+      "file": "WELL-00024_20160802001614.parquet",
+      "well": "WELL-00024",
+      "cls": 7,
+      "fold": 4
+    },
+    {
+      "path": "dataset/7/WELL-00024_20160825100303.parquet",
+      "file": "WELL-00024_20160825100303.parquet",
+      "well": "WELL-00024",
+      "cls": 7,
+      "fold": 0
+    },
+    {
+      "path": "dataset/7/WELL-00024_20160828150330.parquet",
+      "file": "WELL-00024_20160828150330.parquet",
+      "well": "WELL-00024",
+      "cls": 7,
+      "fold": 1
+    },
+    {
+      "path": "dataset/7/WELL-00024_20160830190958.parquet",
+      "file": "WELL-00024_20160830190958.parquet",
+      "well": "WELL-00024",
+      "cls": 7,
+      "fold": 2
+    },
+    {
+      "path": "dataset/7/WELL-00024_20160906211412.parquet",
+      "file": "WELL-00024_20160906211412.parquet",
+      "well": "WELL-00024",
+      "cls": 7,
+      "fold": 3
+    },
+    {
+      "path": "dataset/7/WELL-00024_20160911063934.parquet",
+      "file": "WELL-00024_20160911063934.parquet",
+      "well": "WELL-00024",
+      "cls": 7,
+      "fold": 4
+    },
+    {
+      "path": "dataset/7/WELL-00024_20160920153331.parquet",
+      "file": "WELL-00024_20160920153331.parquet",
+      "well": "WELL-00024",
+      "cls": 7,
+      "fold": 0
+    },
+    {
+      "path": "dataset/7/WELL-00024_20160923141645.parquet",
+      "file": "WELL-00024_20160923141645.parquet",
+      "well": "WELL-00024",
+      "cls": 7,
+      "fold": 1
+    },
+    {
+      "path": "dataset/7/WELL-00024_20160926072123.parquet",
+      "file": "WELL-00024_20160926072123.parquet",
+      "well": "WELL-00024",
+      "cls": 7,
+      "fold": 2
+    },
+    {
+      "path": "dataset/7/WELL-00024_20161026065657.parquet",
+      "file": "WELL-00024_20161026065657.parquet",
+      "well": "WELL-00024",
+      "cls": 7,
+      "fold": 3
+    },
+    {
+      "path": "dataset/8/WELL-00019_20120601165020.parquet",
+      "file": "WELL-00019_20120601165020.parquet",
+      "well": "WELL-00019",
+      "cls": 8,
+      "fold": 0
+    },
+    {
+      "path": "dataset/8/WELL-00019_20141117190526.parquet",
+      "file": "WELL-00019_20141117190526.parquet",
+      "well": "WELL-00019",
+      "cls": 8,
+      "fold": 1
+    },
+    {
+      "path": "dataset/8/WELL-00019_20150614025713.parquet",
+      "file": "WELL-00019_20150614025713.parquet",
+      "well": "WELL-00019",
+      "cls": 8,
+      "fold": 2
+    },
+    {
+      "path": "dataset/8/WELL-00019_20210617032654.parquet",
+      "file": "WELL-00019_20210617032654.parquet",
+      "well": "WELL-00019",
+      "cls": 8,
+      "fold": 3
+    },
+    {
+      "path": "dataset/8/WELL-00026_20160601130000.parquet",
+      "file": "WELL-00026_20160601130000.parquet",
+      "well": "WELL-00026",
+      "cls": 8,
+      "fold": 4
+    },
+    {
+      "path": "dataset/8/WELL-00026_20170207230000.parquet",
+      "file": "WELL-00026_20170207230000.parquet",
+      "well": "WELL-00026",
+      "cls": 8,
+      "fold": 0
+    },
+    {
+      "path": "dataset/8/WELL-00026_20170608230000.parquet",
+      "file": "WELL-00026_20170608230000.parquet",
+      "well": "WELL-00026",
+      "cls": 8,
+      "fold": 1
+    },
+    {
+      "path": "dataset/8/WELL-00027_20230918170106.parquet",
+      "file": "WELL-00027_20230918170106.parquet",
+      "well": "WELL-00027",
+      "cls": 8,
+      "fold": 2
+    },
+    {
+      "path": "dataset/8/WELL-00029_20201020231724.parquet",
+      "file": "WELL-00029_20201020231724.parquet",
+      "well": "WELL-00029",
+      "cls": 8,
+      "fold": 3
+    },
+    {
+      "path": "dataset/8/WELL-00030_20141108012623.parquet",
+      "file": "WELL-00030_20141108012623.parquet",
+      "well": "WELL-00030",
+      "cls": 8,
+      "fold": 4
+    },
+    {
+      "path": "dataset/8/WELL-00031_20140403170404.parquet",
+      "file": "WELL-00031_20140403170404.parquet",
+      "well": "WELL-00031",
+      "cls": 8,
+      "fold": 0
+    },
+    {
+      "path": "dataset/8/WELL-00032_20110830235321.parquet",
+      "file": "WELL-00032_20110830235321.parquet",
+      "well": "WELL-00032",
+      "cls": 8,
+      "fold": 1
+    },
+    {
+      "path": "dataset/9/WELL-00010_20180517000402.parquet",
+      "file": "WELL-00010_20180517000402.parquet",
+      "well": "WELL-00010",
+      "cls": 9,
+      "fold": 0
+    },
+    {
+      "path": "dataset/9/WELL-00010_20180715083053.parquet",
+      "file": "WELL-00010_20180715083053.parquet",
+      "well": "WELL-00010",
+      "cls": 9,
+      "fold": 1
+    },
+    {
+      "path": "dataset/9/WELL-00010_20180717234051.parquet",
+      "file": "WELL-00010_20180717234051.parquet",
+      "well": "WELL-00010",
+      "cls": 9,
+      "fold": 2
+    },
+    {
+      "path": "dataset/9/WELL-00010_20180720234103.parquet",
+      "file": "WELL-00010_20180720234103.parquet",
+      "well": "WELL-00010",
+      "cls": 9,
+      "fold": 3
+    },
+    {
+      "path": "dataset/9/WELL-00014_20160304155906.parquet",
+      "file": "WELL-00014_20160304155906.parquet",
+      "well": "WELL-00014",
+      "cls": 9,
+      "fold": 4
+    },
+    {
+      "path": "dataset/9/WELL-00014_20160306070000.parquet",
+      "file": "WELL-00014_20160306070000.parquet",
+      "well": "WELL-00014",
+      "cls": 9,
+      "fold": 0
+    },
+    {
+      "path": "dataset/9/WELL-00014_20170214190000.parquet",
+      "file": "WELL-00014_20170214190000.parquet",
+      "well": "WELL-00014",
+      "cls": 9,
+      "fold": 1
+    },
+    {
+      "path": "dataset/9/WELL-00015_20190922060029.parquet",
+      "file": "WELL-00015_20190922060029.parquet",
+      "well": "WELL-00015",
+      "cls": 9,
+      "fold": 2
+    },
+    {
+      "path": "dataset/9/WELL-00016_20190924191606.parquet",
+      "file": "WELL-00016_20190924191606.parquet",
+      "well": "WELL-00016",
+      "cls": 9,
+      "fold": 3
+    },
+    {
+      "path": "dataset/9/WELL-00016_20190925110952.parquet",
+      "file": "WELL-00016_20190925110952.parquet",
+      "well": "WELL-00016",
+      "cls": 9,
+      "fold": 4
+    },
+    {
+      "path": "dataset/9/WELL-00020_20131004225400.parquet",
+      "file": "WELL-00020_20131004225400.parquet",
+      "well": "WELL-00020",
+      "cls": 9,
+      "fold": 0
+    },
+    {
+      "path": "dataset/9/WELL-00033_20190925190420.parquet",
+      "file": "WELL-00033_20190925190420.parquet",
+      "well": "WELL-00033",
+      "cls": 9,
+      "fold": 1
+    },
+    {
+      "path": "dataset/9/WELL-00033_20190928030111.parquet",
+      "file": "WELL-00033_20190928030111.parquet",
+      "well": "WELL-00033",
+      "cls": 9,
+      "fold": 2
+    },
+    {
+      "path": "dataset/9/WELL-00033_20190928210207.parquet",
+      "file": "WELL-00033_20190928210207.parquet",
+      "well": "WELL-00033",
+      "cls": 9,
+      "fold": 3
+    },
+    {
+      "path": "dataset/9/WELL-00033_20190930190000.parquet",
+      "file": "WELL-00033_20190930190000.parquet",
+      "well": "WELL-00033",
+      "cls": 9,
+      "fold": 4
+    },
+    {
+      "path": "dataset/9/WELL-00033_20191004020000.parquet",
+      "file": "WELL-00033_20191004020000.parquet",
+      "well": "WELL-00033",
+      "cls": 9,
+      "fold": 0
+    },
+    {
+      "path": "dataset/9/WELL-00034_20190825150318.parquet",
+      "file": "WELL-00034_20190825150318.parquet",
+      "well": "WELL-00034",
+      "cls": 9,
+      "fold": 1
+    },
+    {
+      "path": "dataset/9/WELL-00034_20190826050146.parquet",
+      "file": "WELL-00034_20190826050146.parquet",
+      "well": "WELL-00034",
+      "cls": 9,
+      "fold": 2
+    },
+    {
+      "path": "dataset/9/WELL-00034_20190831210153.parquet",
+      "file": "WELL-00034_20190831210153.parquet",
+      "well": "WELL-00034",
+      "cls": 9,
+      "fold": 3
+    },
+    {
+      "path": "dataset/9/WELL-00034_20190901060904.parquet",
+      "file": "WELL-00034_20190901060904.parquet",
+      "well": "WELL-00034",
+      "cls": 9,
+      "fold": 4
+    },
+    {
+      "path": "dataset/9/WELL-00035_20190819093245.parquet",
+      "file": "WELL-00035_20190819093245.parquet",
+      "well": "WELL-00035",
+      "cls": 9,
+      "fold": 0
+    },
+    {
+      "path": "dataset/9/WELL-00035_20190823193122.parquet",
+      "file": "WELL-00035_20190823193122.parquet",
+      "well": "WELL-00035",
+      "cls": 9,
+      "fold": 1
+    },
+    {
+      "path": "dataset/9/WELL-00035_20190824140503.parquet",
+      "file": "WELL-00035_20190824140503.parquet",
+      "well": "WELL-00035",
+      "cls": 9,
+      "fold": 2
+    },
+    {
+      "path": "dataset/9/WELL-00035_20190827090706.parquet",
+      "file": "WELL-00035_20190827090706.parquet",
+      "well": "WELL-00035",
+      "cls": 9,
+      "fold": 3
+    },
+    {
+      "path": "dataset/9/WELL-00035_20190925061122.parquet",
+      "file": "WELL-00035_20190925061122.parquet",
+      "well": "WELL-00035",
+      "cls": 9,
+      "fold": 4
+    },
+    {
+      "path": "dataset/9/WELL-00036_20190925100042.parquet",
+      "file": "WELL-00036_20190925100042.parquet",
+      "well": "WELL-00036",
+      "cls": 9,
+      "fold": 0
+    },
+    {
+      "path": "dataset/9/WELL-00036_20190930013035.parquet",
+      "file": "WELL-00036_20190930013035.parquet",
+      "well": "WELL-00036",
+      "cls": 9,
+      "fold": 1
+    },
+    {
+      "path": "dataset/9/WELL-00036_20190930083101.parquet",
+      "file": "WELL-00036_20190930083101.parquet",
+      "well": "WELL-00036",
+      "cls": 9,
+      "fold": 2
+    },
+    {
+      "path": "dataset/9/WELL-00037_20181013022427.parquet",
+      "file": "WELL-00037_20181013022427.parquet",
+      "well": "WELL-00037",
+      "cls": 9,
+      "fold": 3
+    },
+    {
+      "path": "dataset/9/WELL-00037_20190924193953.parquet",
+      "file": "WELL-00037_20190924193953.parquet",
+      "well": "WELL-00037",
+      "cls": 9,
+      "fold": 4
+    },
+    {
+      "path": "dataset/9/WELL-00037_20190924213000.parquet",
+      "file": "WELL-00037_20190924213000.parquet",
+      "well": "WELL-00037",
+      "cls": 9,
+      "fold": 0
+    },
+    {
+      "path": "dataset/9/WELL-00038_20190924212924.parquet",
+      "file": "WELL-00038_20190924212924.parquet",
+      "well": "WELL-00038",
+      "cls": 9,
+      "fold": 1
+    },
+    {
+      "path": "dataset/9/WELL-00039_20190918150111.parquet",
+      "file": "WELL-00039_20190918150111.parquet",
+      "well": "WELL-00039",
+      "cls": 9,
+      "fold": 2
+    },
+    {
+      "path": "dataset/9/WELL-00039_20190924200204.parquet",
+      "file": "WELL-00039_20190924200204.parquet",
+      "well": "WELL-00039",
+      "cls": 9,
+      "fold": 3
+    },
+    {
+      "path": "dataset/9/WELL-00040_20181013160242.parquet",
+      "file": "WELL-00040_20181013160242.parquet",
+      "well": "WELL-00040",
+      "cls": 9,
+      "fold": 4
+    },
+    {
+      "path": "dataset/9/WELL-00041_20181013160201.parquet",
+      "file": "WELL-00041_20181013160201.parquet",
+      "well": "WELL-00041",
+      "cls": 9,
+      "fold": 0
+    },
+    {
+      "path": "dataset/9/WELL-00041_20190817173916.parquet",
+      "file": "WELL-00041_20190817173916.parquet",
+      "well": "WELL-00041",
+      "cls": 9,
+      "fold": 1
+    },
+    {
+      "path": "dataset/9/WELL-00041_20190819163753.parquet",
+      "file": "WELL-00041_20190819163753.parquet",
+      "well": "WELL-00041",
+      "cls": 9,
+      "fold": 2
+    },
+    {
+      "path": "dataset/9/WELL-00041_20190822143519.parquet",
+      "file": "WELL-00041_20190822143519.parquet",
+      "well": "WELL-00041",
+      "cls": 9,
+      "fold": 3
+    },
+    {
+      "path": "dataset/9/WELL-00041_20190906051807.parquet",
+      "file": "WELL-00041_20190906051807.parquet",
+      "well": "WELL-00041",
+      "cls": 9,
+      "fold": 4
+    },
+    {
+      "path": "dataset/9/WELL-00041_20190924202109.parquet",
+      "file": "WELL-00041_20190924202109.parquet",
+      "well": "WELL-00041",
+      "cls": 9,
+      "fold": 0
+    },
+    {
+      "path": "dataset/9/WELL-00041_20190925111412.parquet",
+      "file": "WELL-00041_20190925111412.parquet",
+      "well": "WELL-00041",
+      "cls": 9,
+      "fold": 1
+    },
+    {
+      "path": "dataset/9/WELL-00042_20141217142745.parquet",
+      "file": "WELL-00042_20141217142745.parquet",
+      "well": "WELL-00042",
+      "cls": 9,
+      "fold": 2
+    },
+    {
+      "path": "dataset/9/WELL-00042_20141218004109.parquet",
+      "file": "WELL-00042_20141218004109.parquet",
+      "well": "WELL-00042",
+      "cls": 9,
+      "fold": 3
+    },
+    {
+      "path": "dataset/9/WELL-00042_20141221190219.parquet",
+      "file": "WELL-00042_20141221190219.parquet",
+      "well": "WELL-00042",
+      "cls": 9,
+      "fold": 4
+    },
+    {
+      "path": "dataset/9/WELL-00042_20141222024535.parquet",
+      "file": "WELL-00042_20141222024535.parquet",
+      "well": "WELL-00042",
+      "cls": 9,
+      "fold": 0
+    }
+  ],
+  "holdout_fault": [
+    {
+      "path": "dataset/2/WELL-00009_20170313150804.parquet",
+      "file": "WELL-00009_20170313150804.parquet",
+      "well": "WELL-00009",
+      "cls": 2
+    },
+    {
+      "path": "dataset/2/WELL-00011_20140720110102.parquet",
+      "file": "WELL-00011_20140720110102.parquet",
+      "well": "WELL-00011",
+      "cls": 2
+    },
+    {
+      "path": "dataset/2/WELL-00011_20140928090056.parquet",
+      "file": "WELL-00011_20140928090056.parquet",
+      "well": "WELL-00011",
+      "cls": 2
+    },
+    {
+      "path": "dataset/2/WELL-00012_20170320011000.parquet",
+      "file": "WELL-00012_20170320011000.parquet",
+      "well": "WELL-00012",
+      "cls": 2
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170918060135.parquet",
+      "file": "WELL-00014_20170918060135.parquet",
+      "well": "WELL-00014",
+      "cls": 3
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170920100053.parquet",
+      "file": "WELL-00014_20170920100053.parquet",
+      "well": "WELL-00014",
+      "cls": 3
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170921140042.parquet",
+      "file": "WELL-00014_20170921140042.parquet",
+      "well": "WELL-00014",
+      "cls": 3
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170922150249.parquet",
+      "file": "WELL-00014_20170922150249.parquet",
+      "well": "WELL-00014",
+      "cls": 3
+    },
+    {
+      "path": "dataset/3/WELL-00014_20170925200042.parquet",
+      "file": "WELL-00014_20170925200042.parquet",
+      "well": "WELL-00014",
+      "cls": 3
+    },
+    {
+      "path": "dataset/3/WELL-00014_20171028070000.parquet",
+      "file": "WELL-00014_20171028070000.parquet",
+      "well": "WELL-00014",
+      "cls": 3
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170316190000.parquet",
+      "file": "WELL-00001_20170316190000.parquet",
+      "well": "WELL-00001",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170317050000.parquet",
+      "file": "WELL-00001_20170317050000.parquet",
+      "well": "WELL-00001",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170317150000.parquet",
+      "file": "WELL-00001_20170317150000.parquet",
+      "well": "WELL-00001",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170318010000.parquet",
+      "file": "WELL-00001_20170318010000.parquet",
+      "well": "WELL-00001",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170318110000.parquet",
+      "file": "WELL-00001_20170318110000.parquet",
+      "well": "WELL-00001",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170421170000.parquet",
+      "file": "WELL-00001_20170421170000.parquet",
+      "well": "WELL-00001",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00001_20170626050000.parquet",
+      "file": "WELL-00001_20170626050000.parquet",
+      "well": "WELL-00001",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131209040000.parquet",
+      "file": "WELL-00002_20131209040000.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131212080000.parquet",
+      "file": "WELL-00002_20131212080000.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131215030036.parquet",
+      "file": "WELL-00002_20131215030036.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20131215130036.parquet",
+      "file": "WELL-00002_20131215130036.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140109000112.parquet",
+      "file": "WELL-00002_20140109000112.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140115150010.parquet",
+      "file": "WELL-00002_20140115150010.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140119050010.parquet",
+      "file": "WELL-00002_20140119050010.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140119150112.parquet",
+      "file": "WELL-00002_20140119150112.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140120010025.parquet",
+      "file": "WELL-00002_20140120010025.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140120110234.parquet",
+      "file": "WELL-00002_20140120110234.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140120210036.parquet",
+      "file": "WELL-00002_20140120210036.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140121070214.parquet",
+      "file": "WELL-00002_20140121070214.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140121170219.parquet",
+      "file": "WELL-00002_20140121170219.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140122030046.parquet",
+      "file": "WELL-00002_20140122030046.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140122130015.parquet",
+      "file": "WELL-00002_20140122130015.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140122230051.parquet",
+      "file": "WELL-00002_20140122230051.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140124050010.parquet",
+      "file": "WELL-00002_20140124050010.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140124150018.parquet",
+      "file": "WELL-00002_20140124150018.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140125010016.parquet",
+      "file": "WELL-00002_20140125010016.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140125110016.parquet",
+      "file": "WELL-00002_20140125110016.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140125210046.parquet",
+      "file": "WELL-00002_20140125210046.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00002_20140126070146.parquet",
+      "file": "WELL-00002_20140126070146.parquet",
+      "well": "WELL-00002",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140804210008.parquet",
+      "file": "WELL-00004_20140804210008.parquet",
+      "well": "WELL-00004",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140805070029.parquet",
+      "file": "WELL-00004_20140805070029.parquet",
+      "well": "WELL-00004",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140805170137.parquet",
+      "file": "WELL-00004_20140805170137.parquet",
+      "well": "WELL-00004",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140806030012.parquet",
+      "file": "WELL-00004_20140806030012.parquet",
+      "well": "WELL-00004",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00004_20140806130050.parquet",
+      "file": "WELL-00004_20140806130050.parquet",
+      "well": "WELL-00004",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00004_20141117120029.parquet",
+      "file": "WELL-00004_20141117120029.parquet",
+      "well": "WELL-00004",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00004_20141117220046.parquet",
+      "file": "WELL-00004_20141117220046.parquet",
+      "well": "WELL-00004",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00004_20141118080038.parquet",
+      "file": "WELL-00004_20141118080038.parquet",
+      "well": "WELL-00004",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00004_20141118180124.parquet",
+      "file": "WELL-00004_20141118180124.parquet",
+      "well": "WELL-00004",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170624050038.parquet",
+      "file": "WELL-00005_20170624050038.parquet",
+      "well": "WELL-00005",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170624190107.parquet",
+      "file": "WELL-00005_20170624190107.parquet",
+      "well": "WELL-00005",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170625050103.parquet",
+      "file": "WELL-00005_20170625050103.parquet",
+      "well": "WELL-00005",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170626060033.parquet",
+      "file": "WELL-00005_20170626060033.parquet",
+      "well": "WELL-00005",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170626160050.parquet",
+      "file": "WELL-00005_20170626160050.parquet",
+      "well": "WELL-00005",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170627020207.parquet",
+      "file": "WELL-00005_20170627020207.parquet",
+      "well": "WELL-00005",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00005_20170627120016.parquet",
+      "file": "WELL-00005_20170627120016.parquet",
+      "well": "WELL-00005",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00007_20170517200012.parquet",
+      "file": "WELL-00007_20170517200012.parquet",
+      "well": "WELL-00007",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00007_20170518060124.parquet",
+      "file": "WELL-00007_20170518060124.parquet",
+      "well": "WELL-00007",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180416070150.parquet",
+      "file": "WELL-00010_20180416070150.parquet",
+      "well": "WELL-00010",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180416170029.parquet",
+      "file": "WELL-00010_20180416170029.parquet",
+      "well": "WELL-00010",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180417030033.parquet",
+      "file": "WELL-00010_20180417030033.parquet",
+      "well": "WELL-00010",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180422230029.parquet",
+      "file": "WELL-00010_20180422230029.parquet",
+      "well": "WELL-00010",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180423090050.parquet",
+      "file": "WELL-00010_20180423090050.parquet",
+      "well": "WELL-00010",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180423190021.parquet",
+      "file": "WELL-00010_20180423190021.parquet",
+      "well": "WELL-00010",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180424050029.parquet",
+      "file": "WELL-00010_20180424050029.parquet",
+      "well": "WELL-00010",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180424150129.parquet",
+      "file": "WELL-00010_20180424150129.parquet",
+      "well": "WELL-00010",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180425010050.parquet",
+      "file": "WELL-00010_20180425010050.parquet",
+      "well": "WELL-00010",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180425110029.parquet",
+      "file": "WELL-00010_20180425110029.parquet",
+      "well": "WELL-00010",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180425210046.parquet",
+      "file": "WELL-00010_20180425210046.parquet",
+      "well": "WELL-00010",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180426070025.parquet",
+      "file": "WELL-00010_20180426070025.parquet",
+      "well": "WELL-00010",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180426170103.parquet",
+      "file": "WELL-00010_20180426170103.parquet",
+      "well": "WELL-00010",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180427030025.parquet",
+      "file": "WELL-00010_20180427030025.parquet",
+      "well": "WELL-00010",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180427130112.parquet",
+      "file": "WELL-00010_20180427130112.parquet",
+      "well": "WELL-00010",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180427230016.parquet",
+      "file": "WELL-00010_20180427230016.parquet",
+      "well": "WELL-00010",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00010_20180428090116.parquet",
+      "file": "WELL-00010_20180428090116.parquet",
+      "well": "WELL-00010",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170915120107.parquet",
+      "file": "WELL-00014_20170915120107.parquet",
+      "well": "WELL-00014",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170916170016.parquet",
+      "file": "WELL-00014_20170916170016.parquet",
+      "well": "WELL-00014",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170917030228.parquet",
+      "file": "WELL-00014_20170917030228.parquet",
+      "well": "WELL-00014",
+      "cls": 4
+    },
+    {
+      "path": "dataset/4/WELL-00014_20170923150033.parquet",
+      "file": "WELL-00014_20170923150033.parquet",
+      "well": "WELL-00014",
+      "cls": 4
+    },
+    {
+      "path": "dataset/5/WELL-00016_20180517212322.parquet",
+      "file": "WELL-00016_20180517212322.parquet",
+      "well": "WELL-00016",
+      "cls": 5
+    },
+    {
+      "path": "dataset/5/WELL-00020_20140319021600.parquet",
+      "file": "WELL-00020_20140319021600.parquet",
+      "well": "WELL-00020",
+      "cls": 5
+    },
+    {
+      "path": "dataset/7/WELL-00021_20190403013307.parquet",
+      "file": "WELL-00021_20190403013307.parquet",
+      "well": "WELL-00021",
+      "cls": 7
+    },
+    {
+      "path": "dataset/7/WELL-00022_20181007080700.parquet",
+      "file": "WELL-00022_20181007080700.parquet",
+      "well": "WELL-00022",
+      "cls": 7
+    },
+    {
+      "path": "dataset/7/WELL-00023_20181014121654.parquet",
+      "file": "WELL-00023_20181014121654.parquet",
+      "well": "WELL-00023",
+      "cls": 7
+    },
+    {
+      "path": "dataset/7/WELL-00024_20160712123044.parquet",
+      "file": "WELL-00024_20160712123044.parquet",
+      "well": "WELL-00024",
+      "cls": 7
+    },
+    {
+      "path": "dataset/7/WELL-00024_20160810123500.parquet",
+      "file": "WELL-00024_20160810123500.parquet",
+      "well": "WELL-00024",
+      "cls": 7
+    },
+    {
+      "path": "dataset/7/WELL-00024_20160909220000.parquet",
+      "file": "WELL-00024_20160909220000.parquet",
+      "well": "WELL-00024",
+      "cls": 7
+    },
+    {
+      "path": "dataset/7/WELL-00024_20161001112049.parquet",
+      "file": "WELL-00024_20161001112049.parquet",
+      "well": "WELL-00024",
+      "cls": 7
+    },
+    {
+      "path": "dataset/8/WELL-00025_20200629194141.parquet",
+      "file": "WELL-00025_20200629194141.parquet",
+      "well": "WELL-00025",
+      "cls": 8
+    },
+    {
+      "path": "dataset/8/WELL-00028_20210617053128.parquet",
+      "file": "WELL-00028_20210617053128.parquet",
+      "well": "WELL-00028",
+      "cls": 8
+    },
+    {
+      "path": "dataset/9/WELL-00010_20180723134436.parquet",
+      "file": "WELL-00010_20180723134436.parquet",
+      "well": "WELL-00010",
+      "cls": 9
+    },
+    {
+      "path": "dataset/9/WELL-00016_20150418132043.parquet",
+      "file": "WELL-00016_20150418132043.parquet",
+      "well": "WELL-00016",
+      "cls": 9
+    },
+    {
+      "path": "dataset/9/WELL-00033_20190926065206.parquet",
+      "file": "WELL-00033_20190926065206.parquet",
+      "well": "WELL-00033",
+      "cls": 9
+    },
+    {
+      "path": "dataset/9/WELL-00034_20190825004401.parquet",
+      "file": "WELL-00034_20190825004401.parquet",
+      "well": "WELL-00034",
+      "cls": 9
+    },
+    {
+      "path": "dataset/9/WELL-00034_20191003180056.parquet",
+      "file": "WELL-00034_20191003180056.parquet",
+      "well": "WELL-00034",
+      "cls": 9
+    },
+    {
+      "path": "dataset/9/WELL-00035_20190923023106.parquet",
+      "file": "WELL-00035_20190923023106.parquet",
+      "well": "WELL-00035",
+      "cls": 9
+    },
+    {
+      "path": "dataset/9/WELL-00037_20181011071238.parquet",
+      "file": "WELL-00037_20181011071238.parquet",
+      "well": "WELL-00037",
+      "cls": 9
+    },
+    {
+      "path": "dataset/9/WELL-00038_20190925093222.parquet",
+      "file": "WELL-00038_20190925093222.parquet",
+      "well": "WELL-00038",
+      "cls": 9
+    },
+    {
+      "path": "dataset/9/WELL-00041_20190814154301.parquet",
+      "file": "WELL-00041_20190814154301.parquet",
+      "well": "WELL-00041",
+      "cls": 9
+    },
+    {
+      "path": "dataset/9/WELL-00041_20190917161232.parquet",
+      "file": "WELL-00041_20190917161232.parquet",
+      "well": "WELL-00041",
+      "cls": 9
+    },
+    {
+      "path": "dataset/9/WELL-00042_20141218051903.parquet",
+      "file": "WELL-00042_20141218051903.parquet",
+      "well": "WELL-00042",
+      "cls": 9
+    }
+  ],
+  "dev_ood": [
+    {
+      "path": "dataset/1/WELL-00001_20140124083303.parquet",
+      "file": "WELL-00001_20140124083303.parquet",
+      "well": "WELL-00001",
+      "cls": 1
+    },
+    {
+      "path": "dataset/1/WELL-00002_20140126180030.parquet",
+      "file": "WELL-00002_20140126180030.parquet",
+      "well": "WELL-00002",
+      "cls": 1
+    },
+    {
+      "path": "dataset/1/WELL-00006_20170731170930.parquet",
+      "file": "WELL-00006_20170731170930.parquet",
+      "well": "WELL-00006",
+      "cls": 1
+    },
+    {
+      "path": "dataset/6/WELL-00002_20140212160333.parquet",
+      "file": "WELL-00002_20140212160333.parquet",
+      "well": "WELL-00002",
+      "cls": 6
+    },
+    {
+      "path": "dataset/6/WELL-00002_20140301141700.parquet",
+      "file": "WELL-00002_20140301141700.parquet",
+      "well": "WELL-00002",
+      "cls": 6
+    },
+    {
+      "path": "dataset/6/WELL-00002_20140325160304.parquet",
+      "file": "WELL-00002_20140325160304.parquet",
+      "well": "WELL-00002",
+      "cls": 6
+    },
+    {
+      "path": "dataset/6/WELL-00004_20171031171509.parquet",
+      "file": "WELL-00004_20171031171509.parquet",
+      "well": "WELL-00004",
+      "cls": 6
+    },
+    {
+      "path": "dataset/6/WELL-00004_20171031181500.parquet",
+      "file": "WELL-00004_20171031181500.parquet",
+      "well": "WELL-00004",
+      "cls": 6
+    }
+  ],
+  "holdout_ood": [
+    {
+      "path": "dataset/1/WELL-00006_20180617190257.parquet",
+      "file": "WELL-00006_20180617190257.parquet",
+      "well": "WELL-00006",
+      "cls": 1
+    },
+    {
+      "path": "dataset/6/WELL-00004_20171031184839.parquet",
+      "file": "WELL-00004_20171031184839.parquet",
+      "well": "WELL-00004",
+      "cls": 6
+    }
+  ],
+  "dev_normal_subset": [
+    {
+      "path": "dataset/0/WELL-00001_20170201010207.parquet",
+      "file": "WELL-00001_20170201010207.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170202070239.parquet",
+      "file": "WELL-00001_20170202070239.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170219060031.parquet",
+      "file": "WELL-00001_20170219060031.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170422030000.parquet",
+      "file": "WELL-00001_20170422030000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170520180000.parquet",
+      "file": "WELL-00001_20170520180000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170522050000.parquet",
+      "file": "WELL-00001_20170522050000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170523110000.parquet",
+      "file": "WELL-00001_20170523110000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170524170000.parquet",
+      "file": "WELL-00001_20170524170000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170525180000.parquet",
+      "file": "WELL-00001_20170525180000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170527000000.parquet",
+      "file": "WELL-00001_20170527000000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170528110000.parquet",
+      "file": "WELL-00001_20170528110000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170627000333.parquet",
+      "file": "WELL-00001_20170627000333.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170824050000.parquet",
+      "file": "WELL-00001_20170824050000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170825060000.parquet",
+      "file": "WELL-00001_20170825060000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170826120000.parquet",
+      "file": "WELL-00001_20170826120000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170827230000.parquet",
+      "file": "WELL-00001_20170827230000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20131212040000.parquet",
+      "file": "WELL-00002_20131212040000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170209160152.parquet",
+      "file": "WELL-00002_20170209160152.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170210170033.parquet",
+      "file": "WELL-00002_20170210170033.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170211230141.parquet",
+      "file": "WELL-00002_20170211230141.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170213100344.parquet",
+      "file": "WELL-00002_20170213100344.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170214160044.parquet",
+      "file": "WELL-00002_20170214160044.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170215220129.parquet",
+      "file": "WELL-00002_20170215220129.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170216230107.parquet",
+      "file": "WELL-00002_20170216230107.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170218050225.parquet",
+      "file": "WELL-00002_20170218050225.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170219210214.parquet",
+      "file": "WELL-00002_20170219210214.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170308200218.parquet",
+      "file": "WELL-00002_20170308200218.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170310020146.parquet",
+      "file": "WELL-00002_20170310020146.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170404020000.parquet",
+      "file": "WELL-00002_20170404020000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170405080000.parquet",
+      "file": "WELL-00002_20170405080000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170406190000.parquet",
+      "file": "WELL-00002_20170406190000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170612000000.parquet",
+      "file": "WELL-00002_20170612000000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170613060011.parquet",
+      "file": "WELL-00002_20170613060011.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170614070057.parquet",
+      "file": "WELL-00002_20170614070057.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170615130021.parquet",
+      "file": "WELL-00002_20170615130021.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170617000127.parquet",
+      "file": "WELL-00002_20170617000127.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170618060105.parquet",
+      "file": "WELL-00002_20170618060105.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170619120021.parquet",
+      "file": "WELL-00002_20170619120021.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170620130116.parquet",
+      "file": "WELL-00002_20170620130116.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170621170032.parquet",
+      "file": "WELL-00002_20170621170032.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170623040021.parquet",
+      "file": "WELL-00002_20170623040021.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170624100021.parquet",
+      "file": "WELL-00002_20170624100021.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170625160232.parquet",
+      "file": "WELL-00002_20170625160232.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170626170138.parquet",
+      "file": "WELL-00002_20170626170138.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170805160000.parquet",
+      "file": "WELL-00002_20170805160000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170807030000.parquet",
+      "file": "WELL-00002_20170807030000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170808090000.parquet",
+      "file": "WELL-00002_20170808090000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170809150026.parquet",
+      "file": "WELL-00002_20170809150026.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170810160000.parquet",
+      "file": "WELL-00002_20170810160000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170811220000.parquet",
+      "file": "WELL-00002_20170811220000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170813090000.parquet",
+      "file": "WELL-00002_20170813090000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00003_20170807090000.parquet",
+      "file": "WELL-00003_20170807090000.parquet",
+      "well": "WELL-00003",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00003_20170812210116.parquet",
+      "file": "WELL-00003_20170812210116.parquet",
+      "well": "WELL-00003",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00003_20170821030114.parquet",
+      "file": "WELL-00003_20170821030114.parquet",
+      "well": "WELL-00003",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00003_20170915010000.parquet",
+      "file": "WELL-00003_20170915010000.parquet",
+      "well": "WELL-00003",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00004_20140807010107.parquet",
+      "file": "WELL-00004_20140807010107.parquet",
+      "well": "WELL-00004",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00004_20140807130038.parquet",
+      "file": "WELL-00004_20140807130038.parquet",
+      "well": "WELL-00004",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170331100000.parquet",
+      "file": "WELL-00005_20170331100000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170401160000.parquet",
+      "file": "WELL-00005_20170401160000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170402220127.parquet",
+      "file": "WELL-00005_20170402220127.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170516070038.parquet",
+      "file": "WELL-00005_20170516070038.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170812100000.parquet",
+      "file": "WELL-00005_20170812100000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170813010000.parquet",
+      "file": "WELL-00005_20170813010000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170813190000.parquet",
+      "file": "WELL-00005_20170813190000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170814130000.parquet",
+      "file": "WELL-00005_20170814130000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170815130000.parquet",
+      "file": "WELL-00005_20170815130000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170816070000.parquet",
+      "file": "WELL-00005_20170816070000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170816220000.parquet",
+      "file": "WELL-00005_20170816220000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170817160000.parquet",
+      "file": "WELL-00005_20170817160000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170830170000.parquet",
+      "file": "WELL-00005_20170830170000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170910120000.parquet",
+      "file": "WELL-00005_20170910120000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170207220207.parquet",
+      "file": "WELL-00006_20170207220207.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170208230114.parquet",
+      "file": "WELL-00006_20170208230114.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170221230000.parquet",
+      "file": "WELL-00006_20170221230000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170223050000.parquet",
+      "file": "WELL-00006_20170223050000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170224160000.parquet",
+      "file": "WELL-00006_20170224160000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170506210103.parquet",
+      "file": "WELL-00006_20170506210103.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170507220053.parquet",
+      "file": "WELL-00006_20170507220053.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170509040031.parquet",
+      "file": "WELL-00006_20170509040031.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170815150000.parquet",
+      "file": "WELL-00006_20170815150000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170817020000.parquet",
+      "file": "WELL-00006_20170817020000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170818080000.parquet",
+      "file": "WELL-00006_20170818080000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170819090000.parquet",
+      "file": "WELL-00006_20170819090000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170820150000.parquet",
+      "file": "WELL-00006_20170820150000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170821210000.parquet",
+      "file": "WELL-00006_20170821210000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170823180000.parquet",
+      "file": "WELL-00006_20170823180000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170825000042.parquet",
+      "file": "WELL-00006_20170825000042.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170826010207.parquet",
+      "file": "WELL-00006_20170826010207.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170827070114.parquet",
+      "file": "WELL-00006_20170827070114.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170828130031.parquet",
+      "file": "WELL-00006_20170828130031.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170611170123.parquet",
+      "file": "WELL-00008_20170611170123.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170612230222.parquet",
+      "file": "WELL-00008_20170612230222.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170614170123.parquet",
+      "file": "WELL-00008_20170614170123.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170629160123.parquet",
+      "file": "WELL-00008_20170629160123.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170630220146.parquet",
+      "file": "WELL-00008_20170630220146.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170702090222.parquet",
+      "file": "WELL-00008_20170702090222.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170816180321.parquet",
+      "file": "WELL-00008_20170816180321.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170817190123.parquet",
+      "file": "WELL-00008_20170817190123.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170819010123.parquet",
+      "file": "WELL-00008_20170819010123.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00019_20170307235203.parquet",
+      "file": "WELL-00019_20170307235203.parquet",
+      "well": "WELL-00019",
+      "cls": 0
+    }
+  ],
+  "holdout_normal": [
+    {
+      "path": "dataset/0/WELL-00001_20170201210228.parquet",
+      "file": "WELL-00001_20170201210228.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170218100218.parquet",
+      "file": "WELL-00001_20170218100218.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170219160053.parquet",
+      "file": "WELL-00001_20170219160053.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170424220156.parquet",
+      "file": "WELL-00001_20170424220156.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170520230000.parquet",
+      "file": "WELL-00001_20170520230000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170522000000.parquet",
+      "file": "WELL-00001_20170522000000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170523010012.parquet",
+      "file": "WELL-00001_20170523010012.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170524020000.parquet",
+      "file": "WELL-00001_20170524020000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170525030000.parquet",
+      "file": "WELL-00001_20170525030000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170526040000.parquet",
+      "file": "WELL-00001_20170526040000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170527050000.parquet",
+      "file": "WELL-00001_20170527050000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170528060000.parquet",
+      "file": "WELL-00001_20170528060000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170626140123.parquet",
+      "file": "WELL-00001_20170626140123.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170823140000.parquet",
+      "file": "WELL-00001_20170823140000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170824150000.parquet",
+      "file": "WELL-00001_20170824150000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170825160000.parquet",
+      "file": "WELL-00001_20170825160000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170826170000.parquet",
+      "file": "WELL-00001_20170826170000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00001_20170827180000.parquet",
+      "file": "WELL-00001_20170827180000.parquet",
+      "well": "WELL-00001",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20131212000148.parquet",
+      "file": "WELL-00002_20131212000148.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20131214170036.parquet",
+      "file": "WELL-00002_20131214170036.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170210020033.parquet",
+      "file": "WELL-00002_20170210020033.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170211030225.parquet",
+      "file": "WELL-00002_20170211030225.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170212040225.parquet",
+      "file": "WELL-00002_20170212040225.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170213050225.parquet",
+      "file": "WELL-00002_20170213050225.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170214060141.parquet",
+      "file": "WELL-00002_20170214060141.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170215070056.parquet",
+      "file": "WELL-00002_20170215070056.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170216080118.parquet",
+      "file": "WELL-00002_20170216080118.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170217090355.parquet",
+      "file": "WELL-00002_20170217090355.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170218100022.parquet",
+      "file": "WELL-00002_20170218100022.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170219160203.parquet",
+      "file": "WELL-00002_20170219160203.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170308100124.parquet",
+      "file": "WELL-00002_20170308100124.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170309110156.parquet",
+      "file": "WELL-00002_20170309110156.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170310120321.parquet",
+      "file": "WELL-00002_20170310120321.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170404120000.parquet",
+      "file": "WELL-00002_20170404120000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170405130000.parquet",
+      "file": "WELL-00002_20170405130000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170406140000.parquet",
+      "file": "WELL-00002_20170406140000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170611140000.parquet",
+      "file": "WELL-00002_20170611140000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170612150022.parquet",
+      "file": "WELL-00002_20170612150022.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170613160000.parquet",
+      "file": "WELL-00002_20170613160000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170614170000.parquet",
+      "file": "WELL-00002_20170614170000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170615180127.parquet",
+      "file": "WELL-00002_20170615180127.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170616190349.parquet",
+      "file": "WELL-00002_20170616190349.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170617210127.parquet",
+      "file": "WELL-00002_20170617210127.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170618210043.parquet",
+      "file": "WELL-00002_20170618210043.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170619220043.parquet",
+      "file": "WELL-00002_20170619220043.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170620220109.parquet",
+      "file": "WELL-00002_20170620220109.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170621220054.parquet",
+      "file": "WELL-00002_20170621220054.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170622230305.parquet",
+      "file": "WELL-00002_20170622230305.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170624000032.parquet",
+      "file": "WELL-00002_20170624000032.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170625010200.parquet",
+      "file": "WELL-00002_20170625010200.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170626020043.parquet",
+      "file": "WELL-00002_20170626020043.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170804200000.parquet",
+      "file": "WELL-00002_20170804200000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170805210000.parquet",
+      "file": "WELL-00002_20170805210000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170806220000.parquet",
+      "file": "WELL-00002_20170806220000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170807230000.parquet",
+      "file": "WELL-00002_20170807230000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170809000000.parquet",
+      "file": "WELL-00002_20170809000000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170810010026.parquet",
+      "file": "WELL-00002_20170810010026.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170811020000.parquet",
+      "file": "WELL-00002_20170811020000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170812030000.parquet",
+      "file": "WELL-00002_20170812030000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00002_20170813040000.parquet",
+      "file": "WELL-00002_20170813040000.parquet",
+      "well": "WELL-00002",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00003_20170514100000.parquet",
+      "file": "WELL-00003_20170514100000.parquet",
+      "well": "WELL-00003",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00003_20170812110000.parquet",
+      "file": "WELL-00003_20170812110000.parquet",
+      "well": "WELL-00003",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00003_20170813120131.parquet",
+      "file": "WELL-00003_20170813120131.parquet",
+      "well": "WELL-00003",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00003_20170821130207.parquet",
+      "file": "WELL-00003_20170821130207.parquet",
+      "well": "WELL-00003",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00003_20170915060000.parquet",
+      "file": "WELL-00003_20170915060000.parquet",
+      "well": "WELL-00003",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00004_20140806230129.parquet",
+      "file": "WELL-00004_20140806230129.parquet",
+      "well": "WELL-00004",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00004_20140807090112.parquet",
+      "file": "WELL-00004_20140807090112.parquet",
+      "well": "WELL-00004",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00004_20140807190042.parquet",
+      "file": "WELL-00004_20140807190042.parquet",
+      "well": "WELL-00004",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170401010000.parquet",
+      "file": "WELL-00005_20170401010000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170402020029.parquet",
+      "file": "WELL-00005_20170402020029.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170403030000.parquet",
+      "file": "WELL-00005_20170403030000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170516040046.parquet",
+      "file": "WELL-00005_20170516040046.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170516190038.parquet",
+      "file": "WELL-00005_20170516190038.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170812190000.parquet",
+      "file": "WELL-00005_20170812190000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170813100000.parquet",
+      "file": "WELL-00005_20170813100000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170814010000.parquet",
+      "file": "WELL-00005_20170814010000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170814160000.parquet",
+      "file": "WELL-00005_20170814160000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170815100000.parquet",
+      "file": "WELL-00005_20170815100000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170816010000.parquet",
+      "file": "WELL-00005_20170816010000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170816160000.parquet",
+      "file": "WELL-00005_20170816160000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170817070000.parquet",
+      "file": "WELL-00005_20170817070000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170830050000.parquet",
+      "file": "WELL-00005_20170830050000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170830200000.parquet",
+      "file": "WELL-00005_20170830200000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00005_20170910100000.parquet",
+      "file": "WELL-00005_20170910100000.parquet",
+      "well": "WELL-00005",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170207120228.parquet",
+      "file": "WELL-00006_20170207120228.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170208130146.parquet",
+      "file": "WELL-00006_20170208130146.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170209140146.parquet",
+      "file": "WELL-00006_20170209140146.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170222090000.parquet",
+      "file": "WELL-00006_20170222090000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170223100000.parquet",
+      "file": "WELL-00006_20170223100000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170224110025.parquet",
+      "file": "WELL-00006_20170224110025.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170506110042.parquet",
+      "file": "WELL-00006_20170506110042.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170507120135.parquet",
+      "file": "WELL-00006_20170507120135.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170508130053.parquet",
+      "file": "WELL-00006_20170508130053.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170509140042.parquet",
+      "file": "WELL-00006_20170509140042.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170815200000.parquet",
+      "file": "WELL-00006_20170815200000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170816210000.parquet",
+      "file": "WELL-00006_20170816210000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170817220000.parquet",
+      "file": "WELL-00006_20170817220000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170818230000.parquet",
+      "file": "WELL-00006_20170818230000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170820000000.parquet",
+      "file": "WELL-00006_20170820000000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170821010000.parquet",
+      "file": "WELL-00006_20170821010000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170822020000.parquet",
+      "file": "WELL-00006_20170822020000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170823130000.parquet",
+      "file": "WELL-00006_20170823130000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170824140000.parquet",
+      "file": "WELL-00006_20170824140000.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170825150135.parquet",
+      "file": "WELL-00006_20170825150135.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170826160103.parquet",
+      "file": "WELL-00006_20170826160103.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00006_20170827170146.parquet",
+      "file": "WELL-00006_20170827170146.parquet",
+      "well": "WELL-00006",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00007_20170801170000.parquet",
+      "file": "WELL-00007_20170801170000.parquet",
+      "well": "WELL-00007",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170611120123.parquet",
+      "file": "WELL-00008_20170611120123.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170612130047.parquet",
+      "file": "WELL-00008_20170612130047.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170614070246.parquet",
+      "file": "WELL-00008_20170614070246.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170615080234.parquet",
+      "file": "WELL-00008_20170615080234.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170630020222.parquet",
+      "file": "WELL-00008_20170630020222.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170701030210.parquet",
+      "file": "WELL-00008_20170701030210.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170702040135.parquet",
+      "file": "WELL-00008_20170702040135.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170703050123.parquet",
+      "file": "WELL-00008_20170703050123.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170817090246.parquet",
+      "file": "WELL-00008_20170817090246.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170818100258.parquet",
+      "file": "WELL-00008_20170818100258.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    },
+    {
+      "path": "dataset/0/WELL-00008_20170819110210.parquet",
+      "file": "WELL-00008_20170819110210.parquet",
+      "well": "WELL-00008",
+      "cls": 0
+    }
+  ]
+}

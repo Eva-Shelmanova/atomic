@@ -976,6 +976,52 @@ remains untouched):
   - On TEP (online `kp=2`, `shared`, 1 % target): restores realized selective risk from `WM_oracle` (`0.0293`)
     to `<= 0.015` while maintaining low setpoint-change false diagnoses on the 54 SP runs.
 
+## Addendum A20 (2026-12-22; Real-world external validity — Petrobras 3W v2.0 offshore oil wells, pre-registered before any Parquet checkout)
+
+To address the simulator-only limitation of NPPAD and TEP and establish real-world industrial external
+validity, all three core phenomena and both methodological boosts are evaluated on the **Petrobras 3W v2.0.0**
+dataset (`https://github.com/petrobras/3W`, CC-BY 4.0), strictly restricted to **real offshore oil-well
+production instances (`WELL-*.parquet`)** — zero simulated (`SIMULATED_*`) and zero hand-drawn (`DRAWN_*`)
+instances are included.
+
+- **Frozen deterministic split (`paper/splits/w3_split.json`, `sha256[:16] = 97225ce3fe77004b`)**, constructed
+  purely from `git ls-tree --name-only` metadata with zero Parquet files checked out or read:
+  - **7 trainable real fault classes** (`{2, 3, 4, 5, 7, 8, 9}`, 515 real runs across 42 physical wells,
+    natural 31:1 class imbalance): sorted by `(well, filename)` within each class, holding out every 5th
+    instance (`idx % 5 == 4`) -> **415 development runs** (assigned to 5 stratified folds by `dev_idx % 5`:
+    86/84/83/82/80 runs) and **100 untouched holdout runs** (never checked out before Section 7 freeze).
+  - **2 real unseen OOD fault probe classes** (`class 1`: Abrupt Increase of BSW, 4 runs; `class 6`: Quick
+    Restriction in PCK, 6 runs): last run per class held out -> **8 development OOD runs** (2 untouched
+    holdout runs never checked out).
+  - **Real normal operation (`class 0`)**: 594 real runs across 9 wells; every 5th run held out (118 untouched
+    holdout runs never checked out); deterministic uniform 100-run subset across all 8 dev wells used for
+    out-of-sample normal-operation gate fitting/tuning/testing (5-fold CV over normal runs).
+- **Inputs & preprocessing (`paper/w3_fetch_dev.py`, `paper/w3_exp.py`)**:
+  - Exact 27 real subsea/topside process sensors from `dataset/dataset.ini` (`timestamp`, `class`, `state`
+    never used as inputs). Causal 5-second non-overlapping block averaging; window length 12 steps (60 s),
+    stride 6 steps (30 s), capped at up to 120 pre-onset steps (10 min) and 500 post-onset steps (~42 min)
+    per run. Real sensor `NaN`s handled natively by NaN-safe 7 window statistics (`z_gen7_nan`) and
+    `HistGradientBoostingClassifier` (model seed 42). Guard 3 (causality) verified on 10 real runs.
+  - Selective risk targets: **1 % (primary)** and **5 % (secondary, reflecting natural small-n real well counts)**.
+- **Three pre-registered real-world benchmarks (`paper/w3_exp.py`)**:
+  1. **Three-tier leakage hierarchy (`split`)**: 5-fold CV over the 415 real dev fault runs comparing random
+     window split (`win`), instance/run-grouped split (`run`), and physical asset-grouped split (`well`,
+     `GroupKFold` over `WELL-*`, evaluated on test windows whose class occurs in fitting wells).
+  2. **Boost B under real 31:1 industrial imbalance (`boost_b`)**: `MSP`, `MCONF`, standard Mondrian
+     `CONF`/`CONFX`, `DACP_S`/`DACPX_S`, `DACP_A`/`DACPX_A` (`all`, `own`, `shared` Ledoit-Wolf Mahalanobis
+     gate + novelty) on 5-fold in-distribution CV, real unseen OOD probe (`class 1`, `class 6`), 7-class real
+     LOFO, and 100 out-of-sample real normal runs (`class 0`).
+  3. **Causal onset detection & Boost A (`boost_a`)**: strictly on real fault runs with a genuine pre-onset
+     normal prefix (`>= 90 s` of `class == 0` before true onset) across classes with `>= 5` such runs;
+     causal `robust_z` (`k_persist = 2`, tuned on inner normal prefixes for <= 5 % run FA) evaluating
+     `W`, `WM_oracle`, `DOM`, `OJM` (`K_jit = 2`), `OJM_ENS`, and `OJM_GATE`.
+- **Pre-registered confirmatory check for H4 (external validity)**:
+  - Leakage hierarchy exhibits monotonic degradation (`acc(win) > acc(run) > acc(well)`).
+  - Under natural 31:1 real-well imbalance at 1 % target risk, standard Mondrian `CONF` collapses on at least
+    half the folds (`>= 3/5` collapsed folds) while `DACP_S` and `DACP_A` achieve `0/5` collapsed folds and
+    restore positive calibrated coverage.
+
+
 
 
 
