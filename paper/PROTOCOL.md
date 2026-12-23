@@ -1446,6 +1446,27 @@ the saved A32 predictions.
 
 The locked 3W claim is the A37 wording in `paper/CLAIM_3W.md`.
 
+## Addendum A38 (2026-12-23; HGB early stopping and leave-one-well-out, before any A38 score is read)
+
+A diagnostic fit of the A32 well-split fold-0 ABS model, read only for stopping state and
+not for test accuracy, found `early_stopping='auto'`, 17,437 fitting windows,
+`do_early_stopping_=True`, and `n_iter_=133` of `max_iter=300`. sklearn 1.9.1 enables this
+window-level validation split above 10,000 samples. Test runs and wells remain excluded, so
+this is not test leakage. It does conflict with the protocol rule that tuning uses an inner
+run-level split.
+
+The A32/A36 numbers stay on record. Sensitivity, seed 42, ABS features, same development
+cache:
+1. Re-run the run split, the well split, and the 12-run same-run comparison with
+   `early_stopping=False` and `max_iter=300`.
+2. Leave-one-well-out: for each of the 30 development wells, test on that well; tune on the
+   next well in sorted order; fit on the remaining wells; drop test windows whose class is
+   absent from fitting wells. Report window accuracy, macro recall, and mean per-well
+   accuracy next to the well-split 0.152, whatever the result.
+
+Holdout parquet files are not read. Code: `paper/w3_earlystop.py`. A38 outputs start only
+after this addendum is committed. No further 3W experiment is planned after A38.
+
 
 
 
