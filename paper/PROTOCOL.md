@@ -1467,6 +1467,24 @@ cache:
 Holdout parquet files are not read. Code: `paper/w3_earlystop.py`. A38 outputs start only
 after this addendum is committed. No further 3W experiment is planned after A38.
 
+## Addendum A39 (2026-12-23; A38 sensitivity and leave-one-well-out results)
+
+Recorded after A38 completed. Holdout parquet files unread. A32/A36 numbers remain on record.
+
+With `early_stopping=False` and `n_iter_=300`:
+- Run-split window accuracy 0.964, macro recall 0.898, mean per-well accuracy 0.895.
+- Well-split window accuracy 0.172, macro recall 0.448, mean per-well accuracy 0.428.
+- Same 963 windows: well-split accuracy 0.569; run-split accuracy 0.839.
+
+Leave-one-well-out, early stopping off: window accuracy 0.287, macro recall 0.387, mean
+per-well accuracy 0.509, on 30,860 windows and 30 wells, with no dropped windows. This is
+reported next to the well-split 0.152 / 0.172 figures. The 5-fold well split is the more
+severe grouping; leave-one-well-out still sits far below the run split.
+
+The A32 well-split 0.152 used `GroupKFold` on wells, with fold `(k+1) mod 5` held out for
+tuning. Early stopping changes the well-split window score from 0.152 to 0.172 and does not
+remove the run-to-well gap.
+
 
 
 
