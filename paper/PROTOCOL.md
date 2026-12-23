@@ -1425,6 +1425,27 @@ locking the claim. Holdout parquet files are not read. Code: `paper/w3_same_run.
 A36 outputs start only after this addendum is committed. The 3W wording stays unlocked until
 these checks are recorded.
 
+## Addendum A37 (2026-12-23; A36 same-run and class-weight results)
+
+Recorded after A36 completed. Holdout parquet files unread. Well-split window order matches
+the saved A32 predictions.
+
+- Of the 13 run-split runs from wells absent from fitting, 12 were evaluated in the well split
+  (963 windows). `WELL-00015` class 5 was dropped because class 5 was unseen in that fold's
+  fitting wells.
+- On those same 963 windows, run-split sensor accuracy is 0.848 and well-split sensor accuracy
+  is 0.636. The same unseen wells therefore score lower when the rest of the fitting pool is
+  the well-split pool. Several wells flip from near 1.0 under the run split to 0.0 under the
+  well split (`WELL-00031`, `WELL-00041`, `WELL-00021`). `WELL-00027` moves the other way,
+  from 0.265 to 0.964.
+- Fitting does not use class weights or sample weights: `HistGradientBoostingClassifier`
+  `class_weight` is `None`, and `fit` is called without `sample_weight`. No unweighted re-fit
+  was run.
+- The pooled confidence inversion is withdrawn. Descriptively, no fold has top-5% risk below
+  0.280.
+
+The locked 3W claim is the A37 wording in `paper/CLAIM_3W.md`.
+
 
 
 

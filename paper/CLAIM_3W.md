@@ -1,42 +1,33 @@
-# 3W claim (provisional; development only; holdout closed)
+# 3W claim (locked after A36–A37; development only; holdout closed)
 
-Wording is not locked. This note records the A30–A35 numbers after the support, fold, and
-confidence checks.
+On the 3W development wells, run-grouped window accuracy near 96% does not by itself
+establish fault diagnosis: well identity alone reaches 90%, although it is much weaker per
+well (0.57 against 0.90 for the sensor model). Under the well split, window accuracy is 0.15,
+macro recall 0.37 and per-well accuracy 0.41. Class 4, with 74% of windows and recall 0.10,
+strongly affects the window score, while class 2 recall is 0.905. In a post-hoc subset of 13
+run-split test runs from wells absent from fitting (classes 2, 5, 7, 8 and 9), window accuracy
+is 0.86, with one run entirely wrong.
 
-## Provisional claim
+## Same-run comparison
 
-On the 3W development wells, run-grouped accuracy near 96% does not by itself establish fault
-diagnosis: well identity alone reaches 90% window accuracy (macro recall 0.78, per-well
-accuracy 0.57). With the physical well held out, the sensor model falls to 15% window
-accuracy, 0.37 macro recall and 0.41 per-well accuracy. Windows whose class has at least two
-fitting wells still score only 17%.
+Twelve of those 13 runs were also evaluated in the well split (963 windows). On exactly those
+windows, accuracy is 0.848 under the run split and 0.636 under the well split. Transfer
+therefore varies by class and well, and the same unseen well can score differently depending
+on what else is in fitting. `WELL-00015` was not evaluated in the well split because class 5
+was unseen in that fold's fitting wells.
 
-Lead with the ≥2-support result. Zero-support windows were excluded by construction.
+## Weighting
 
-## Checks that changed the reading
+A26/A32 fitting is unweighted. `class_weight` is unset and no `sample_weight` is passed. The
+shift of predictions away from class 4 is not a class-weight effect.
 
-- Folds match. Thirteen run-split test runs, from 13 wells, had no same-well fitting run.
-  Sensor accuracy on those 1,046 windows is 0.860, not 0.15. Those wells are classes 2, 5, 7,
-  8 and 9. The well-split drop is concentrated in class 4, which is 74% of well-split windows
-  and has recall 0.101.
-- Well-split recall by class: 2: 0.905; 3: 0.000; 4: 0.101; 5: 0.563; 7: 0.095; 8: 0.470;
-  9: 0.435. Predictions shift away from class 4 (true share 0.743, predicted share 0.100).
-- The pooled top 5% of confidence is entirely `WELL-00002`, with risk 0.945. Per-fold top-5%
-  risk ranges from 0.280 to 1.000, so the pooled confidence ranking is not a clean
-  selective-diagnosis result.
-- `WELL-00014` classes 3 and 4 overlap in September 2017; class 9 is earlier. Say the classes
-  separate in `WELL-00014`, not that they separate whenever the well is known.
-- Shuffle nulls: window accuracy 0.923–0.942, macro recall 0.675–0.879, per-well accuracy
-  0.529–0.684. The real scores sit above these ranges, but the margin is not clean fault
-  signal.
-- A20 0.182 vs A26/A32 0.152: same windows; A26/A32 add feature-column standardisation.
-- Holdout wells outside development cover classes 0, 2, 8 and 9 only.
+## What not to claim
 
-## Do not say
-
-- Do not say that most of the run-split score is well recognition in the per-well metric.
-  That statement is closer for window accuracy (0.904 of 0.965) than for per-well accuracy
-  (0.565 of 0.903).
-- Do not treat accuracy as an additive split into recognition plus remainder.
+- Do not say that accuracy collapses whenever a well is held out.
+- Do not use the pooled top-5% confidence inversion. Descriptively, no fold has top-5% risk
+  below 0.280.
+- Do not treat the shuffle margin as clean fault signal. With 20 shuffles the smallest
+  possible p-value is 1/21. Per-well real accuracy 0.903 against a null maximum of 0.684 is
+  the wider margin; macro recall is 0.899 against 0.879.
 - Do not claim a 1% selective-risk guarantee.
-- Do not use the holdout yet.
+- Do not use the holdout. The eight unseen holdout wells cover only classes 0, 2, 8 and 9.

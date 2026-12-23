@@ -1,0 +1,147 @@
+{
+  "well_split_order_matches_a32": true,
+  "n_target_runs": 13,
+  "n_evaluated_runs": 12,
+  "n_windows": 963,
+  "acc_window": 0.6355140186915887,
+  "per_run": [
+    {
+      "rid": 319,
+      "well": "WELL-00015",
+      "cls": 5,
+      "evaluated": false,
+      "n_windows": 0,
+      "n_dropped": 83,
+      "acc_window": null
+    },
+    {
+      "rid": 367,
+      "well": "WELL-00031",
+      "cls": 8,
+      "evaluated": true,
+      "n_windows": 83,
+      "n_dropped": 0,
+      "acc_window": 0.0,
+      "run_split_acc": null
+    },
+    {
+      "rid": 375,
+      "well": "WELL-00041",
+      "cls": 9,
+      "evaluated": true,
+      "n_windows": 83,
+      "n_dropped": 0,
+      "acc_window": 0.0,
+      "run_split_acc": null
+    },
+    {
+      "rid": 16,
+      "well": "WELL-00012",
+      "cls": 2,
+      "evaluated": true,
+      "n_windows": 50,
+      "n_dropped": 0,
+      "acc_window": 0.98,
+      "run_split_acc": null
+    },
+    {
+      "rid": 329,
+      "well": "WELL-00006",
+      "cls": 7,
+      "evaluated": true,
+      "n_windows": 83,
+      "n_dropped": 0,
+      "acc_window": 0.012048192771084338,
+      "run_split_acc": null
+    },
+    {
+      "rid": 368,
+      "well": "WELL-00032",
+      "cls": 8,
+      "evaluated": true,
+      "n_windows": 83,
+      "n_dropped": 0,
+      "acc_window": 0.9156626506024096,
+      "run_split_acc": null
+    },
+    {
+      "rid": 17,
+      "well": "WELL-00013",
+      "cls": 2,
+      "evaluated": true,
+      "n_windows": 83,
+      "n_dropped": 0,
+      "acc_window": 1.0,
+      "run_split_acc": null
+    },
+    {
+      "rid": 364,
+      "well": "WELL-00027",
+      "cls": 8,
+      "evaluated": true,
+      "n_windows": 83,
+      "n_dropped": 0,
+      "acc_window": 0.963855421686747,
+      "run_split_acc": null
+    },
+    {
+      "rid": 331,
+      "well": "WELL-00021",
+      "cls": 7,
+      "evaluated": true,
+      "n_windows": 83,
+      "n_dropped": 0,
+      "acc_window": 0.0,
+      "run_split_acc": null
+    },
+    {
+      "rid": 365,
+      "well": "WELL-00029",
+      "cls": 8,
+      "evaluated": true,
+      "n_windows": 83,
+      "n_dropped": 0,
+      "acc_window": 1.0,
+      "run_split_acc": null
+    },
+    {
+      "rid": 373,
+      "well": "WELL-00037",
+      "cls": 9,
+      "evaluated": true,
+      "n_windows": 83,
+      "n_dropped": 0,
+      "acc_window": 1.0,
+      "run_split_acc": null
+    },
+    {
+      "rid": 366,
+      "well": "WELL-00030",
+      "cls": 8,
+      "evaluated": true,
+      "n_windows": 83,
+      "n_dropped": 0,
+      "acc_window": 1.0,
+      "run_split_acc": null
+    },
+    {
+      "rid": 374,
+      "well": "WELL-00040",
+      "cls": 9,
+      "evaluated": true,
+      "n_windows": 83,
+      "n_dropped": 0,
+      "acc_window": 0.891566265060241,
+      "run_split_acc": null
+    }
+  ],
+  "weight_check": {
+    "make_model_hgb": "HistGradientBoostingClassifier(max_iter=300, random_state=42)",
+    "has_class_weight_attr": true,
+    "class_weight_value": null,
+    "fit_signature": "(X, y, sample_weight=None, *, X_val=None, y_val=None, sample_weight_val=None)",
+    "fit_calls_pass_sample_weight": false,
+    "uses_class_or_sample_weights": false,
+    "unweighted_refit_required": false
+  }
+}
