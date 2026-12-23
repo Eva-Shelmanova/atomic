@@ -1409,6 +1409,22 @@ and the reconstructed window order matches the saved A32 predictions.
 
 The 3W wording remains provisional.
 
+## Addendum A36 (2026-12-23; same-run well-split score and class-weight check, before any A36 output is read)
+
+The A35 headline that accuracy collapses whenever the well is held out is too broad: the 13
+run-split runs from wells absent from fitting scored 0.860. Two checks are required before
+locking the claim. Holdout parquet files are not read. Code: `paper/w3_same_run.py`.
+
+1. Score the saved A32 well-split ABS predictions on the same 13 runs, wherever those runs
+   were evaluated in the well split. Report window accuracy overall and per run. If a run was
+   dropped because its class was unseen in fitting wells, record that.
+2. Record from code whether A32/A26 fitting uses class weights or sample weights. If it does,
+   re-fit the same well and run folds without weights and report both. If it does not, no
+   unweighted re-fit is run.
+
+A36 outputs start only after this addendum is committed. The 3W wording stays unlocked until
+these checks are recorded.
+
 
 
 
